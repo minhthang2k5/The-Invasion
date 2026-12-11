@@ -15,5 +15,24 @@ namespace Invasion.Data
         public Sprite sprite;
         [Tooltip("Súng: vị trí đầu nòng so với pivot (unit).")]
         public Vector2 muzzleOffset;
+
+        [Header("Chiến đấu")]
+        public float damage;
+        [Tooltip("Giây giữa hai phát bắn / hai nhát chém.")]
+        public float cooldown;
+
+        [Header("Súng")]
+        public Sprite projectileSprite;
+        public Sprite impactSprite;
+        public float projectileSpeed;
+        public float range;
+        public float projectileRadius;
+
+        [Header("Dao")]
+        [Tooltip("Tâm vùng chém cách người bao xa (unit).")]
+        public float reach;
+        public float hitRadius;
+        [Tooltip("Trễ từ lúc bấm đến lúc lưỡi dao quét tới (giây).")]
+        public float hitDelay;
     }
 }

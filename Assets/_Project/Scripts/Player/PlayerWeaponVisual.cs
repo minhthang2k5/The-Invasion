@@ -19,6 +19,24 @@ namespace Invasion.Player
         /// <summary>Đầu nòng trong world space của frame đang hiện (cho PlayerCombat bắn đạn).</summary>
         public Vector3 MuzzlePosition { get; private set; }
 
+        public WeaponConfig Gun => gun;
+        public WeaponConfig Knife => knife;
+
+        /// <summary>Đầu nòng khi ngắm theo hướng aim, tính từ bảng tư thế nên đúng ngay cả trước khi frame bắn hiện ra.</summary>
+        public Vector3 MuzzleFor(Vector2 aim)
+        {
+            if (gun == null || poses == null) return body.transform.position;
+            foreach (var pose in poses.poses)
+            {
+                if (pose.kind != WeaponKind.Gun) continue;
+                Vector2 local = pose.grip + gun.muzzleOffset;
+                if (aim.x < 0f) local.y = -local.y;
+                float angle = Mathf.Atan2(aim.y, aim.x) * Mathf.Rad2Deg;
+                return body.transform.position + Quaternion.Euler(0f, 0f, angle) * local;
+            }
+            return body.transform.position;
+        }
+
         public void Equip(WeaponConfig config)
         {
             if (config == null) return;

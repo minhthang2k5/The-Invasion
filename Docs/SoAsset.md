@@ -4,6 +4,7 @@
 |---|---|---|---|
 | Giáp cơ bản (chiến đấu tương lai, tông trắng) – đứng nước 6, bơi 8, dash 6, bắn 4, dao 6, trúng đòn 4, chết 8, tương tác 6 frame (kèm súng, dao); 576×480 px, PPU 180, nét trơn cel shading | `Assets/_Project/Art/Characters/PlayerBasicSuit/` | Vẽ bằng script `Docs/ArtPreview/gen_suit.py` (Python + Pillow + numpy), do AI Claude viết; thiết kế gốc; tông màu tham khảo một ảnh render robot do nhóm cung cấp, không dùng lại pixel nào của ảnh | 2026-12-11 (bản pixel cũ: `Docs/ArtBackup_pixel.zip`) |
 | Súng xung cơ bản, dao cơ bản, chớp đầu nòng (lớp vũ khí tách riêng, PPU 180) | `Assets/_Project/Art/Weapons/` | Cùng script `gen_suit.py`, do AI Claude viết | 2026-12-11 |
+| Đạn, hiệu ứng trúng, bia tập | `Assets/_Project/Art/Combat/` | Script `Docs/ArtPreview/gen_combat.py`, do AI Claude viết | 2026-12-11 |
 
 ## Thêm súng / dao mới (không vẽ lại giáp)
 1. Vẽ 1 ảnh PNG vũ khí nằm ngang, quay sang phải, cùng tỉ lệ (PPU 180), chép vào `Assets/_Project/Art/Weapons/`.

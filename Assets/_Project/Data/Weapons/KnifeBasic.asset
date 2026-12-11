@@ -17,3 +17,13 @@ MonoBehaviour:
   kind: 1
   sprite: {fileID: 21300000, guid: 5892f45c6f44df44f84cc04163fe3a49, type: 3}
   muzzleOffset: {x: 0, y: 0}
+  damage: 25
+  cooldown: 0.4
+  projectileSprite: {fileID: 0}
+  impactSprite: {fileID: 0}
+  projectileSpeed: 0
+  range: 0
+  projectileRadius: 0
+  reach: 1
+  hitRadius: 0.8
+  hitDelay: 0.1

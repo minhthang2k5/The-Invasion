@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 7507052619616660470}
   - component: {fileID: 927788431122247098}
   - component: {fileID: 5808852782007587400}
+  - component: {fileID: 7096743093718100751}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -210,6 +211,18 @@ MonoBehaviour:
   weapon: {fileID: 5509604001906938734}
   arm: {fileID: 3502992745730891655}
   flash: {fileID: 1719480853929696764}
+--- !u!114 &7096743093718100751
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1578474516048786828}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaa68d15ad9ee564e98d2a4e5f701cde, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Invasion.Player.PlayerCombat
 --- !u!1 &6154691092583746757
 GameObject:
   m_ObjectHideFlags: 0

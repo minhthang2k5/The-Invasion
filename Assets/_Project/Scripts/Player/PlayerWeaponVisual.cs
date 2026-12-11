@@ -1,0 +1,76 @@
+using Invasion.Data;
+using UnityEngine;
+
+namespace Invasion.Player
+{
+    // MEC-05: ghép 3 lớp khi bắn/chém: thân (Animator) -> vũ khí -> tay trước, thêm chớp đầu nòng.
+    // Tra theo sprite thân đang hiện nên luôn khớp frame; frame không có trong bảng thì ẩn vũ khí.
+    [DefaultExecutionOrder(100)] // chạy sau PlayerAnimator (đã chốt flipX)
+    public class PlayerWeaponVisual : MonoBehaviour
+    {
+        [SerializeField] private HandPoseSet poses;
+        [SerializeField] private WeaponConfig gun;
+        [SerializeField] private WeaponConfig knife;
+        [SerializeField] private SpriteRenderer body;
+        [SerializeField] private SpriteRenderer weapon;
+        [SerializeField] private SpriteRenderer arm;
+        [SerializeField] private SpriteRenderer flash;
+
+        /// <summary>Đầu nòng trong world space của frame đang hiện (cho PlayerCombat bắn đạn).</summary>
+        public Vector3 MuzzlePosition { get; private set; }
+
+        public void Equip(WeaponConfig config)
+        {
+            if (config == null) return;
+            if (config.kind == WeaponKind.Gun) gun = config;
+            else knife = config;
+        }
+
+        private void LateUpdate() => Refresh();
+
+        public void Refresh()
+        {
+            HandPoseSet.Pose pose = Find(body.sprite);
+            WeaponConfig config = pose == null ? null : pose.kind == WeaponKind.Gun ? gun : knife;
+            weapon.enabled = config != null;
+            arm.enabled = pose != null;
+            flash.enabled = false;
+            MuzzlePosition = body.transform.position;
+            if (pose == null) return;
+
+            arm.sprite = pose.arm;
+            arm.flipX = body.flipX;
+            arm.color = body.color;
+            if (config == null) return;
+
+            bool left = body.flipX;
+            var grip = new Vector3(left ? -pose.grip.x : pose.grip.x, pose.grip.y, 0f);
+            Quaternion rotation = Quaternion.Euler(0f, 0f, left ? -pose.angle : pose.angle);
+            weapon.sprite = config.sprite;
+            weapon.flipX = left;
+            weapon.color = body.color;
+            weapon.transform.localPosition = grip;
+            weapon.transform.localRotation = rotation;
+
+            if (config.kind != WeaponKind.Gun) return;
+            Vector2 offset = config.muzzleOffset;
+            Vector3 muzzle = grip + rotation * new Vector3(left ? -offset.x : offset.x, offset.y, 0f);
+            MuzzlePosition = body.transform.TransformPoint(muzzle);
+            if (pose.flash <= 0f) return;
+            flash.enabled = true;
+            flash.sprite = poses.muzzleFlash;
+            flash.flipX = left;
+            flash.transform.localPosition = muzzle;
+            flash.transform.localRotation = rotation;
+            flash.transform.localScale = Vector3.one * pose.flash;
+        }
+
+        private HandPoseSet.Pose Find(Sprite sprite)
+        {
+            if (poses == null) return null;
+            foreach (var pose in poses.poses)
+                if (pose.body == sprite) return pose;
+            return null;
+        }
+    }
+}

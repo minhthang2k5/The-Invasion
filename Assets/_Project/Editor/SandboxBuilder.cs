@@ -161,7 +161,7 @@ namespace Invasion.EditorTools
             camGo.transform.position = new Vector3(cameraPos.x, cameraPos.y, -10f);
             var cam = camGo.AddComponent<Camera>();
             cam.orthographic = true;
-            cam.orthographicSize = 6f;
+            cam.orthographicSize = 4f;
             cam.clearFlags = CameraClearFlags.SolidColor;
             cam.backgroundColor = new Color(0.02f, 0.08f, 0.15f);
             camGo.AddComponent<UniversalAdditionalCameraData>();
@@ -201,7 +201,7 @@ namespace Invasion.EditorTools
             rb.constraints = RigidbodyConstraints2D.FreezeRotation;
             var col = go.AddComponent<CapsuleCollider2D>();
             col.direction = CapsuleDirection2D.Horizontal;
-            col.size = new Vector2(1.1f, 0.6f);
+            col.size = new Vector2(1.7f, 0.9f);
 
             var visual = new GameObject("Visual");
             visual.transform.SetParent(go.transform, false);

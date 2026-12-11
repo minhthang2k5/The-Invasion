@@ -20,6 +20,7 @@ namespace Invasion.Player
         private float dashCooldownTimer;
         private Vector2 dashDirection;
         private float lastDashDeniedToast;
+        private bool facingLeft;
 
         public PlayerConfig Config => config;
         public bool IsDashing => dashTimer > 0f;
@@ -69,8 +70,9 @@ namespace Invasion.Player
                 }
             }
 
-            if (spriteRenderer != null)
-                spriteRenderer.flipX = input.AimWorld.x < transform.position.x;
+            // Quay mặt theo phím A/D; chỉ bấm W/S thì giữ hướng cũ. Lúc bắn/chém PlayerAnimator quay theo chuột.
+            if (Mathf.Abs(input.Move.x) > 0.01f) facingLeft = input.Move.x < 0f;
+            if (spriteRenderer != null) spriteRenderer.flipX = facingLeft;
         }
 
         private void FixedUpdate()
@@ -99,6 +101,7 @@ namespace Invasion.Player
         private void StartDash()
         {
             dashDirection = input.Move.sqrMagnitude > 0.01f ? input.Move.normalized : AimDirection;
+            if (Mathf.Abs(dashDirection.x) > 0.01f) facingLeft = dashDirection.x < 0f;
             dashTimer = config.dashDuration;
             dashCooldownTimer = config.dashCooldown;
         }

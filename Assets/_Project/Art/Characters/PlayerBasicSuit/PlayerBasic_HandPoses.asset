@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0a9b80d443dacb48bb30c794a12c7c8, type: 3}
+  m_Name: PlayerBasic_HandPoses
+  m_EditorClassIdentifier: Assembly-CSharp::Invasion.Data.HandPoseSet
+  muzzleFlash: {fileID: 21300000, guid: b4a6fd5ccddb1a14fb9a13525a5295f7, type: 3}
+  poses:
+  - body: {fileID: 21300000, guid: 3b87762b536600c42b0717ba2c5e5f76, type: 3}
+    arm: {fileID: 21300000, guid: eecb0112e13d5d84585daa088b71568e, type: 3}
+    kind: 0
+    grip: {x: 0.2915, y: -0.1925}
+    angle: 0
+    flash: 0
+  - body: {fileID: 21300000, guid: 1b48b9b9580a52a43a5e6ffe917d0988, type: 3}
+    arm: {fileID: 21300000, guid: e9effe9a41ebc3f4ebcb327c736d6501, type: 3}
+    kind: 0
+    grip: {x: 0.23837881, y: -0.17630099}
+    angle: 4
+    flash: 1
+  - body: {fileID: 21300000, guid: 92a8945db7dd49b478b7f480e3f728a1, type: 3}
+    arm: {fileID: 21300000, guid: 2a094979e091a794783779f9d8f9f9c4, type: 3}
+    kind: 0
+    grip: {x: 0.25723547, y: -0.17928304}
+    angle: 3
+    flash: 0.57
+  - body: {fileID: 21300000, guid: 3e78e15c4789777498cc59ea3d8a851d, type: 3}
+    arm: {fileID: 21300000, guid: 6fcb090635e12eb49bf3b6dd9f7805c0, type: 3}
+    kind: 0
+    grip: {x: 0.29481518, y: -0.18738331}
+    angle: 1
+    flash: 0
+  - body: {fileID: 21300000, guid: 7410d02c59d610140907e9de9bfc0cc0, type: 3}
+    arm: {fileID: 21300000, guid: 76595dd701bfe5f4b9f274b48386ddc6, type: 3}
+    kind: 1
+    grip: {x: 0.3412427, y: 0.4025221}
+    angle: 120
+    flash: 0
+  - body: {fileID: 21300000, guid: 1a2ac0ce58fe329478dbe3fbc11ec5da, type: 3}
+    arm: {fileID: 21300000, guid: 604f4f9b38a667a429c512daf43ba814, type: 3}
+    kind: 1
+    grip: {x: 0.21471243, y: 0.44907057}
+    angle: 140
+    flash: 0
+  - body: {fileID: 21300000, guid: b0abcec1b5e186141a3aab7f63c18901, type: 3}
+    arm: {fileID: 21300000, guid: 972e1f3843466a5459d3224037a6a580, type: 3}
+    kind: 1
+    grip: {x: 0.51422524, y: 0.20487565}
+    angle: 45
+    flash: 0
+  - body: {fileID: 21300000, guid: 7aee93148f15aba45876cc07b441cc5d, type: 3}
+    arm: {fileID: 21300000, guid: 9ab7cad2524907a4c9d37f8f037b65f7, type: 3}
+    kind: 1
+    grip: {x: 0.5101334, y: -0.11191286}
+    angle: -20
+    flash: 0
+  - body: {fileID: 21300000, guid: bc0413fe4c9d34441ac4d24f3729485b, type: 3}
+    arm: {fileID: 21300000, guid: 539ae32e31d54d8439292e33ebe065f9, type: 3}
+    kind: 1
+    grip: {x: 0.38565907, y: -0.26823786}
+    angle: -60
+    flash: 0
+  - body: {fileID: 21300000, guid: 7e8fbfd44cdae3a418caeb65f8017d03, type: 3}
+    arm: {fileID: 21300000, guid: cb6ce8bbc25f088459f713c4e3889cf7, type: 3}
+    kind: 1
+    grip: {x: 0.27371597, y: -0.25182915}
+    angle: -30
+    flash: 0

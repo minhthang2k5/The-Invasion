@@ -1,0 +1,115 @@
+using Invasion.Core;
+using Invasion.Data;
+using UnityEngine;
+
+namespace Invasion.Player
+{
+    // MEC-01: bơi 2D bằng WASD (có quán tính nước) + dash theo hướng di chuyển,
+    // đứng yên thì dash theo hướng chuột. Không xuyên tường (Collision Detection = Continuous).
+    [RequireComponent(typeof(Rigidbody2D))]
+    public class PlayerMovement : MonoBehaviour
+    {
+        [SerializeField] private PlayerConfig config;
+        [SerializeField] private SpriteRenderer spriteRenderer;
+
+        private Rigidbody2D rb;
+        private PlayerInputReader input;
+        private PlayerHealth health;
+
+        private float dashTimer;
+        private float dashCooldownTimer;
+        private Vector2 dashDirection;
+        private float lastDashDeniedToast;
+
+        public PlayerConfig Config => config;
+        public bool IsDashing => dashTimer > 0f;
+        /// <summary>0 = vừa dash, 1 = sẵn sàng. Dùng cho icon dash trên HUD.</summary>
+        public float DashReady01 => config.dashCooldown <= 0f ? 1f : 1f - Mathf.Clamp01(dashCooldownTimer / config.dashCooldown);
+        public bool DashReady => dashCooldownTimer <= 0f;
+        public Vector2 Velocity => rb.linearVelocity;
+        /// <summary>Hướng ngắm chuẩn hóa từ người chơi tới con trỏ.</summary>
+        public Vector2 AimDirection
+        {
+            get
+            {
+                Vector2 d = input.AimWorld - (Vector2)transform.position;
+                return d.sqrMagnitude > 0.0001f ? d.normalized : Vector2.right;
+            }
+        }
+
+        private void Awake()
+        {
+            rb = GetComponent<Rigidbody2D>();
+            input = GetComponent<PlayerInputReader>();
+            health = GetComponent<PlayerHealth>();
+            if (spriteRenderer == null) spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+
+            rb.gravityScale = 0f;
+            rb.linearDamping = config.waterDrag;
+            rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+            rb.interpolation = RigidbodyInterpolation2D.Interpolate;
+            rb.constraints = RigidbodyConstraints2D.FreezeRotation;
+        }
+
+        private void Update()
+        {
+            if (Time.timeScale == 0f) return;
+
+            if (dashCooldownTimer > 0f) dashCooldownTimer -= Time.deltaTime;
+
+            if (health != null && health.IsDead) return;
+
+            if (input.DashPressed)
+            {
+                if (DashReady && !IsDashing) StartDash();
+                else if (Time.unscaledTime - lastDashDeniedToast > 0.75f)
+                {
+                    lastDashDeniedToast = Time.unscaledTime;
+                    GameEvents.RaiseToast("Dash chưa hồi");
+                }
+            }
+
+            if (spriteRenderer != null)
+                spriteRenderer.flipX = input.AimWorld.x < transform.position.x;
+        }
+
+        private void FixedUpdate()
+        {
+            if (health != null && health.IsDead)
+            {
+                rb.linearVelocity = Vector2.zero;
+                dashTimer = 0f;
+                return;
+            }
+
+            if (IsDashing)
+            {
+                rb.linearVelocity = dashDirection * config.dashSpeed;
+                dashTimer -= Time.fixedDeltaTime;
+                return;
+            }
+
+            // Lực kéo về tốc độ mục tiêu + bù lực cản để tốc độ ổn định đúng bằng moveSpeed.
+            // Dùng AddForce (không gán velocity) để dòng chảy (CurrentZone) vẫn đẩy được người chơi.
+            Vector2 target = input.Move * config.moveSpeed;
+            Vector2 force = (target - rb.linearVelocity) * config.acceleration + target * config.waterDrag;
+            rb.AddForce(force * rb.mass);
+        }
+
+        private void StartDash()
+        {
+            dashDirection = input.Move.sqrMagnitude > 0.01f ? input.Move.normalized : AimDirection;
+            dashTimer = config.dashDuration;
+            dashCooldownTimer = config.dashCooldown;
+        }
+
+        /// <summary>Dịch chuyển tức thời (hồi sinh, tải game).</summary>
+        public void Teleport(Vector2 position)
+        {
+            rb.position = position;
+            transform.position = position;
+            rb.linearVelocity = Vector2.zero;
+            dashTimer = 0f;
+        }
+    }
+}

@@ -19,6 +19,7 @@ namespace Invasion.EditorTools
 
             var gun = AssetDatabase.LoadAssetAtPath<WeaponConfig>("Assets/_Project/Data/Weapons/GunBasic.asset");
             gun.useSound = fire;
+            gun.hitSound = AssetDatabase.LoadAssetAtPath<AudioClip>(SfxDir + "/gun_basic_hit.wav");
             gun.reloadSound = AssetDatabase.LoadAssetAtPath<AudioClip>(SfxDir + "/gun_basic_reload.wav");
             EditorUtility.SetDirty(gun);
             var knife = AssetDatabase.LoadAssetAtPath<WeaponConfig>("Assets/_Project/Data/Weapons/KnifeBasic.asset");

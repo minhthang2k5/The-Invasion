@@ -59,7 +59,11 @@ namespace Invasion.Player
                 if (target == null && other.isTrigger) continue; // vùng an toàn, dòng chảy...
 
                 Vector2 point = Hits[i].distance > 0f ? Hits[i].point : start;
-                target?.TakeDamage(config.damage, point);
+                if (target != null)
+                {
+                    target.TakeDamage(config.damage, point);
+                    if (owner.TryGetComponent(out PlayerCombat combat)) combat.NotifyHit(config);
+                }
                 HitEffect.Spawn(config.impactSprite, point, target != null ? 1f : 0.6f);
                 Release();
                 return;

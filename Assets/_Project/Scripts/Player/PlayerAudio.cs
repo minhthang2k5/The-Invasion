@@ -41,6 +41,7 @@ namespace Invasion.Player
             movement.Dashed += OnDashed;
             combat.Used += OnWeaponUsed;
             combat.ReloadStarted += OnReload;
+            combat.TargetHit += OnTargetHit;
             GameEvents.PlayerRespawned += StopReload; // hồi sinh là đầy đạn
             GameEvents.PlayerHit += OnHurt;
         }
@@ -50,6 +51,7 @@ namespace Invasion.Player
             movement.Dashed -= OnDashed;
             combat.Used -= OnWeaponUsed;
             combat.ReloadStarted -= OnReload;
+            combat.TargetHit -= OnTargetHit;
             GameEvents.PlayerRespawned -= StopReload;
             GameEvents.PlayerHit -= OnHurt;
         }
@@ -60,6 +62,7 @@ namespace Invasion.Player
             if (weapon.reloadSound != null) reloadSource.PlayOneShot(weapon.reloadSound, weaponVolume);
         }
 
+        private void OnTargetHit(WeaponConfig weapon) => Play(weapon.hitSound, weaponVolume);
         private void StopReload() => reloadSource.Stop();
         private void OnDashed() => Play(dashSound, dashVolume);
         private void OnWeaponUsed(WeaponConfig weapon) => Play(weapon.useSound, weaponVolume);

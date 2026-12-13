@@ -346,3 +346,128 @@ for name, fn in (('nap_4_dien_tu', reload_digital), ('nap_5_cuon_tu', reload_mag
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
         w.writeframes((s*32767).astype('<i2').tobytes())
     print(name, round(len(s)/SR, 2), 's')
+
+
+# ---------- đạn trúng mục tiêu (ngắn để bắn liên tục không dính) ----------
+def hit_flesh():                      # 1: "phụp" vào thịt, bọt bật ra
+    x = t(.18)
+    s = sweep(x, 420, 90, .02)*env(x, .001, .04)*1.2 + noise(x, 300, 2200)*env(x, .0005, .018)*.8
+    bubbles(s, 6, .025, .09, 600, 1500, .2)
+    return band(np.tanh(s*1.3), 60, 3500)
+
+def hit_spark():                      # 2: tia năng lượng nổ "xẹt"
+    x = t(.2)
+    s = noise(x, 2000, 9000)*env(x, .0003, .03)*(1 + .8*np.sign(np.sin(2*np.pi*95*x)))*.5
+    s += sweep(x, 2600, 500, .02)*env(x, .001, .035)*.7 + sweep(x, 220, 80, .02)*env(x, .001, .04)*.6
+    return echo(band(s, 100, 9000), .03, .25, n=2, tail=.05)
+
+def hit_tick():                       # 3: "cốc" đanh, ting nhẹ báo trúng
+    x = t(.16)
+    s = noise(x, 900, 5000)*env(x, .0003, .008) + sweep(x, 700, 200, .012)*env(x, .001, .025)*.9
+    ting = (np.sin(2*np.pi*1760*x) + .5*np.sin(2*np.pi*2640*x))*env(x, .001, .045)*.35
+    return band(s + ting, 150, 8000)
+
+def save_hit(path, shot):
+    shot = shot/np.abs(shot).max()*.8
+    fade = int(SR*.01); shot[-fade:] *= np.linspace(1, 0, fade)
+    step = int(SR*.25)                                  # đúng nhịp bắn
+    demo = np.zeros(int(SR*.8) + step*3 + len(shot))
+    demo[:len(shot)] += shot
+    for i in range(4):
+        k = int(SR*.8) + step*i
+        demo[k:k+len(shot)] += shot
+    with wave.open(path, 'wb') as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((np.clip(demo, -1, 1)*32767).astype('<i2').tobytes())
+    print(path, round(len(shot)/SR, 3), 's')
+
+for name, fn in (('trung_1_phup', hit_flesh), ('trung_2_xet', hit_spark), ('trung_3_coc', hit_tick)):
+    save_hit(f'{sys.argv[1]}/{name}.wav', fn())
+
+
+# ---------- cá đỏ cắn trúng ----------
+def bite_crunch():                    # 1: "rộp" hai hàm sập, giáp kêu rắc
+    x = t(.3)
+    s = np.zeros(len(x))
+    for start, g in ((0, 1.0), (.028, .7), (.055, .85)):
+        y = np.clip(x - start, 0, None)
+        s += noise(x, 500, 4200)*env(y, .0004, .011)*(x >= start)*g
+    s += sweep(x, 210, 60, .02)*env(x, .001, .06)
+    return echo(band(np.tanh(s*1.6), 60, 5500), .04, .2)
+
+def bite_snap():                      # 2: "phập" đanh, răng nghiến kim loại
+    x = t(.3)
+    s = noise(x, 1200, 7000)*env(x, .0003, .012)*1.2 + sweep(x, 320, 80, .015)*env(x, .001, .04)
+    grind = (np.sin(2*np.pi*1150*x) + .7*np.sin(2*np.pi*1730*x))*(1 + np.sign(np.sin(2*np.pi*60*x)))/2
+    y = np.clip(x - .03, 0, None)
+    s += grind*env(y, .004, .06)*(x >= .03)*.22
+    return echo(band(s, 100, 8000), .035, .22)
+
+def bite_growl():                     # 3: gầm ngắn rồi ngoạm
+    x = t(.4)
+    growl = np.tanh(5*sweep(x, 170, 85, .08))*(1 + .8*np.sin(2*np.pi*31*x))*np.sin(np.pi*np.clip(x/.14, 0, 1))*.6
+    y = np.clip(x - .11, 0, None)
+    chomp_ = (noise(x, 250, 2800)*env(y, .0005, .02) + sweep(y, 190, 48, .02)*env(y, .001, .07))*(x >= .11)*1.2
+    out = band(growl + chomp_, 50, 3200)
+    bubbles(out, 10, .14, .18, 350, 900, .18)
+    return echo(out, .05, .2)
+
+def save_bite(path, shot):
+    shot = shot/np.abs(shot).max()*.8
+    fade = int(SR*.015); shot[-fade:] *= np.linspace(1, 0, fade)
+    gap = int(SR*.9)
+    demo = np.zeros(gap + len(shot))
+    demo[:len(shot)] += shot; demo[gap:] += shot
+    with wave.open(path, 'wb') as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((np.clip(demo, -1, 1)*32767).astype('<i2').tobytes())
+    print(path, round(len(shot)/SR, 3), 's')
+
+for name, fn in (('can_1_rop', bite_crunch), ('can_2_phap', bite_snap), ('can_3_gam', bite_growl)):
+    save_bite(f'{sys.argv[1]}/{name}.wav', fn())
+
+
+def snarl(x, f0, f1, rough, depth=1.0):
+    """Tiếng gầm: răng cưa trượt cao độ, rung mạnh, qua méo và các dải cộng hưởng cổ họng."""
+    f = f1 + (f0 - f1)*np.exp(-x/.12) + 12*np.sin(2*np.pi*11*x) + 9*band(rng.standard_normal(len(x)), 5, 40)*8
+    ph = np.cumsum(f)/SR
+    saw = 2*(ph % 1) - 1
+    am = 1 + depth*np.sin(2*np.pi*np.cumsum(rough + 8*np.sin(2*np.pi*3*x))/SR)
+    src = np.tanh(3.5*(saw + .5*noise(x, 80, 1500))*am)
+    return band(src, 250, 750)*1.3 + band(src, 900, 1600)*.8 + band(src, 45, 220)
+
+def chomps(x, times, lo, hi, gain=1.0):
+    s = np.zeros(len(x))
+    for start, g in times:
+        y = np.clip(x - start, 0, None); on = x >= start
+        s += (noise(x, lo, hi)*env(y, .0004, .016) + sweep(y, 180, 40, .018)*env(y, .001, .07)*1.2)*on*g*gain
+    return s
+
+def bite_beast():                     # 4: gầm trầm như thú rồi ngoạm mạnh
+    x = t(.6)
+    s = snarl(x, 190, 68, 34)*np.clip(x/.04, 0, 1)*np.exp(-np.clip(x - .22, 0, None)/.1)*.9
+    s += chomps(x, ((.13, 1.0), (.17, .8)), 200, 3500, 1.4)
+    return echo(band(np.tanh(s*1.7), 40, 4500), .055, .28)
+
+def bite_shriek():                    # 5: rít chói lao tới rồi "phập"
+    x = t(.55)
+    f = 520 + 900*np.sin(np.pi*np.clip(x/.2, 0, 1)) + 70*np.sin(2*np.pi*43*x)
+    ph = 2*np.pi*np.cumsum(f)/SR
+    scream = np.tanh(4*(np.sin(ph) + .7*np.sin(1.49*ph) + .6*noise(x, 1500, 5000)))
+    s = band(scream, 500, 5500)*np.clip(x/.025, 0, 1)*np.exp(-np.clip(x - .17, 0, None)/.05)*.55
+    s += snarl(x, 160, 70, 46)*np.clip((x - .1)/.05, 0, 1)*np.exp(-np.clip(x - .28, 0, None)/.08)*.55
+    s += chomps(x, ((.18, 1.0), (.215, .7)), 600, 6000, 1.4)
+    return echo(band(np.tanh(s*1.5), 45, 7000), .06, .3)
+
+def bite_maul():                      # 6: ngoạm lắc liên hồi, xương răng nghiến
+    x = t(.65)
+    s = chomps(x, ((0, 1.0), (.09, .75), (.17, .9), (.27, .6)), 250, 3000, 1.3)
+    shake = .5 + .5*np.abs(np.sin(2*np.pi*11*x))
+    s += snarl(x, 130, 75, 26, 1.0)*shake*np.clip(x/.02, 0, 1)*np.exp(-np.clip(x - .3, 0, None)/.09)*.75
+    for _ in range(26):                                      # tiếng nghiến lạo xạo
+        y = t(.012); k = int(SR*rng.uniform(.01, .34))
+        s[k:k+len(y)] += noise(y, 1500, 6000)*env(y, .0003, .003)*rng.uniform(.2, .55)
+    return echo(band(np.tanh(s*1.7), 40, 5000), .05, .24)
+
+for name, fn in (('can_4_thu_du', bite_beast), ('can_5_rit', bite_shriek), ('can_6_nghien', bite_maul)):
+    save_bite(f'{sys.argv[1]}/{name}.wav', fn())

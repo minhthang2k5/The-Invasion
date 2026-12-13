@@ -32,6 +32,11 @@ namespace Invasion.Player
         /// <summary>Vừa bắt đầu nạp đạn.</summary>
         public event Action<WeaponConfig> ReloadStarted;
 
+        /// <summary>Đạn vừa trúng một mục tiêu nhận được sát thương.</summary>
+        public event Action<WeaponConfig> TargetHit;
+
+        internal void NotifyHit(WeaponConfig weapon) => TargetHit?.Invoke(weapon);
+
         /// <summary>Số viên còn trong băng.</summary>
         public int Ammo { get; private set; }
         public bool IsReloading => reloadTimer > 0f;

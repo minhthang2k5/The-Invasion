@@ -32,6 +32,8 @@ namespace Invasion.Data
         public AudioClip useSound;
         [Tooltip("Nên dài bằng reloadTime.")]
         public AudioClip reloadSound;
+        [Tooltip("Đạn trúng quái/bia (bắn vào tường thì im).")]
+        public AudioClip hitSound;
 
         [Header("Súng")]
         public Sprite projectileSprite;

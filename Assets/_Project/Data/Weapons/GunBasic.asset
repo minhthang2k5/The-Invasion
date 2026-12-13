@@ -24,6 +24,7 @@ MonoBehaviour:
   lowAmmo: 6
   useSound: {fileID: 8300000, guid: a2a27a6170da33649b40860999bb1be5, type: 3}
   reloadSound: {fileID: 8300000, guid: 9add25e24a1d315499690f106043567a, type: 3}
+  hitSound: {fileID: 8300000, guid: b56c9d1bfe3a0a54b84d41a9178cc621, type: 3}
   projectileSprite: {fileID: 21300000, guid: b38bc7ffe9d9a9341aecf5e4a634dd7c, type: 3}
   impactSprite: {fileID: 21300000, guid: 47e596552fbb3954d859c9e695efdf8d, type: 3}
   projectileSpeed: 18

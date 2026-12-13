@@ -514,10 +514,9 @@ namespace Invasion.EditorTools
             if (old != null) Object.DestroyImmediate(old);
             var group = new GameObject(SandboxRootName).transform;
 
-            PlaceChest(chestPrefab, group, "Chest_A", "sandbox_b_chest_a", new Vector3(13.5f, -10f, 0f),
-                ("metal_silver", 3), ("gem_blue", 2), ("journal_b1_01", 1));
-            PlaceChest(chestPrefab, group, "Chest_B", "sandbox_b_chest_b", new Vector3(60.5f, -10f, 0f),
-                ("metal_gold", 2), ("gem_red", 1), ("boss_shark_tooth", 1));
+            // Món cố định; phần còn lại do bảng rơi đồ (B3) thêm vào nếu đã chạy menu B/4.
+            PlaceChest(chestPrefab, group, "Chest_A", "sandbox_b_chest_a", new Vector3(13.5f, -10f, 0f), ("journal_b1_01", 1));
+            PlaceChest(chestPrefab, group, "Chest_B", "sandbox_b_chest_b", new Vector3(60.5f, -10f, 0f), ("boss_shark_tooth", 1));
 
             PlacePickup(pickupPrefab, group, "metal_silver", 2, "sandbox_b_pickup_1", new Vector3(11.5f, -9.3f, 0f));
             PlacePickup(pickupPrefab, group, "gem_green", 1, "sandbox_b_pickup_2", new Vector3(31.5f, -4.4f, 0f));   // trên khối đá nổi
@@ -525,6 +524,7 @@ namespace Invasion.EditorTools
 
             if (Object.FindAnyObjectByType<InventoryScreen>() == null)
                 PrefabUtility.InstantiatePrefab(screenPrefab, SceneManager.GetActiveScene());
+            LootBuilder.PopulateSandbox(group);
             var noticePrefab = AssetDatabase.LoadAssetAtPath<GameObject>(NoticeHudBuilder.PrefabPath);
             if (noticePrefab != null && Object.FindAnyObjectByType<PromptToastHUD>() == null)
                 PrefabUtility.InstantiatePrefab(noticePrefab, SceneManager.GetActiveScene());

@@ -24,7 +24,10 @@ namespace Invasion.World
 
         [Tooltip("Id duy nhất, vd \"chest_b1_01_a\".")]
         [SerializeField] private string id = "chest";
+        [Tooltip("Món cố định (vd nhật ký, vật phẩm nhiệm vụ).")]
         [SerializeField] private List<Entry> contents = new List<Entry>();
+        [Tooltip("Tùy chọn: thêm món ngẫu nhiên. Tung theo seed của id nên tải lại game vẫn ra đúng các món cũ.")]
+        [SerializeField] private LootTable lootTable;
         [SerializeField] private ItemPickup pickupPrefab;
 
         [Header("Hình & tiếng")]
@@ -71,19 +74,30 @@ namespace Invasion.World
                 Debug.LogWarning($"[Chest] {name}: chưa gán pickupPrefab.");
                 return 0;
             }
+            var items = Contents();
             int spawned = 0;
-            float start = -(contents.Count - 1) * dropSpacing * 0.5f;
-            for (int i = 0; i < contents.Count; i++)
+            float start = -(items.Count - 1) * dropSpacing * 0.5f;
+            for (int i = 0; i < items.Count; i++)
             {
-                var entry = contents[i];
-                if (entry == null || entry.item == null) continue;
                 string itemId = $"{id}_item{i}";
                 if (GameProgress.HasFlag(itemId)) continue; // đã nhặt ở lần chơi trước
                 Vector3 rest = transform.position + new Vector3(start + i * dropSpacing, dropHeight, 0f);
                 Vector3? from = animate ? transform.position + Vector3.up * 0.5f : (Vector3?)null;
-                if (ItemPickup.Spawn(pickupPrefab, entry.item, entry.count, rest, itemId, from) != null) spawned++;
+                if (ItemPickup.Spawn(pickupPrefab, items[i].item, items[i].count, rest, itemId, from) != null) spawned++;
             }
             return spawned;
+        }
+
+        /// <summary>Món cố định + kết quả tung lootTable (seed theo id → luôn ra cùng một danh sách, cùng thứ tự).</summary>
+        private List<LootDrop> Contents()
+        {
+            var items = new List<LootDrop>();
+            foreach (var entry in contents)
+                if (entry != null && entry.item != null)
+                    items.Add(new LootDrop { item = entry.item, count = entry.count });
+            if (lootTable != null)
+                lootTable.Roll(new System.Random(LootTable.StableSeed(id)), items);
+            return items;
         }
 
         private void UpdateVisual()

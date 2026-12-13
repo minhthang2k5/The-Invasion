@@ -27,5 +27,10 @@ namespace Invasion.Data
         [Range(0f, 1f)] public float pointRefillFraction = 1f / 3f;
         [Tooltip("Thời gian (giây) trước khi điểm oxy dùng lại được. GDD ghi 3s là giá trị thử; đề xuất 15s.")]
         public float pointResetTime = 15f;
+
+        [Header("Âm thanh điểm oxy")]
+        public AudioClip useSound;
+        [Tooltip("Trai mở lại, dùng được tiếp.")]
+        public AudioClip readySound;
     }
 }

@@ -741,3 +741,81 @@ for name, attack, block in (('cua_1_da', crab_stone_attack, crab_stone_block),
     if name == 'cua_1_da':                                # nhóm chọn bộ 1
         save_clip(f'{sys.argv[1]}/crab_orange_attack.wav', clips[0])
         save_clip(f'{sys.argv[1]}/crab_orange_block.wav', clips[1])
+
+
+# ---------- điểm hồi oxy (trai ngậm bóng khí) ----------
+# Mỗi bộ: tiếng nạp (bóng vỡ, hít khí) và tiếng báo trai đã mở lại.
+def blip(f, d, rise=5.0, gain=1.0):
+    y = t(d)
+    return np.sin(2*np.pi*(f*y + f*rise*y*y))*np.sin(np.pi*y/d)**2*gain
+
+def bell(f, d, decay, gain=1.0):
+    y = t(d)
+    return sum(a*np.sin(2*np.pi*f*r*y)*np.exp(-y/(decay/r)) for r, a in ((1, 1.0), (2.76, .45), (5.4, .2)))*np.minimum(y/.003, 1)*gain
+
+def oxy_bubble_use():                 # 1: "bóc" bóng vỡ rồi bọt ùa vào "ùng ục"
+    out = np.zeros(int(SR*1.0))
+    y = t(.09)
+    put(out, 0, sweep(y, 900, 240, .012)*env(y, .0008, .022)*1.3 + noise(y, 800, 5000)*env(y, .0005, .008)*.6)
+    bubbles(out, 34, .05, .55, 320, 1100, .55)
+    x = t(.8)
+    put(out, .05, noise(x, 200, 1400)*np.sin(np.pi*x/.8)**2*.22)
+    for i, f in enumerate((420, 560, 750)):
+        put(out, .5 + .09*i, blip(f, .09, 4, .5))
+    return echo(band(out, 60, 5000), .06, .25)
+
+def oxy_bubble_ready():
+    out = np.zeros(int(SR*.6))
+    put(out, 0, blip(520, .1, 5, .8)); put(out, .11, blip(780, .16, 6, 1.0))
+    bubbles(out, 6, .1, .25, 700, 1300, .3)
+    return echo(out, .07, .3)
+
+def oxy_breath_use():                 # 2: hít sâu qua bình khí, có tiếng nạp đầy dần
+    out = np.zeros(int(SR*1.15))
+    y = t(.07); put(out, 0, click(500, 4000, .012, body=240, d=.07))
+    x = t(.85)
+    shape = np.minimum(x/.45, 1)**1.4*np.clip((.85 - x)/.25, 0, 1)
+    put(out, .05, moving_noise(x, 600, 3600, .35)*shape*.9)
+    put(out, .05, (np.sin(2*np.pi*np.cumsum(260 + 320*(x/.85))/SR) + .4*np.sin(2*np.pi*np.cumsum(520 + 640*(x/.85))/SR))*shape*.18)
+    bubbles(out, 10, .65, .3, 500, 1000, .35)
+    put(out, .9, click(900, 5000, .01, body=330, d=.08)*.8)
+    return echo(out, .05, .18)
+
+def oxy_breath_ready():
+    out = np.zeros(int(SR*.7))
+    ticks(out, 0, .14, 5, 500, 2400, .45)               # vỏ trai hé kẽo kẹt
+    put(out, .15, bell(1320, .45, .12, .7))
+    bubbles(out, 5, .15, .2, 600, 1100, .3)
+    return echo(out, .06, .25)
+
+def oxy_crystal_use():                # 3: chuỗi chuông pha lê đi lên, lấp lánh kiểu "hồi phục"
+    out = np.zeros(int(SR*1.2))
+    for i, f in enumerate((523, 659, 784, 1047, 1319)):
+        put(out, .02 + .085*i, bell(f, .6, .16, .55 + .1*i))
+    x = t(.9)
+    put(out, .05, noise(x, 4000, 11000)*np.sin(np.pi*x/.9)**2*(.6 + .4*np.sin(2*np.pi*13*x))*.14)
+    put(out, 0, np.sin(2*np.pi*np.cumsum(130 + 180*(x/.9))/SR)*np.sin(np.pi*x/.9)*.3)
+    bubbles(out, 9, .1, .5, 600, 1400, .2)
+    return echo(out, .09, .35)
+
+def oxy_crystal_ready():
+    out = np.zeros(int(SR*.8))
+    put(out, 0, bell(1047, .5, .16, .6)); put(out, .12, bell(1568, .6, .2, .8))
+    return echo(out, .09, .35)
+
+def save_oxy(path, use, ready):
+    use = use/np.abs(use).max()*.8
+    ready = ready/np.abs(ready).max()*.6
+    demo = np.zeros(int(SR*3.0))
+    put(demo, .1, use)
+    put(demo, 2.0, ready)
+    save_clip(path, demo)
+    return use, ready
+
+for name, use, ready in (('oxy_1_bong_bong', oxy_bubble_use, oxy_bubble_ready),
+                         ('oxy_2_hit_khi', oxy_breath_use, oxy_breath_ready),
+                         ('oxy_3_pha_le', oxy_crystal_use, oxy_crystal_ready)):
+    clips = save_oxy(f'{sys.argv[1]}/{name}.wav', use(), ready())
+    if name == 'oxy_1_bong_bong':                         # nhóm chọn bộ 1
+        save_clip(f'{sys.argv[1]}/oxygen_use.wav', clips[0])
+        save_clip(f'{sys.argv[1]}/oxygen_ready.wav', clips[1])

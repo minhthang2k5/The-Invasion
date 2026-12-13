@@ -89,7 +89,7 @@ namespace Invasion.Player
                 Vector2 point = Hits[i].distance > 0f ? Hits[i].point : start;
                 target.TakeDamage(config.skillDamage, point);
                 HitEffect.Spawn(config.impactSprite, point, 2f);
-                owner.NotifyHit(config);
+                if (!(target is IMeleeTarget)) owner.NotifyHit(config);
             }
         }
 

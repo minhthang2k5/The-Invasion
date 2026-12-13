@@ -23,6 +23,7 @@ namespace Invasion.Data
 
         [Header("Máu & hồi sinh (MEC-06)")]
         public float lowHealthThreshold = 0.3f; // HUD cảnh báo dưới mức này
+        public float stunImmunity = 1.5f; // sau khi hết tê, chừng này giây không bị tê lại
         public float maxHealth = 100f;
         [Tooltip("Thời gian bất tử sau khi trúng đòn.")]
         public float hitInvulnerability = 0.6f;

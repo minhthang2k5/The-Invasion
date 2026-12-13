@@ -595,3 +595,149 @@ with wave.open(f'{sys.argv[1]}/camap_2_tuluc.wav', 'wb') as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
     w.writeframes((s*32767).astype('<i2').tobytes())
 print('camap_2_tuluc', round(len(s)/SR, 2), 's')
+
+
+# ---------- sứa phóng điện: 0,8 s tụ (khớp windupTime) rồi bắn ----------
+CHG = .8
+
+def crackle(x, rate, lo=1500, hi=9000):
+    """Lách tách: các xung điện ngẫu nhiên, mật độ theo mảng rate (xung mỗi giây)."""
+    hits = (rng.random(len(x)) < rate/SR).astype(float)*rng.uniform(.4, 1, len(x))
+    y = t(.006); k = noise(y, lo, hi)*env(y, .0002, .0015)
+    return np.convolve(hits, k)[:len(x)]
+
+def buzz(x, f0):
+    """Tiếng rè của hồ quang: xung vuông méo, cao độ theo mảng f0."""
+    ph = np.cumsum(f0)/SR
+    s = np.sign(np.sin(2*np.pi*ph))*.6 + np.sin(2*np.pi*ph*2.01)*.4
+    return s*(.65 + .35*np.sign(np.sin(2*np.pi*np.cumsum(60 + 25*np.sin(2*np.pi*7*x))/SR)))
+
+def jelly_arc():                      # 1: lách tách dồn dập rồi "XẸT" đanh
+    x = t(CHG + .65); c = np.clip(x/CHG, 0, 1); on = x < CHG; y = np.clip(x - CHG, 0, None); f_ = x >= CHG
+    s = crackle(x, 20 + 260*c**2)*on*(.3 + .9*c) + buzz(x, 70 + 150*c**2)*c**2*on*.22
+    s += noise(x, 1500, 11000)*env(y, .0004, .09)*f_*1.3 + buzz(x, 900*np.exp(-y/.07) + 90)*env(y, .001, .12)*f_*.6
+    s += sweep(y, 160, 45, .05)*env(y, .002, .14)*f_*1.0 + crackle(x, 220*np.exp(-y/.16))*f_*.8
+    return echo(band(np.tanh(s*1.3), 60, 10000), .055, .25, tail=.15)
+
+def jelly_wet():                      # 2: điện dưới nước: ù rền, bọt sủi, nổ "bùm-zzz"
+    x = t(CHG + .7); c = np.clip(x/CHG, 0, 1); on = x < CHG; y = np.clip(x - CHG, 0, None); f_ = x >= CHG
+    hum = np.tanh(3*(np.sin(2*np.pi*np.cumsum(55 + 85*c**1.5)/SR) + .6*np.sin(2*np.pi*np.cumsum(111 + 170*c**1.5)/SR)))
+    s = hum*c**1.3*on*.55 + crackle(x, 10 + 90*c, 600, 3500)*on*.7
+    s += sweep(y, 240, 40, .06)*env(y, .003, .2)*f_*1.3 + buzz(x, 140 + 260*np.exp(-y/.12))*env(y, .002, .2)*f_*.45
+    s += crackle(x, 150*np.exp(-y/.2), 500, 4000)*f_
+    bubbles(s, 34, .15, 1.1, 250, 950, .17)
+    return echo(band(np.tanh(s*1.4), 40, 3600), .09, .36, tail=.2)
+
+def jelly_scifi():                    # 3: rít nạp năng lượng, "píu" ba tia liền nhau
+    x = t(CHG + .65); c = np.clip(x/CHG, 0, 1); on = x < CHG
+    whine = np.sin(2*np.pi*np.cumsum(260 + 1500*c**2)/SR)*(.6 + .4*np.sin(2*np.pi*np.cumsum(10 + 45*c)/SR))
+    s = whine*c*on*.42 + crackle(x, 90*c**2)*on*.6
+    for i, at in enumerate((CHG, CHG + .055, CHG + .11)):           # ba tia
+        y = np.clip(x - at, 0, None); g_ = x >= at
+        s += sweep(y, 3200 - i*350, 280, .035)*env(y, .001, .075)*g_*.6 + noise(x, 2000, 9000)*env(y, .0004, .03)*g_*.55
+    y = np.clip(x - CHG, 0, None); f_ = x >= CHG
+    s += buzz(x, 190 + 0*x)*env(y, .01, .16)*f_*.3 + sweep(y, 150, 55, .04)*env(y, .002, .09)*f_*.8
+    return echo(band(s, 80, 9500), .065, .3, tail=.18)
+
+for name, fn in (('sua_1_ho_quang', jelly_arc), ('sua_2_duoi_nuoc', jelly_wet), ('sua_3_nang_luong', jelly_scifi)):
+    s = fn()
+    s = s/np.abs(s).max()*.82
+    fade = int(SR*.06); s[-fade:] *= np.linspace(1, 0, fade)
+    with wave.open(f'{sys.argv[1]}/{name}.wav', 'wb') as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((s*32767).astype('<i2').tobytes())
+    print(name, round(len(s)/SR, 2), 's')
+
+
+# ---------- cua cam ----------
+# Đòn kẹp: rít dang càng trong CRAB_WIND giây (bằng windupTime) rồi hai càng sập. Đỡ đạn: một tiếng ngắn.
+CRAB_WIND = .55
+
+def ticks(out, start, end, count, lo, hi, gain):
+    """Khớp giáp lách cách, dồn dần về cuối."""
+    for i in range(count):
+        at = start + (end - start)*(i/count)**.6
+        put(out, at, click(lo, hi, .006, body=0, d=.03)*gain*(.45 + .55*i/count))
+
+def ring(x, freqs, decay):
+    return sum(np.sin(2*np.pi*f*x)*np.exp(-x/(decay/(1 + i*.5))) for i, f in enumerate(freqs))/len(freqs)
+
+def crab_stone_attack():              # 1: khớp đá kẽo kẹt rồi "CỐP" nặng
+    out = np.zeros(int(SR*1.0))
+    ticks(out, .02, CRAB_WIND - .03, 16, 500, 2600, .55)
+    x = t(CRAB_WIND)
+    put(out, 0, noise(x, 90, 420)*(x/CRAB_WIND)**2*.45)
+    y = t(.4)
+    hit = noise(y, 600, 5000)*env(y, .0005, .022)*1.1 + sweep(y, 230, 55, .03)*env(y, .002, .1)*1.3
+    put(out, CRAB_WIND, np.tanh(hit*1.8))
+    put(out, CRAB_WIND + .045, click(900, 3500, .02, body=180, d=.12)*.6)
+    return echo(band(out, 40, 6000), .07, .28)
+
+def crab_stone_block():
+    x = t(.22)
+    s = noise(x, 400, 2200)*env(x, .0005, .018) + sweep(x, 420, 150, .012)*env(x, .001, .045)*1.1
+    return echo(np.tanh(s*1.5), .04, .2)
+
+def crab_metal_attack():              # 2: càng nghiến kim loại rồi "KENG-RẬP"
+    out = np.zeros(int(SR*1.1))
+    x = t(CRAB_WIND)
+    rasp = noise(x, 1500, 6000)*(.5 + .5*np.sign(np.sin(2*np.pi*np.cumsum(28 + 60*x/CRAB_WIND)/SR)))
+    put(out, 0, (rasp*.35 + np.sin(2*np.pi*np.cumsum(180 + 520*(x/CRAB_WIND)**2)/SR)*.25)*(x/CRAB_WIND))
+    y = t(.45)
+    hit = noise(y, 1200, 9000)*env(y, .0005, .015) + sweep(y, 170, 60, .025)*env(y, .002, .08)*1.2 \
+        + ring(y, (610, 1370, 2210, 3490), .16)*1.3
+    put(out, CRAB_WIND, np.tanh(hit*1.7))
+    return echo(out, .06, .3)
+
+def crab_metal_block():
+    x = t(.3)
+    s = noise(x, 2500, 10000)*env(x, .0003, .006)*.9 + ring(x, (1480, 2350, 3920), .07)*1.2 \
+        + sweep(x, 3600, 1700, .05)*env(x, .002, .06)*.25          # viên đạn văng ra
+    return echo(s, .045, .25)
+
+def crab_beast_attack():              # 3: rít sùi bọt, gằn rồi ngoạm
+    out = np.zeros(int(SR*1.1))
+    x = t(CRAB_WIND)
+    put(out, 0, noise(x, 2500, 8000)*(x/CRAB_WIND)**1.5*(.6 + .4*np.sin(2*np.pi*34*x))*.45)
+    put(out, .08, snarl(t(CRAB_WIND - .08), 75, 150, 1.0)*np.linspace(.15, .8, len(t(CRAB_WIND - .08))))
+    bubbles(out, 14, .05, CRAB_WIND - .1, 350, 900, .3)
+    y = t(.4)
+    hit = noise(y, 300, 4000)*env(y, .001, .03) + sweep(y, 160, 45, .035)*env(y, .002, .11)*1.4
+    put(out, CRAB_WIND, np.tanh(hit*2.2))
+    put(out, CRAB_WIND + .06, click(700, 3000, .018, body=140, d=.1)*.7)
+    return echo(band(out, 40, 7000), .08, .3)
+
+def crab_beast_block():
+    x = t(.26)
+    s = sweep(x, 260, 80, .02)*env(x, .002, .06)*1.3 + noise(x, 150, 1200)*env(x, .001, .035)*.8 \
+        + np.sin(2*np.pi*(1900*x + 1400*x*x))*env(x, .003, .05)*.22
+    bubbles(s, 3, .04, .1, 500, 900, .25)
+    return echo(np.tanh(s*1.4), .05, .25)
+
+def save_crab(path, attack, block):
+    attack = attack/np.abs(attack).max()*.85
+    block = block/np.abs(block).max()*.7
+    demo = np.zeros(int(SR*3.4))
+    put(demo, .1, attack)
+    for i in range(3):                               # ba viên đạn liên tiếp, đúng nhịp súng
+        put(demo, 1.7 + .25*i, block)
+    put(demo, 2.65, block)
+    with wave.open(path, 'wb') as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((np.clip(demo, -1, 1)*32767).astype('<i2').tobytes())
+    print(path)
+    return attack, block
+
+def save_clip(path, sig):
+    with wave.open(path, 'wb') as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((np.clip(sig, -1, 1)*32767).astype('<i2').tobytes())
+    print(path)
+
+for name, attack, block in (('cua_1_da', crab_stone_attack, crab_stone_block),
+                            ('cua_2_kim_loai', crab_metal_attack, crab_metal_block),
+                            ('cua_3_quai_thu', crab_beast_attack, crab_beast_block)):
+    clips = save_crab(f'{sys.argv[1]}/{name}.wav', attack(), block())
+    if name == 'cua_1_da':                                # nhóm chọn bộ 1
+        save_clip(f'{sys.argv[1]}/crab_orange_attack.wav', clips[0])
+        save_clip(f'{sys.argv[1]}/crab_orange_block.wav', clips[1])

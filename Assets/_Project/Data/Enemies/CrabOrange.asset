@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7ef0a0a9cbbba141875a11f6be1f5cb, type: 3}
+  m_Name: CrabOrange
+  m_EditorClassIdentifier: Assembly-CSharp::Invasion.Data.EnemyConfig
+  id: crab_orange
+  displayName: Cua cam
+  maxHealth: 100
+  patrolSpeed: 0.5
+  patrolRadius: 2
+  chaseSpeed: 1.4
+  acceleration: 8
+  detectRange: 7
+  loseRange: 10
+  attackRange: 0
+  alertTime: 0
+  windupTime: 0.55
+  lungeTime: 0.22
+  recoverTime: 0.2
+  lungeSpeed: 7
+  damage: 18
+  biteRadius: 0
+  biteReach: 0
+  keepMin: 0
+  keepMax: 0
+  fireCooldown: 0
+  boltCount: 0
+  boltSpread: 0
+  boltSpeed: 0
+  boltRange: 0
+  boltRadius: 0
+  stunDuration: 0
+  strikeRange: 2.8
+  strikeCenter: {x: 0, y: 0.7}
+  strikeSize: {x: 2.4, y: 1.4}
+  strikeCooldown: 0.6
+  blockPush: 0.2
+  blockPushPerDamage: 0.015
+  blockHoldTime: 0.6
+  blockSound: {fileID: 8300000, guid: 36718f0dda2f81743b4f5305f1981f90, type: 3}
+  contactDamage: 8
+  knockbackSpeed: 0
+  knockbackTime: 0
+  biteSound: {fileID: 0}
+  attackSound: {fileID: 8300000, guid: d7b25f2a261a7e44c901d880140da570, type: 3}
+  hurtTime: 0.25

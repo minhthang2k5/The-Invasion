@@ -40,7 +40,7 @@ Assets/_Project/
 Luôn kèm: (1) file C# hoàn chỉnh, (2) các bước setup trong Editor (component, collider/trigger, layer/tag, kéo thả field), (3) cách test nhanh trong `_Sandbox_A`.
 
 ## Giá trị đã chốt (chỉnh trong asset, không trong code)
-Oxy cạn sau ~40 s · vào vùng an toàn là oxy đầy ngay · điểm oxy +1/3, reset 15 s · hết oxy −10% máu tối đa/giây · dash theo hướng di chuyển (đứng yên → hướng chuột), cooldown 1 s, bất tử trong dash · súng cơ bản băng 30 viên, tự nạp 1,5 s, đạn dự trữ vô hạn, kỹ năng súng nạp 10 s: tụ lực 0,6 s rồi bắn cá mập xuyên quái, 60 sát thương, tầm 12 (chỉnh trong `WeaponConfig`) · chết → hồi ở checkpoint gần nhất, đầy máu/oxy, boss/công tắc/cửa giữ trạng thái.
+Oxy cạn sau ~40 s · vào vùng an toàn là oxy đầy ngay · điểm oxy +1/3, reset 15 s · hết oxy −10% máu tối đa/giây · dash theo hướng di chuyển (đứng yên → hướng chuột), cooldown 1 s, bất tử trong dash · súng cơ bản băng 30 viên, tự nạp 1,5 s, đạn dự trữ vô hạn, trúng điện của sứa tê liệt 1 s (sau đó 1,5 s không bị lại), cua cam chỉ đi trên đáy, chỉ dao gây sát thương (100 máu), đạn mọi loại súng chỉ đẩy lùi (chỉnh `blockPush` trong `EnemyConfig`), kỹ năng súng nạp 10 s: tụ lực 0,6 s rồi bắn cá mập xuyên quái, 60 sát thương, tầm 12 (chỉnh trong `WeaponConfig`) · chết → hồi ở checkpoint gần nhất, đầy máu/oxy, boss/công tắc/cửa giữ trạng thái.
 
 ## Điều khiển
 WASD bơi · chuột ngắm · chuột trái bắn · chuột phải dao · R nạp đạn · Q kỹ năng súng · Space dash · E tương tác · Tab hành trang · Esc tạm dừng · F1 debug menu (chỉ Editor/Development build).

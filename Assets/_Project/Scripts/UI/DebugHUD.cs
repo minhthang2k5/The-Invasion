@@ -22,6 +22,7 @@ namespace Invasion.UI
         private bool dead;
         private bool hasStatusHud; // StatusHUD (uGUI) đã vẽ máu/oxy/dash
         private bool hasNoticeHud; // PromptToastHUD (uGUI) đã vẽ gợi ý tương tác và thông báo
+        private bool hasPauseMenu; // PauseMenu (uGUI) đã vẽ màn tạm dừng
         private GUIStyle label, center, big;
         private Texture2D white;
 
@@ -30,6 +31,7 @@ namespace Invasion.UI
             if (string.IsNullOrEmpty(Objectives.Main)) Objectives.SetMain(objective);
             hasStatusHud = FindAnyObjectByType<StatusHUD>() != null;
             hasNoticeHud = FindAnyObjectByType<PromptToastHUD>() != null;
+            hasPauseMenu = FindAnyObjectByType<PauseMenu>() != null;
             var player = FindAnyObjectByType<PlayerHealth>();
             if (health == null) health = player;
             if (player != null)
@@ -74,7 +76,7 @@ namespace Invasion.UI
         {
             if (health == null || oxygen == null) return;
             // Màn khác (hành trang) đang tạm dừng game và tự vẽ giao diện: không vẽ đè.
-            if (paused && GameManager.Instance != null && !GameManager.Instance.ShowPauseMenu) return;
+            if (paused && GameManager.Instance != null && (!GameManager.Instance.ShowPauseMenu || hasPauseMenu)) return;
             EnsureStyles();
 
             // StatusHUD nằm góc dưới trái nên chữ mục tiêu lên góc trên.

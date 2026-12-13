@@ -24,6 +24,7 @@ GameObject:
   - component: {fileID: 3440104372282888058}
   - component: {fileID: 8146882325166250001}
   - component: {fileID: 1311576489350072885}
+  - component: {fileID: 4300395536607162027}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -382,6 +383,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Invasion.Player.PlayerProgression
   config: {fileID: 11400000, guid: c81ec31c1c2127a49b6730be1b5ffe59, type: 2}
+--- !u!114 &4300395536607162027
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1578474516048786828}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6de7900e507245949ac03346a71c6047, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Invasion.Audio.AudioChannelVolume
+  channel: 1
+  includeChildren: 1
 --- !u!1 &6154691092583746757
 GameObject:
   m_ObjectHideFlags: 0

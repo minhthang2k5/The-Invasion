@@ -624,6 +624,7 @@ namespace Invasion.EditorTools
             if (noticePrefab != null && Object.FindAnyObjectByType<PromptToastHUD>() == null)
                 PrefabUtility.InstantiatePrefab(noticePrefab, SceneManager.GetActiveScene());
             ProgressionBuilder.PopulateSandbox(); // thanh XP + thông báo nhặt đồ (bỏ qua nếu chưa chạy menu B/5)
+            MenuBuilder.PopulateSandbox();        // menu tạm dừng (bỏ qua nếu chưa chạy menu B/6)
         }
 
         private static void PlaceChest(GameObject prefab, Transform parent, string name, string id, Vector3 position,

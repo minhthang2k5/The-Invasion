@@ -69,7 +69,7 @@ namespace Invasion.World
                 var progression = player.GetComponent<PlayerProgression>();
                 if (progression != null) progression.AddXp(lootTable.xp, transform.position);
             }
-            if (openSound != null) AudioSource.PlayClipAtPoint(openSound, transform.position);
+            if (openSound != null) AudioSource.PlayClipAtPoint(openSound, transform.position, Settings.Volume(AudioChannel.Sfx));
             UpdateVisual();
         }
 

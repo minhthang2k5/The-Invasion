@@ -1004,6 +1004,7 @@ GameObject:
   - component: {fileID: 7204914519183682254}
   - component: {fileID: 8726619459206879650}
   - component: {fileID: 1769305421491168557}
+  - component: {fileID: 4784711591448282442}
   m_Layer: 0
   m_Name: ProgressHUD
   m_TagString: Untagged
@@ -1121,6 +1122,18 @@ MonoBehaviour:
   fadeOut: 0.5
   itemColor: {r: 1, g: 1, b: 1, a: 1}
   xpColor: {r: 1, g: 0.85, b: 0.35, a: 1}
+--- !u!114 &4784711591448282442
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4875432556563035805}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 371ae4968af5cc64d9e7554ba1fb16e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Invasion.UI.UITextScaler
 --- !u!1 &5652092651160659018
 GameObject:
   m_ObjectHideFlags: 0

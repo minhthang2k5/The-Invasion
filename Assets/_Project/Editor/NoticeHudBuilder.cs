@@ -34,6 +34,7 @@ namespace Invasion.EditorTools
             scaler.referenceResolution = new Vector2(1920f, 1080f);
             scaler.matchWidthOrHeight = 1f;
             var hud = root.AddComponent<PromptToastHUD>();
+            root.AddComponent<UITextScaler>(); // cỡ chữ Thường / Lớn (Cài đặt)
 
             // ---- gợi ý tương tác: [E] + chữ, nền tối viền xanh, tự co theo nội dung
             var prompt = New("Prompt", root.transform);

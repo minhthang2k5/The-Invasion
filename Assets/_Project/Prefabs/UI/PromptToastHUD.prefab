@@ -1089,6 +1089,7 @@ GameObject:
   - component: {fileID: 3957722651162470014}
   - component: {fileID: 3625899547416701386}
   - component: {fileID: 2307130011549445485}
+  - component: {fileID: 1472445924953625107}
   m_Layer: 0
   m_Name: PromptToastHUD
   m_TagString: Untagged
@@ -1195,6 +1196,18 @@ MonoBehaviour:
   infoColor: {r: 0.45, g: 0.8, b: 1, a: 1}
   successColor: {r: 0.42, g: 0.95, b: 0.55, a: 1}
   warningColor: {r: 1, g: 0.48, b: 0.32, a: 1}
+--- !u!114 &1472445924953625107
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7072686323462550958}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 371ae4968af5cc64d9e7554ba1fb16e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Invasion.UI.UITextScaler
 --- !u!1 &8241179224972769189
 GameObject:
   m_ObjectHideFlags: 0

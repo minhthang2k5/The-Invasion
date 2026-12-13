@@ -140,6 +140,7 @@ namespace Invasion.EditorTools
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920f, 1080f);
             scaler.matchWidthOrHeight = 1f;
+            root.AddComponent<UITextScaler>(); // cỡ chữ Thường / Lớn (Cài đặt)
 
             // ---- thanh XP góc trên trái
             var xp = Anchored(New("XpBar", root.transform), new Vector2(0f, 1f), new Vector2(24f, -20f), new Vector2(430f, 76f));

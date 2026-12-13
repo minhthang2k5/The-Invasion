@@ -12,6 +12,9 @@
 | Súng cá mập trắng (hình của súng cơ bản) | `Assets/_Project/Art/Weapons/weapon_gun_shark.png` | Script `Docs/ArtPreview/gun_export.py` (dùng `greatwhite.py`, `fish2.py`), do AI Claude viết | 2026-12-13 |
 | Biểu tượng kỹ năng, mỗi súng một ảnh (hàm cá mập) | `Assets/_Project/Art/UI/SkillIcons/` | Script `Docs/ArtPreview/skill_icons.py`, do AI Claude viết | 2026-12-13 |
 | Kỹ năng súng: tụ lực 12 frame, chớp bung 4 frame, tiếng tụ lực và gầm | `Assets/_Project/Art/Weapons/SkillCharge/`, `Audio/SFX/gun_basic_skill.wav` | Script `Docs/ArtPreview/charge_frames.py` và `Docs/gen_sfx.py`, do AI Claude viết | 2026-12-13 |
+| Tileset Căn cứ 1: đá hang, kim loại trạm, xác tàu (mỗi loại 47 ô blob + 3 biến thể), gai biển 4 hướng, ống dẫn đổ nát 10 ô; 128 px/ô, PPU 128 | `Assets/_Project/Art/Environment/Tiles/` | Script `Docs/ArtPreview/gen_tiles.py` (Python + Pillow + numpy + scipy), do AI Claude viết; thiết kế gốc, không dùng ảnh ngoài | 2026-12-13 |
+| Trang trí: san hô nhánh, quạt biển, rong (2), đá nhỏ, tinh thể đột biến, sò, sao biển, hải quỳ, tảo bẹ cao, thạch nhũ, rêu rủ | `Assets/_Project/Art/Environment/Decor/` | Cùng script `gen_tiles.py`, do AI Claude viết | 2026-12-13 |
+| Nền parallax 3 lớp (nước sâu + luồng sáng, vách đá xa, bóng đá gần + rong), lặp ngang liền mạch, PPU 64 | `Assets/_Project/Art/Environment/Backgrounds/` | Cùng script `gen_tiles.py`, do AI Claude viết | 2026-12-13 |
 | Font LiberationSans (TextMeshPro) | `Assets/TextMesh Pro/Fonts/` | Gói TMP Essential Resources của Unity, giấy phép SIL OFL | 2026-12-13 |
 | Tiếng súng cơ bản (B), tiếng dash (2), tiếng dao (1), tiếng trúng đòn (5), tiếng nạp đạn (2), tiếng đạn trúng (1), tiếng cá đỏ cắn (1) | `Assets/_Project/Audio/SFX/` | Tổng hợp bằng script `Docs/gen_sfx.py` (Python + numpy), do AI Claude viết; không dùng mẫu âm ngoài | 2026-12-13 |
 

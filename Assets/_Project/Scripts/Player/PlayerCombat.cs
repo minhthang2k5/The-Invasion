@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace Invasion.Player
 {
-    // MEC-05: chuột trái bắn (giữ để bắn liên tiếp), chuột phải chém, R nạp đạn. Chỉ số nằm trong WeaponConfig.
+    // MEC-05: chuột trái bắn (giữ để bắn liên tiếp), chuột phải chém, R nạp đạn, Q kỹ năng súng. Chỉ số nằm trong WeaponConfig.
     [RequireComponent(typeof(PlayerMovement), typeof(PlayerWeaponVisual))]
     public class PlayerCombat : MonoBehaviour
     {
@@ -25,6 +25,10 @@ namespace Invasion.Player
         private float reloadTimer;
         private int lastShotFrame = -1;
         private float lastReloadToast;
+        private float skillTimer; // giây còn lại tới khi kỹ năng đầy
+        private float lastSkillToast;
+        private float chargeTimer;
+        private WeaponConfig charging; // khẩu đang tụ lực, null = không tụ
 
         /// <summary>Vừa bắn một viên / vung một nhát (cho âm thanh, VFX).</summary>
         public event Action<WeaponConfig> Used;
@@ -37,6 +41,18 @@ namespace Invasion.Player
 
         internal void NotifyHit(WeaponConfig weapon) => TargetHit?.Invoke(weapon);
 
+        /// <summary>Vừa bấm Q: bắt đầu tụ lực.</summary>
+        public event Action<WeaponConfig> SkillCharging;
+        /// <summary>Đang tụ lực thì bị hủy (chết).</summary>
+        public event Action SkillCancelled;
+        public bool IsCharging => charging != null;
+        /// <summary>0 = vừa bấm, 1 = bắn.</summary>
+        public float Charge01 => charging == null || charging.skillChargeTime <= 0f
+            ? 1f : 1f - Mathf.Clamp01(chargeTimer / charging.skillChargeTime);
+
+        /// <summary>Tụ xong, chiêu vừa bắn ra.</summary>
+        public event Action<WeaponConfig> SkillUsed;
+
         /// <summary>Số viên còn trong băng.</summary>
         public int Ammo { get; private set; }
         public bool IsReloading => reloadTimer > 0f;
@@ -48,6 +64,13 @@ namespace Invasion.Player
         public WeaponConfig LastWeapon { get; private set; }
         /// <summary>Còn bắn được, hoặc vừa bắn viên cuối trong frame này (để vẫn phát hình bắn).</summary>
         public bool CanShoot => !IsReloading || lastShotFrame == Time.frameCount;
+        /// <summary>Súng đang trang bị (kỹ năng thuộc về súng này).</summary>
+        public WeaponConfig Gun => weapons.Gun;
+        public bool HasSkill => weapons.Gun != null && weapons.Gun.skillCooldown > 0f;
+        public bool SkillReady => HasSkill && skillTimer <= 0f;
+        public float SkillRemaining => Mathf.Max(0f, skillTimer);
+        /// <summary>0 = vừa dùng, 1 = đầy.</summary>
+        public float Skill01 => HasSkill ? 1f - Mathf.Clamp01(skillTimer / weapons.Gun.skillCooldown) : 0f;
 
         private void Awake()
         {
@@ -71,6 +94,37 @@ namespace Invasion.Player
             loadedGun = weapons.Gun;
             Ammo = loadedGun != null ? loadedGun.magazineSize : 0;
             reloadTimer = 0f;
+            skillTimer = loadedGun != null ? loadedGun.skillCooldown : 0f; // bắt đầu từ trống
+        }
+
+        public bool UseSkill()
+        {
+            if (!SkillReady || IsCharging)
+            {
+                if (HasSkill && Time.unscaledTime - lastSkillToast > 0.75f)
+                {
+                    lastSkillToast = Time.unscaledTime;
+                    GameEvents.RaiseToast("Kỹ năng đang nạp");
+                }
+                return false;
+            }
+            skillTimer = weapons.Gun.skillCooldown;
+            charging = weapons.Gun;
+            chargeTimer = charging.skillChargeTime;
+            LastWeapon = charging;
+            SkillCharging?.Invoke(charging);
+            if (chargeTimer <= 0f) ReleaseSkill();
+            return true;
+        }
+
+        // Bắn theo hướng chuột ở thời điểm tụ xong, nên còn chỉnh ngắm được trong lúc tụ.
+        private void ReleaseSkill()
+        {
+            WeaponConfig gun = charging;
+            charging = null;
+            Vector2 aim = movement.AimDirection;
+            SharkShot.Fire(gun, this, weapons.MuzzleFor(aim), aim);
+            SkillUsed?.Invoke(gun);
         }
 
         public void Reload()
@@ -87,9 +141,15 @@ namespace Invasion.Player
             if (Time.timeScale == 0f) return;
             fireTimer -= Time.deltaTime;
             knifeTimer -= Time.deltaTime;
+            if (skillTimer > 0f) skillTimer -= Time.deltaTime;
 
             if (health != null && health.IsDead)
             {
+                if (IsCharging)
+                {
+                    charging = null;
+                    SkillCancelled?.Invoke();
+                }
                 slashPending = false;
                 return;
             }
@@ -104,6 +164,12 @@ namespace Invasion.Player
             }
 
             if (input.ReloadPressed) Reload();
+            if (input.SkillPressed) UseSkill();
+            if (IsCharging)
+            {
+                if ((chargeTimer -= Time.deltaTime) <= 0f) ReleaseSkill();
+                return; // đang tụ lực thì không bắn thường, không chém
+            }
             if (movement.IsDashing) return;
 
             if (input.FirePressed && IsReloading && Time.unscaledTime - lastReloadToast > 0.75f)

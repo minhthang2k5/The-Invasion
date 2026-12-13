@@ -471,3 +471,127 @@ def bite_maul():                      # 6: ngoạm lắc liên hồi, xương r�
 
 for name, fn in (('can_4_thu_du', bite_beast), ('can_5_rit', bite_shriek), ('can_6_nghien', bite_maul)):
     save_bite(f'{sys.argv[1]}/{name}.wav', fn())
+
+
+# ---------- kỹ năng: cá mập lao đi ----------
+def shark_roar():                     # 1: gầm vang trầm, nước cuộn, ngoạm ở cuối
+    x = t(1.1)
+    s = snarl(x, 150, 55, 28)*np.clip(x/.12, 0, 1)*np.exp(-np.clip(x - .55, 0, None)/.17)*1.1
+    s += moving_noise(x, 250, 2200, .3)*swell(x, .28, .25)*.55
+    s += sweep(x, 90, 45, .3)*swell(x, .15, .3)*.7
+    s += chomps(x, ((.72, 1.0), (.75, .6)), 200, 3000, 1.0)
+    bubbles(s, 30, .15, .75, 300, 900, .16)
+    return echo(band(np.tanh(s*1.6), 35, 3800), .09, .35, tail=.2)
+
+def shark_charge():                   # 2: tụ lực cầu vồng rồi "vút" phóng ra kèm tiếng gầm
+    x = t(1.1)
+    ch = np.sin(2*np.pi*(220*x + 2100*x*x))*np.clip(x/.05, 0, 1)*(x < .25)*(x/.25)
+    for f_ in (523, 659, 784, 1047):                               # hợp âm lấp lánh
+        ch += np.sin(2*np.pi*f_*x)*env(x, .15, .12)*.1
+    y = np.clip(x - .25, 0, None); on = x >= .25
+    boom = sweep(y, 200, 40, .08)*env(y, .004, .2)*1.2*on
+    zoom = moving_noise(x, 5000, 350, .35, 2.0)*env(y, .03, .22)*on*.7
+    roar = snarl(x, 210, 75, 40)*np.clip(y/.06, 0, 1)*np.exp(-np.clip(x - .65, 0, None)/.13)*on*.75
+    return echo(band(np.tanh((ch*.6 + boom + zoom + roar)*1.4), 40, 7000), .08, .32, tail=.2)
+
+def shark_frenzy():                   # 3: rít hung dữ, đớp liên hồi khi lao đi
+    x = t(1.0)
+    s = snarl(x, 260, 90, 52, 1.0)*np.clip(x/.04, 0, 1)*np.exp(-np.clip(x - .5, 0, None)/.16)
+    f_ = 420 + 500*np.sin(np.pi*np.clip(x/.35, 0, 1))
+    s += np.tanh(4*np.sin(2*np.pi*np.cumsum(f_)/SR))*band(noise(x, 900, 4000), 700, 4500)*env(x, .02, .18)*.8
+    s += moving_noise(x, 3500, 500, .25)*swell(x, .1, .25)*.5
+    s += chomps(x, ((.2, .8), (.42, .9), (.62, 1.0), (.66, .6)), 400, 5000, 1.0)
+    bubbles(s, 18, .2, .65, 500, 1300, .12)
+    return echo(band(np.tanh(s*1.7), 45, 6000), .07, .3, tail=.18)
+
+for name, fn in (('camap_1_gam', shark_roar), ('camap_2_phong', shark_charge), ('camap_3_cuong', shark_frenzy)):
+    s = fn()
+    s = s/np.abs(s).max()*.85
+    fade = int(SR*.08); s[-fade:] *= np.linspace(1, 0, fade)
+    with wave.open(f'{sys.argv[1]}/{name}.wav', 'wb') as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((s*32767).astype('<i2').tobytes())
+    print(name, round(len(s)/SR, 2), 's')
+
+
+# ---------- tiếng gầm kiểu con vật thật (nguồn rung thanh quản + cộng hưởng cổ họng di chuyển) ----------
+def voice(x, f0, rough=.18, breath=.35):
+    """Chuỗi xung không đều (khàn) + hơi thở; f0 là mảng cao độ theo thời gian."""
+    jitter = band(rng.standard_normal(len(x)), 8, 45); jitter /= np.abs(jitter).max()
+    ph = np.cumsum(f0*(1 + rough*jitter))/SR
+    pulse = np.exp(-((ph % 1)/.16)) - .16                       # xung thanh quản
+    sub = np.exp(-(((ph*.5) % 1)/.1)) - .1                      # hạ âm một quãng tám: tiếng rền
+    am = 1 + .55*np.sin(2*np.pi*np.cumsum(23 + 9*jitter)/SR)
+    return (pulse + .7*sub)*am + breath*noise(x, 200, 3500)*(.6 + pulse)
+
+def throat(sig, tracks, hop=256, size=2048):
+    """Lọc qua các formant thay đổi theo thời gian. tracks: [(mảng Hz, độ rộng, độ lớn)]."""
+    win = np.hanning(size); out = np.zeros(len(sig) + size); norm = np.zeros_like(out)
+    padded = np.concatenate([sig, np.zeros(size)]); freq = np.fft.rfftfreq(size, 1/SR)
+    for i in range(0, len(sig), hop):
+        seg = padded[i:i+size]*win
+        g = .03 + sum(a/(1 + ((freq - f[min(i + size//2, len(f) - 1)])/bw)**2) for f, bw, a in tracks)
+        out[i:i+size] += np.fft.irfft(np.fft.rfft(seg)*g, size)*win
+        norm[i:i+size] += win**2
+    return (out/np.maximum(norm, 1e-6))[:len(sig)]
+
+def curve_(x, pts): return np.interp(x, [p[0] for p in pts], [p[1] for p in pts])
+
+def roar(d, pitch, f1, f2, envelope, rough=.18, breath=.35, drive=2.2):
+    x = t(d)
+    src = voice(x, curve_(x, pitch), rough, breath)
+    s = throat(src, [(curve_(x, f1), 110, 1.0), (curve_(x, f2), 180, .65), (np.full(len(x), 2500.0), 350, .2)])
+    s = np.tanh(drive*s/np.abs(s).max()*1.6)*curve_(x, envelope)
+    return x, s + sweep(x, 70, 38, .5)*curve_(x, envelope)*.35
+
+def real_1():                         # gầm dài, to dần rồi tắt: cá mập khổng lồ
+    x, s = roar(1.6, [(0,55),(.25,95),(.8,78),(1.6,42)], [(0,260),(.35,640),(1.0,520),(1.6,250)],
+                [(0,700),(.35,1150),(1.0,950),(1.6,600)], [(0,0),(.22,1),(.9,.85),(1.6,0)], rough=.22)
+    return echo(band(s, 35, 4200), .11, .38, tail=.35)
+
+def real_2():                         # hai tiếng gầm cụt "HỰ - GRAAA"
+    x, s = roar(1.35, [(0,70),(.18,120),(.3,70),(.42,90),(.6,150),(1.35,60)], [(0,300),(.15,600),(.3,300),(.6,800),(1.35,350)],
+                [(0,800),(.15,1100),(.3,700),(.6,1500),(1.35,800)], [(0,0),(.04,.8),(.2,.55),(.3,.05),(.4,.2),(.5,1),(.95,.7),(1.35,0)], rough=.26, breath=.45, drive=2.8)
+    s += chomps(x, ((1.0, .8),), 200, 2500)
+    return echo(band(s, 40, 5000), .08, .3, tail=.3)
+
+def real_3():                         # gầm nghe dưới nước: trầm, nghẹt, bọt trào
+    x, s = roar(1.5, [(0,45),(.3,72),(1.0,60),(1.5,35)], [(0,200),(.4,430),(1.0,380),(1.5,180)],
+                [(0,500),(.4,780),(1.0,700),(1.5,420)], [(0,0),(.2,1),(.95,.9),(1.5,0)], rough=.25, breath=.3, drive=2.4)
+    s += moving_noise(x, 150, 900, .4)*swell(x, .4, .35)*.3
+    bubbles(s, 55, .1, 1.2, 200, 750, .22)
+    return echo(band(s, 30, 1600), .12, .42, tail=.35)
+
+for name, fn in (('camap_4_khong_lo', real_1), ('camap_5_gam_cut', real_2), ('camap_6_duoi_nuoc', real_3)):
+    s = fn()
+    s = s/np.abs(s).max()*.9
+    fade = int(SR*.12); s[-fade:] *= np.linspace(1, 0, fade)
+    with wave.open(f'{sys.argv[1]}/{name}.wav', 'wb') as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((s*32767).astype('<i2').tobytes())
+    print(name, round(len(s)/SR, 2), 's')
+
+
+def shark_charge_long(T=.6):          # tiếng số 2 với đoạn tụ lực dài 0,6 s cho khớp animation
+    x = t(T + .95)
+    on_c = x < T
+    k = (1270 - 220)/(2*T)
+    ch = np.sin(2*np.pi*(220*x + k*x*x))*np.clip(x/.05, 0, 1)*on_c*(x/T)**.8
+    ch += .35*np.sin(2*np.pi*(110*x + k*.5*x*x))*on_c*(x/T)*(.6 + .4*np.sin(2*np.pi*np.cumsum(8 + 30*np.clip(x/T, 0, 1))/SR))
+    ch += moving_noise(x, 400, 4000, .9)*on_c*(x/T)**2*.3
+    for i, f_ in enumerate((523, 659, 784, 1047)):                  # hợp âm lấp lánh vào dần
+        y0 = np.clip(x - i*T/5, 0, None)
+        ch += np.sin(2*np.pi*f_*x)*np.minimum(y0/.05, 1)*on_c*.09
+    y = np.clip(x - T, 0, None); on = x >= T
+    boom = sweep(y, 200, 40, .08)*env(y, .004, .2)*1.2*on
+    zoom = moving_noise(x, 5000, 350, .8, 2.0)*env(y, .03, .22)*on*.7
+    roar_ = snarl(x, 210, 75, 40)*np.clip(y/.06, 0, 1)*np.exp(-np.clip(x - T - .4, 0, None)/.13)*on*.75
+    return echo(band(np.tanh((ch*.6 + boom + zoom + roar_)*1.4), 40, 7000), .08, .32, tail=.2)
+
+s = shark_charge_long()
+s = s/np.abs(s).max()*.85
+fade = int(SR*.08); s[-fade:] *= np.linspace(1, 0, fade)
+with wave.open(f'{sys.argv[1]}/camap_2_tuluc.wav', 'wb') as w:
+    w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+    w.writeframes((s*32767).astype('<i2').tobytes())
+print('camap_2_tuluc', round(len(s)/SR, 2), 's')

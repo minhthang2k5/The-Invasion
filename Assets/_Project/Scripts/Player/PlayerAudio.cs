@@ -20,6 +20,7 @@ namespace Invasion.Player
 
         private AudioSource source;
         private AudioSource reloadSource; // tách riêng để không bị đổi cao độ, lệch thời gian nạp
+        private AudioSource skillSource;  // tiếng kỹ năng cũng phải khớp thời gian tụ lực
         private PlayerMovement movement;
         private PlayerCombat combat;
 
@@ -32,6 +33,10 @@ namespace Invasion.Player
             reloadSource.playOnAwake = false;
             reloadSource.spatialBlend = 0f;
             reloadSource.outputAudioMixerGroup = source.outputAudioMixerGroup;
+            skillSource = gameObject.AddComponent<AudioSource>();
+            skillSource.playOnAwake = false;
+            skillSource.spatialBlend = 0f;
+            skillSource.outputAudioMixerGroup = source.outputAudioMixerGroup;
             movement = GetComponent<PlayerMovement>();
             combat = GetComponent<PlayerCombat>();
         }
@@ -42,6 +47,8 @@ namespace Invasion.Player
             combat.Used += OnWeaponUsed;
             combat.ReloadStarted += OnReload;
             combat.TargetHit += OnTargetHit;
+            combat.SkillCharging += OnSkillCharging;
+            combat.SkillCancelled += StopSkill;
             GameEvents.PlayerRespawned += StopReload; // hồi sinh là đầy đạn
             GameEvents.PlayerHit += OnHurt;
         }
@@ -52,6 +59,8 @@ namespace Invasion.Player
             combat.Used -= OnWeaponUsed;
             combat.ReloadStarted -= OnReload;
             combat.TargetHit -= OnTargetHit;
+            combat.SkillCharging -= OnSkillCharging;
+            combat.SkillCancelled -= StopSkill;
             GameEvents.PlayerRespawned -= StopReload;
             GameEvents.PlayerHit -= OnHurt;
         }
@@ -63,6 +72,12 @@ namespace Invasion.Player
         }
 
         private void OnTargetHit(WeaponConfig weapon) => Play(weapon.hitSound, weaponVolume);
+        private void OnSkillCharging(WeaponConfig weapon)
+        {
+            if (weapon.skillSound != null) skillSource.PlayOneShot(weapon.skillSound, 0.9f);
+        }
+
+        private void StopSkill() => skillSource.Stop();
         private void StopReload() => reloadSource.Stop();
         private void OnDashed() => Play(dashSound, dashVolume);
         private void OnWeaponUsed(WeaponConfig weapon) => Play(weapon.useSound, weaponVolume);

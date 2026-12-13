@@ -53,6 +53,7 @@ namespace Invasion.Player
             GameEvents.PlayerHit += OnHit;
             GameEvents.PlayerDied += OnDied;
             GameEvents.PlayerRespawned += OnRespawned;
+            if (combat != null) combat.SkillUsed += OnSkill;
         }
 
         private void OnDisable()
@@ -60,8 +61,10 @@ namespace Invasion.Player
             GameEvents.PlayerHit -= OnHit;
             GameEvents.PlayerDied -= OnDied;
             GameEvents.PlayerRespawned -= OnRespawned;
+            if (combat != null) combat.SkillUsed -= OnSkill;
         }
 
+        private void OnSkill(Invasion.Data.WeaponConfig gun) => Play(Action.Shoot, "Shoot", shootTime);
         private void OnHit() => Play(Action.Hurt, "Hurt", hurtTime);
         private void OnDied() => Play(Action.Death, "Death", float.PositiveInfinity);
 
@@ -97,8 +100,19 @@ namespace Invasion.Player
             if (dashing && !wasDashing) Play(Action.Dash, "Dash", dashTime);
             wasDashing = dashing;
 
+            // Đang tụ lực kỹ năng: giữ tư thế cầm súng (frame đầu, chưa giật, chưa chớp nòng).
+            bool charging = combat != null && combat.IsCharging && action <= Action.Shoot;
+            if (charging)
+            {
+                action = Action.Shoot;
+                actionTimer = 0.05f;
+                locomotion = 0;
+                animator.speed = 0f;
+                animator.Play("Shoot", 0, 0f);
+            }
+
             // Giữ chuột trái = bắn liên tiếp (clip chạy lại khi vừa xong).
-            if (action != Action.Death)
+            if (action != Action.Death && !charging)
             {
                 if (input.MeleePressed && action < Action.Knife) Play(Action.Knife, "Knife", knifeTime);
                 else if (input.FireHeld && action < Action.Shoot && (combat == null || combat.CanShoot)) Play(Action.Shoot, "Shoot", shootTime);

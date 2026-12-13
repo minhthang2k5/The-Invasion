@@ -1,0 +1,574 @@
+fileFormatVersion: 2
+guid: dc8e2d5db5f906743b67ee7571d6475e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -368671667828109782
+    second: skill_charge_00_0
+  - first:
+      213: 8834891180226108634
+    second: skill_charge_00_1
+  - first:
+      213: 1814248390140386210
+    second: skill_charge_00_2
+  - first:
+      213: 3350269724333850126
+    second: skill_charge_00_3
+  - first:
+      213: 1775121341737880972
+    second: skill_charge_00_4
+  - first:
+      213: -3172547084399238592
+    second: skill_charge_00_5
+  - first:
+      213: 2117696400181306814
+    second: skill_charge_00_6
+  - first:
+      213: 6763030317197913981
+    second: skill_charge_00_7
+  - first:
+      213: -8125128534912007031
+    second: skill_charge_00_8
+  - first:
+      213: 3974171457503844187
+    second: skill_charge_00_9
+  - first:
+      213: 4297757162558035412
+    second: skill_charge_00_10
+  - first:
+      213: 6538220036196905469
+    second: skill_charge_00_11
+  - first:
+      213: 8913886569059644991
+    second: skill_charge_00_12
+  - first:
+      213: -110467936606258054
+    second: skill_charge_00_13
+  - first:
+      213: 5460449271432675105
+    second: skill_charge_00_14
+  - first:
+      213: -6758796451552321429
+    second: skill_charge_00_15
+  - first:
+      213: 4247785654459868493
+    second: skill_charge_00_16
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 180
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: skill_charge_00_0
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 288
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2eca58421732eaf0800000000000000
+      internalID: -368671667828109782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: skill_charge_00_1
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 276
+        width: 58
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adcdb9a18b6db9a70800000000000000
+      internalID: 8834891180226108634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: skill_charge_00_2
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 292
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ab54ac6c418d2910800000000000000
+      internalID: 1814248390140386210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: skill_charge_00_3
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 202
+        width: 50
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0e3aa4509c8e7e20800000000000000
+      internalID: 3350269724333850126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: skill_charge_00_4
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 268
+        width: 23
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8d408f847f72a810800000000000000
+      internalID: 1775121341737880972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: skill_charge_00_5
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 232
+        width: 96
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 042ae215c39d8f3d0800000000000000
+      internalID: -3172547084399238592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: skill_charge_00_6
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 228
+        width: 24
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb52eeae7a1936d10800000000000000
+      internalID: 2117696400181306814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: skill_charge_00_7
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 132
+        width: 59
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7f67cdcd3c1bdd50800000000000000
+      internalID: 6763030317197913981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: skill_charge_00_8
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 199
+        width: 56
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9840e2275aebd3f80800000000000000
+      internalID: -8125128534912007031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: skill_charge_00_9
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 137
+        width: 117
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b57530172e7172730800000000000000
+      internalID: 3974171457503844187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: skill_charge_00_10
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 92
+        width: 128
+        height: 109
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d5992d6e53b4ab30800000000000000
+      internalID: 4297757162558035412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: skill_charge_00_11
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 119
+        width: 27
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df1bbd06b7c6cba50800000000000000
+      internalID: 6538220036196905469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: skill_charge_00_12
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 68
+        width: 75
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f36fce45b9c74bb70800000000000000
+      internalID: 8913886569059644991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: skill_charge_00_13
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 172
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7c73873ff9877ef0800000000000000
+      internalID: -110467936606258054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: skill_charge_00_14
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 113
+        width: 39
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12ff8c18ea967cb40800000000000000
+      internalID: 5460449271432675105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: skill_charge_00_15
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 48
+        width: 56
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b60ad0cdf6ee332a0800000000000000
+      internalID: -6758796451552321429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: skill_charge_00_16
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 60
+        width: 78
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d45a4180c8a23fa30800000000000000
+      internalID: 4247785654459868493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      skill_charge_00_0: -368671667828109782
+      skill_charge_00_1: 8834891180226108634
+      skill_charge_00_10: 4297757162558035412
+      skill_charge_00_11: 6538220036196905469
+      skill_charge_00_12: 8913886569059644991
+      skill_charge_00_13: -110467936606258054
+      skill_charge_00_14: 5460449271432675105
+      skill_charge_00_15: -6758796451552321429
+      skill_charge_00_16: 4247785654459868493
+      skill_charge_00_2: 1814248390140386210
+      skill_charge_00_3: 3350269724333850126
+      skill_charge_00_4: 1775121341737880972
+      skill_charge_00_5: -3172547084399238592
+      skill_charge_00_6: 2117696400181306814
+      skill_charge_00_7: 6763030317197913981
+      skill_charge_00_8: -8125128534912007031
+      skill_charge_00_9: 3974171457503844187
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

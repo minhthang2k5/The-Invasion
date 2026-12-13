@@ -22,6 +22,8 @@ namespace Invasion.World
 
         public bool IsReady => rechargeTimer <= 0f;
         public float RechargeRemaining => Mathf.Max(0f, rechargeTimer);
+        /// <summary>0 = vừa dùng, 1 = sẵn sàng.</summary>
+        public float Recharge01 => config.pointResetTime <= 0f ? 1f : 1f - Mathf.Clamp01(rechargeTimer / config.pointResetTime);
 
         public override string Prompt => IsReady
             ? "[E] Nạp oxy"
@@ -56,7 +58,7 @@ namespace Invasion.World
             rechargeTimer = config.pointResetTime;
             GameEvents.RaiseToast("+ Oxy");
             UpdateVisual();
-            // TODO (B): phát SFX-OXY-01 + VFX khí oxy.
+            // Hình ảnh do OxygenPointVisual lo. TODO: phát SFX-OXY-01.
         }
 
         private void UpdateVisual()

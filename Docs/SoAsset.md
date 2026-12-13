@@ -7,6 +7,11 @@
 | Đạn, hiệu ứng trúng, bia tập | `Assets/_Project/Art/Combat/` | Script `Docs/ArtPreview/gen_combat.py`, do AI Claude viết | 2026-12-11 |
 | HUD vòng quanh mũ (máu, oxy, dash) | `Assets/_Project/Art/UI/` | Script `Docs/ArtPreview/gen_hud.py`, do AI Claude viết | 2026-12-13 |
 | Cá đỏ: bơi 8, phát hiện 4, báo hiệu 6, lao cắn 6, trúng đòn 4, chết 8 frame (320×288, PPU 140, pixel art) | `Assets/_Project/Art/Enemies/FishRed/` | Hình gốc là concept trong `Docs/GDD.docx` của nhóm (công cụ tạo: cần bổ sung); animation uốn hình bằng `Docs/ArtPreview/fish_anim.py`, do AI Claude viết | 2026-12-13 |
+| Điểm oxy (trai ngậm bóng khí): sẵn sàng 8, nạp 6, hé dần 48, bật mở 6 frame, vòng báo 4 frame, PPU 150 | `Assets/_Project/Art/Environment/OxygenClam/` | Script `Docs/ArtPreview/oxy_anim.py`, do AI Claude viết | 2026-12-13 |
+| Kỹ năng súng: cá mập cầu vồng 12 frame, PPU 190 | `Assets/_Project/Art/Weapons/SharkSkill/` | Script `Docs/ArtPreview/shark_frames.py` (dùng `shark.py`, `fish2.py`), do AI Claude viết | 2026-12-13 |
+| Súng cá mập trắng (hình của súng cơ bản) | `Assets/_Project/Art/Weapons/weapon_gun_shark.png` | Script `Docs/ArtPreview/gun_export.py` (dùng `greatwhite.py`, `fish2.py`), do AI Claude viết | 2026-12-13 |
+| Biểu tượng kỹ năng, mỗi súng một ảnh (hàm cá mập) | `Assets/_Project/Art/UI/SkillIcons/` | Script `Docs/ArtPreview/skill_icons.py`, do AI Claude viết | 2026-12-13 |
+| Kỹ năng súng: tụ lực 12 frame, chớp bung 4 frame, tiếng tụ lực và gầm | `Assets/_Project/Art/Weapons/SkillCharge/`, `Audio/SFX/gun_basic_skill.wav` | Script `Docs/ArtPreview/charge_frames.py` và `Docs/gen_sfx.py`, do AI Claude viết | 2026-12-13 |
 | Font LiberationSans (TextMeshPro) | `Assets/TextMesh Pro/Fonts/` | Gói TMP Essential Resources của Unity, giấy phép SIL OFL | 2026-12-13 |
 | Tiếng súng cơ bản (B), tiếng dash (2), tiếng dao (1), tiếng trúng đòn (5), tiếng nạp đạn (2), tiếng đạn trúng (1), tiếng cá đỏ cắn (1) | `Assets/_Project/Audio/SFX/` | Tổng hợp bằng script `Docs/gen_sfx.py` (Python + numpy), do AI Claude viết; không dùng mẫu âm ngoài | 2026-12-13 |
 

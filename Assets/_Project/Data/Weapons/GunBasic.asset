@@ -13,15 +13,54 @@ MonoBehaviour:
   m_Name: GunBasic
   m_EditorClassIdentifier: Assembly-CSharp::Invasion.Data.WeaponConfig
   id: gun_basic
-  displayName: "S\xFAng xung c\u01A1 b\u1EA3n"
+  displayName: "S\xFAng c\xE1 m\u1EADp tr\u1EAFng"
   kind: 0
-  sprite: {fileID: 21300000, guid: 1126b0b780db82a4fb61963adc8fe9ef, type: 3}
-  muzzleOffset: {x: 0.60225, y: 0.067375}
+  sprite: {fileID: 21300000, guid: cb491ea3cacaacc41882c5954c76ff4f, type: 3}
+  muzzleOffset: {x: 0.623, y: 0.05}
   damage: 10
   cooldown: 0.25
   magazineSize: 30
   reloadTime: 1.5
   lowAmmo: 6
+  skillCooldown: 10
+  skillIcon: {fileID: 21300000, guid: 6f0dde1b14e9af748b66e43f55226e23, type: 3}
+  skillDamage: 60
+  skillChargeTime: 0.6
+  skillChargeFrames:
+  - {fileID: 21300000, guid: dc8e2d5db5f906743b67ee7571d6475e, type: 3}
+  - {fileID: 21300000, guid: a2ae21c4a950eef4dbcfbd236ba9468b, type: 3}
+  - {fileID: 21300000, guid: faab288d3e011714d872bc2edec72c7b, type: 3}
+  - {fileID: 21300000, guid: 8e4ca36d26110a1438c41982755fdd06, type: 3}
+  - {fileID: 21300000, guid: e3ce20df962285f46812cc663ae2acdc, type: 3}
+  - {fileID: 21300000, guid: 32bde32e1e4eaea4b8e2db21eddbb9b5, type: 3}
+  - {fileID: 21300000, guid: 7ff18fdf9dafce840af7b1a54329b2d3, type: 3}
+  - {fileID: 21300000, guid: 4cc8b73049f8c7b44b88a1e0e6722910, type: 3}
+  - {fileID: 21300000, guid: 5353827e0ea5c1d4797f5db4ced344bb, type: 3}
+  - {fileID: 21300000, guid: 756aff938ee6a694797c8dc388057554, type: 3}
+  - {fileID: 21300000, guid: 21a1dae55a9b06b42b25b359dc741c7a, type: 3}
+  - {fileID: 21300000, guid: 74e250336bb72334fa43ed137e66457a, type: 3}
+  skillBurstFrames:
+  - {fileID: 21300000, guid: af9dbd8ef15ad724e8f53ee11fd1a800, type: 3}
+  - {fileID: 21300000, guid: c241ce6a1530535408bdc6c66e8769a8, type: 3}
+  - {fileID: 21300000, guid: 2ddcb65da47366443bcce5b7f1109784, type: 3}
+  - {fileID: 21300000, guid: ecb30c9161870604c9dea6d472d17666, type: 3}
+  skillSound: {fileID: 8300000, guid: 99bd5314cbb60da4eac7c78881b1f52f, type: 3}
+  skillSpeed: 14
+  skillRange: 12
+  skillRadius: 0.7
+  skillFrames:
+  - {fileID: 21300000, guid: b3d71a1460cf4134d9b70fac787e2253, type: 3}
+  - {fileID: 21300000, guid: 61a12b68cf1be104784f0c91d13e5e47, type: 3}
+  - {fileID: 21300000, guid: 20dc6e700c36ea942b09c89a02000427, type: 3}
+  - {fileID: 21300000, guid: f13a1fd30b1cc8f42ae1e616d01640ba, type: 3}
+  - {fileID: 21300000, guid: 1b4170c6383e51e4a9bdf6c9abfc08a2, type: 3}
+  - {fileID: 21300000, guid: 87fa1173c4976ed4cabd0180e41ee670, type: 3}
+  - {fileID: 21300000, guid: 72f686d80df82c449be1ccc512b344f6, type: 3}
+  - {fileID: 21300000, guid: fb2d20d10aacec74b8009f114dab34fb, type: 3}
+  - {fileID: 21300000, guid: 16f959d90196688418964df331d5c3c7, type: 3}
+  - {fileID: 21300000, guid: b96da5487aa12254d844f534bde25640, type: 3}
+  - {fileID: 21300000, guid: 78226f95eb7c2e940bdefc2064623347, type: 3}
+  - {fileID: 21300000, guid: 8a61ee6ac28bd2143aac5e341c649fc3, type: 3}
   useSound: {fileID: 8300000, guid: a2a27a6170da33649b40860999bb1be5, type: 3}
   reloadSound: {fileID: 8300000, guid: 9add25e24a1d315499690f106043567a, type: 3}
   hitSound: {fileID: 8300000, guid: b56c9d1bfe3a0a54b84d41a9178cc621, type: 3}

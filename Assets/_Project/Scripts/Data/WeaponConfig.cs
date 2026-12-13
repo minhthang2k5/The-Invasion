@@ -28,6 +28,25 @@ namespace Invasion.Data
         [Tooltip("HUD cảnh báo khi còn từ chừng này viên trở xuống.")]
         public int lowAmmo;
 
+        [Header("Kỹ năng đặc biệt")]
+        [Tooltip("Giây nạp đầy kỹ năng. 0 = súng không có kỹ năng.")]
+        public float skillCooldown;
+        [Tooltip("Biểu tượng trên ô kỹ năng khi đầy. Mỗi súng một ảnh trong Art/UI/SkillIcons.")]
+        public Sprite skillIcon;
+        public float skillDamage;
+        [Tooltip("Giây tụ lực từ lúc bấm Q tới lúc bắn. Nên khớp đoạn tụ lực của skillSound.")]
+        public float skillChargeTime;
+        public Sprite[] skillChargeFrames;
+        public Sprite[] skillBurstFrames;
+        public AudioClip skillSound;
+        public float skillSpeed;
+        [Tooltip("Đi hết quãng này (unit) thì tan.")]
+        public float skillRange;
+        [Tooltip("Bán kính trúng quái quanh đầu cá mập.")]
+        public float skillRadius;
+        [Tooltip("Frame đạn kỹ năng, quay sang phải, pivot giữa thân.")]
+        public Sprite[] skillFrames;
+
         [Header("Âm thanh")]
         public AudioClip useSound;
         [Tooltip("Nên dài bằng reloadTime.")]

@@ -8,6 +8,7 @@ using UnityEngine.UI;
 namespace Invasion.UI
 {
     // UI-HUD-01: vũ khí đang dùng. Súng: số đạn + hàng viên đạn; dao: thanh hồi chiêu.
+    // Ô lục giác bên trái: kỹ năng đặc biệt của súng, đầy dần bằng dải cầu vồng, đầy thì bốc lửa.
     // Đổi hình theo vũ khí vừa dùng (chém -> dao, bắn/nạp -> súng).
     public class WeaponHUD : MonoBehaviour
     {
@@ -21,6 +22,16 @@ namespace Invasion.UI
         [SerializeField] private GameObject knifeBar;
         [SerializeField] private RectTransform knifeFill;
 
+        [Header("Kỹ năng đặc biệt")]
+        [SerializeField] private GameObject skillSlot;
+        [SerializeField] private Image skillFill;
+        [SerializeField] private Image skillBorder;
+        [SerializeField] private Image skillStar;
+        [SerializeField] private Image skillFlame;
+        [SerializeField] private TMP_Text skillSeconds;
+        [SerializeField] private Sprite[] flameFrames;
+        [SerializeField] private float flameFps = 18f;
+
         [Header("Màu")]
         [SerializeField] private Color normalColor = new Color(0.16f, 0.63f, 1f);
         [SerializeField] private Color lowColor = new Color(1f, 0.67f, 0.18f);
@@ -30,15 +41,19 @@ namespace Invasion.UI
 
         private readonly List<Image> bullets = new List<Image>();
         private PlayerCombat combat;
+        private Sprite defaultSkillIcon;
+        private int shownSeconds = -1;
 
         private void Start()
         {
+            defaultSkillIcon = skillStar.sprite; // súng chưa có biểu tượng riêng thì dùng ngôi sao
             combat = FindAnyObjectByType<PlayerCombat>();
             if (combat == null) gameObject.SetActive(false);
         }
 
         private void LateUpdate()
         {
+            UpdateSkill();
             WeaponConfig weapon = combat.LastWeapon;
             if (weapon == null) return;
             bool gun = weapon.kind == WeaponKind.Gun;
@@ -54,12 +69,13 @@ namespace Invasion.UI
             else if (reloading) number.text = "NẠP...";
             else number.text = limited ? combat.Ammo.ToString() : "∞";
             number.color = reloading ? reloadColor : low ? lowColor : Color.white;
-            number.fontSize = reloading ? 34f : 52f;
+            number.fontSize = reloading ? 30f : 50f;
             total.text = limited && !reloading ? "/" + weapon.magazineSize : "";
             total.color = idleColor;
 
-            caption.text = reloading ? "Đang nạp đạn" : low ? "SẮP HẾT ĐẠN" : weapon.displayName.ToUpper();
-            caption.color = reloading ? reloadColor : low ? lowColor : idleColor;
+            bool skillReady = !reloading && !low && combat.SkillReady;
+            caption.text = reloading ? "Đang nạp đạn" : low ? "SẮP HẾT ĐẠN" : skillReady ? "KỸ NĂNG SẴN SÀNG" : weapon.displayName.ToUpper();
+            caption.color = reloading ? reloadColor : low ? lowColor : skillReady ? Rainbow(0.35f) : idleColor;
 
             ShowBullets(limited ? weapon.magazineSize : 0, reloading, low);
 
@@ -67,6 +83,31 @@ namespace Invasion.UI
             if (gun) return;
             knifeFill.anchorMax = new Vector2(combat.KnifeReady01, 1f);
             knifeFill.GetComponent<Image>().color = combat.KnifeReady01 >= 1f ? normalColor : idleColor;
+        }
+
+        private static Color Rainbow(float saturation) =>
+            Color.HSVToRGB(Mathf.Repeat(Time.unscaledTime * 0.5f, 1f), saturation, 1f);
+
+        private void UpdateSkill()
+        {
+            skillSlot.SetActive(combat.HasSkill);
+            if (!combat.HasSkill) return;
+
+            bool ready = combat.SkillReady;
+            skillFill.fillAmount = combat.Skill01;
+            skillFill.color = ready ? Color.white : new Color(1f, 1f, 1f, 0.7f);
+            skillBorder.color = ready ? Rainbow(0.35f) : idleColor;
+            Sprite icon = combat.Gun.skillIcon;
+            skillStar.sprite = icon != null ? icon : defaultSkillIcon;
+            skillStar.enabled = ready;
+            skillFlame.enabled = ready;
+            // Time.time: pause thì lửa đứng yên.
+            if (ready) skillFlame.sprite = flameFrames[(int)(Time.time * flameFps) % flameFrames.Length];
+
+            int seconds = ready ? 0 : Mathf.CeilToInt(combat.SkillRemaining);
+            if (seconds == shownSeconds) return;
+            shownSeconds = seconds;
+            skillSeconds.text = seconds > 0 ? seconds + "s" : "";
         }
 
         private void ShowBullets(int count, bool reloading, bool low)
@@ -85,7 +126,7 @@ namespace Invasion.UI
                 rect.anchorMin = rect.anchorMax = new Vector2(0f, 0.5f);
                 rect.pivot = new Vector2(0f, 0.5f);
                 rect.anchoredPosition = new Vector2(i * step, 0f);
-                rect.sizeDelta = new Vector2(Mathf.Min(8f, step * 0.72f), 22f);
+                rect.sizeDelta = new Vector2(Mathf.Min(8f, step * 0.72f), 20f);
                 bullets[i].color = i < filled ? full : emptyColor;
             }
         }

@@ -48,5 +48,5 @@ Số liệu cân bằng nằm trong `Assets/_Project/Data/PlayerConfig.asset` v�
 
 ## Việc tiếp theo (theo kế hoạch)
 
-- **A:** `PlayerCombat` (súng + dao), `EnemyBase`, cá đỏ, sứa tím
-- **B:** dựng Khu 1–2 trong `Base1` bằng Tilemap, Cinemachine camera + Confiner, `Chest`, HUD uGUI
+- **A (tuần 1):** súng + dao, cá đỏ, sứa tím, cua cam, cá mập tím; dựng Khu 1–2 trong `Base1` (Tilemap, Cinemachine + Confiner)
+- **B (tuần 1):** HUD uGUI, `Chest` + Inventory, rớt vật phẩm từ quái và rương, XP + kỹ năng, menu + cài đặt

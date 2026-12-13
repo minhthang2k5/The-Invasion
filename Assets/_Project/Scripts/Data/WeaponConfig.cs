@@ -21,6 +21,9 @@ namespace Invasion.Data
         [Tooltip("Giây giữa hai phát bắn / hai nhát chém.")]
         public float cooldown;
 
+        [Header("Âm thanh")]
+        public AudioClip useSound;
+
         [Header("Súng")]
         public Sprite projectileSprite;
         public Sprite impactSprite;

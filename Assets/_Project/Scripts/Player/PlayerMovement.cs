@@ -22,6 +22,9 @@ namespace Invasion.Player
         private float lastDashDeniedToast;
         private bool facingLeft;
 
+        /// <summary>Vừa bắt đầu một cú dash (cho âm thanh, VFX).</summary>
+        public event System.Action Dashed;
+
         public PlayerConfig Config => config;
         public bool IsDashing => dashTimer > 0f;
         /// <summary>0 = vừa dash, 1 = sẵn sàng. Dùng cho icon dash trên HUD.</summary>
@@ -104,6 +107,7 @@ namespace Invasion.Player
             if (Mathf.Abs(dashDirection.x) > 0.01f) facingLeft = dashDirection.x < 0f;
             dashTimer = config.dashDuration;
             dashCooldownTimer = config.dashCooldown;
+            Dashed?.Invoke();
         }
 
         /// <summary>Dịch chuyển tức thời (hồi sinh, tải game).</summary>

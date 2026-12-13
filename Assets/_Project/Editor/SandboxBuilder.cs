@@ -155,6 +155,12 @@ namespace Invasion.EditorTools
             return go;
         }
 
+        private static void AddStatusHud()
+        {
+            var hud = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabDir + "/UI/StatusHUD.prefab");
+            if (hud != null) PrefabUtility.InstantiatePrefab(hud);
+        }
+
         private static void AddCameraAndLight(Vector3 cameraPos, Transform follow = null)
         {
             var camGo = new GameObject("Main Camera") { tag = "MainCamera" };
@@ -309,6 +315,7 @@ namespace Invasion.EditorTools
             var player = Spawn(playerPrefab, "Player", new Vector2(0f, 0f));
             AddCameraAndLight(player.transform.position, player.transform);
             AddGameManager(withHud: true);
+            AddStatusHud();
 
             // Greybox LVL-B1-01 "Ống dẫn đổ nát": Trạm A → khe dash (có dòng chảy ngược) → điểm oxy → gai → điểm oxy → lối ra.
             var level = new GameObject("Level_B1_01_Greybox").transform;

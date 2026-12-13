@@ -1,0 +1,59 @@
+using Invasion.Core;
+using Invasion.Data;
+using UnityEngine;
+
+namespace Invasion.Player
+{
+    // GDD 10.3: tiếng của người chơi. Tiếng vũ khí nằm trong WeaponConfig.
+    // AudioSource có ô Output để sau này nối vào nhóm SFX của AudioMixer.
+    [RequireComponent(typeof(AudioSource), typeof(PlayerMovement), typeof(PlayerCombat))]
+    public class PlayerAudio : MonoBehaviour
+    {
+        [SerializeField] private AudioClip dashSound;
+        [Tooltip("Bị đánh hoặc đâm gai. Cạn oxy trừ máu liên tục nên không phát.")]
+        [SerializeField] private AudioClip hurtSound;
+        [SerializeField, Range(0f, 1f)] private float hurtVolume = 0.9f;
+        [SerializeField, Range(0f, 1f)] private float weaponVolume = 0.6f;
+        [SerializeField, Range(0f, 1f)] private float dashVolume = 0.85f;
+        [Tooltip("Đổi cao độ ngẫu nhiên để bắn liên tục không bị lặp đơn điệu.")]
+        [SerializeField, Range(0f, 0.2f)] private float pitchJitter = 0.06f;
+
+        private AudioSource source;
+        private PlayerMovement movement;
+        private PlayerCombat combat;
+
+        private void Awake()
+        {
+            source = GetComponent<AudioSource>();
+            source.playOnAwake = false;
+            source.spatialBlend = 0f;
+            movement = GetComponent<PlayerMovement>();
+            combat = GetComponent<PlayerCombat>();
+        }
+
+        private void OnEnable()
+        {
+            movement.Dashed += OnDashed;
+            combat.Used += OnWeaponUsed;
+            GameEvents.PlayerHit += OnHurt;
+        }
+
+        private void OnDisable()
+        {
+            movement.Dashed -= OnDashed;
+            combat.Used -= OnWeaponUsed;
+            GameEvents.PlayerHit -= OnHurt;
+        }
+
+        private void OnHurt() => Play(hurtSound, hurtVolume);
+        private void OnDashed() => Play(dashSound, dashVolume);
+        private void OnWeaponUsed(WeaponConfig weapon) => Play(weapon.useSound, weaponVolume);
+
+        private void Play(AudioClip clip, float volume)
+        {
+            if (clip == null) return;
+            source.pitch = 1f + Random.Range(-pitchJitter, pitchJitter);
+            source.PlayOneShot(clip, volume);
+        }
+    }
+}

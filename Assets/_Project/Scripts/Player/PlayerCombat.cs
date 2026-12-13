@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Invasion.Data;
 using Invasion.World;
@@ -18,6 +19,9 @@ namespace Invasion.Player
         private float fireTimer, knifeTimer, slashDelay;
         private Vector2 slashDirection;
         private bool slashPending;
+
+        /// <summary>Vừa bắn một viên / vung một nhát (cho âm thanh, VFX).</summary>
+        public event Action<WeaponConfig> Used;
 
         private void Awake()
         {
@@ -57,6 +61,7 @@ namespace Invasion.Player
             if (gun == null || fireTimer > 0f) return false;
             fireTimer = gun.cooldown;
             Bullet.Fire(gun, transform, weapons.MuzzleFor(direction), direction);
+            Used?.Invoke(gun);
             return true;
         }
 
@@ -68,6 +73,7 @@ namespace Invasion.Player
             slashDirection = direction.normalized;
             slashDelay = knife.hitDelay;
             slashPending = true;
+            Used?.Invoke(knife);
             return true;
         }
 

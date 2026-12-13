@@ -20,6 +20,7 @@ namespace Invasion.Player
         public float Max => config.maxHealth + BonusMaxHealth;
         public float Current { get; private set; }
         public float Normalized => Max > 0f ? Current / Max : 0f;
+        public bool IsLow => !IsDead && Normalized <= config.lowHealthThreshold;
         public bool IsDead { get; private set; }
         public bool IsInvulnerable => invulnerableTimer > 0f || (movement != null && movement.IsDashing && config.dashInvulnerable);
 

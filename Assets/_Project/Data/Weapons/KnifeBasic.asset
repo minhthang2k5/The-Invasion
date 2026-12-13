@@ -19,6 +19,7 @@ MonoBehaviour:
   muzzleOffset: {x: 0, y: 0}
   damage: 25
   cooldown: 0.4
+  useSound: {fileID: 8300000, guid: b354b1a9f29f899468ddb44b3235fedb, type: 3}
   projectileSprite: {fileID: 0}
   impactSprite: {fileID: 0}
   projectileSpeed: 0

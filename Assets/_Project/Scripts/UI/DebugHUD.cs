@@ -20,11 +20,13 @@ namespace Invasion.UI
         private readonly List<(string text, float until)> toasts = new List<(string, float)>();
         private bool paused;
         private bool dead;
+        private bool hasStatusHud; // StatusHUD (uGUI) đã vẽ máu/oxy/dash
         private GUIStyle label, center, big;
         private Texture2D white;
 
         private void Awake()
         {
+            hasStatusHud = FindAnyObjectByType<StatusHUD>() != null;
             var player = FindAnyObjectByType<PlayerHealth>();
             if (health == null) health = player;
             if (player != null)
@@ -70,6 +72,17 @@ namespace Invasion.UI
             if (health == null || oxygen == null) return;
             EnsureStyles();
 
+            // StatusHUD nằm góc dưới trái nên chữ mục tiêu lên góc trên.
+            float top = hasStatusHud ? 20f : 104f;
+            if (!hasStatusHud) DrawStatusBars();
+
+            GUI.Label(new Rect(20, top, 600, 26), $"Mục tiêu: {objective}", label);
+            if (oxygen.InSafeZone) GUI.Label(new Rect(20, top + 26, 300, 26), "● Vùng an toàn", label);
+            DrawOverlays();
+        }
+
+        private void DrawStatusBars()
+        {
             // Máu
             DrawBar(new Rect(20, 20, 300, 22), health.Normalized, new Color(0.85f, 0.2f, 0.25f),
                 $"Máu {Mathf.CeilToInt(health.Current)}/{Mathf.CeilToInt(health.Max)}");
@@ -87,10 +100,10 @@ namespace Invasion.UI
                 DrawBar(new Rect(20, 80, 140, 16), movement.DashReady01,
                     movement.DashReady ? new Color(0.4f, 1f, 0.5f) : Color.gray,
                     movement.DashReady ? "Dash sẵn sàng" : "Dash đang hồi");
+        }
 
-            GUI.Label(new Rect(20, 104, 600, 26), $"Mục tiêu: {objective}", label);
-            if (oxygen.InSafeZone) GUI.Label(new Rect(20, 130, 300, 26), "● Vùng an toàn", label);
-
+        private void DrawOverlays()
+        {
             // Gợi ý tương tác
             string prompt = interactor != null ? interactor.CurrentPrompt : null;
             if (!string.IsNullOrEmpty(prompt))

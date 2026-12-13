@@ -55,7 +55,7 @@ namespace Invasion.EditorTools
             var scene = EditorSceneManager.OpenScene(ScenePath);
             if (Object.FindAnyObjectByType<TrainingDummy>() == null)
             {
-                foreach (var position in new[] { new Vector2(4.5f, -1.2f), new Vector2(7.5f, 1.5f) })
+                foreach (var position in new[] { new Vector2(8.6f, -1.8f), new Vector2(7.5f, 1.5f) })
                 {
                     var instance = (GameObject)PrefabUtility.InstantiatePrefab(prefab, scene);
                     instance.transform.position = position;

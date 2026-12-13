@@ -1,9 +1,10 @@
+using System;
 using Invasion.Player;
 using UnityEngine;
 
 namespace Invasion.World
 {
-    // MEC-03: vùng an toàn (trạm A/B). Trong vùng: không mất oxy và oxy hồi dần tới đầy.
+    // MEC-03: vùng an toàn (trạm A/B). Vừa vào vùng: oxy đầy ngay; trong vùng: không mất oxy.
     // Thường đặt chung GameObject với Checkpoint để trạm vừa hồi oxy vừa là điểm hồi sinh.
     [RequireComponent(typeof(Collider2D))]
     public class SafeZone : MonoBehaviour
@@ -15,6 +16,10 @@ namespace Invasion.World
 
         public bool IsActive => isActive;
 
+        /// <summary>Người chơi vừa bơi vào vùng đang hoạt động (cho hiệu ứng lá chắn).</summary>
+        public event Action PlayerEntered;
+        public event Action<bool> ActiveChanged;
+
         private void Reset() => GetComponent<Collider2D>().isTrigger = true;
 
         /// <summary>Bật/tắt vùng an toàn (vd trạm B mở sau khi hạ boss).</summary>
@@ -22,8 +27,9 @@ namespace Invasion.World
         {
             if (isActive == active) return;
             isActive = active;
+            ActiveChanged?.Invoke(active);
             if (playerInside == null) return;
-            if (active) playerInside.EnterSafeZone();
+            if (active) EnterZone(playerInside);
             else playerInside.ExitSafeZone();
         }
 
@@ -32,7 +38,13 @@ namespace Invasion.World
             var oxygen = PlayerLookup.Get<PlayerOxygen>(other);
             if (oxygen == null || playerInside == oxygen) return;
             playerInside = oxygen;
-            if (isActive) oxygen.EnterSafeZone();
+            if (isActive) EnterZone(oxygen);
+        }
+
+        private void EnterZone(PlayerOxygen oxygen)
+        {
+            oxygen.EnterSafeZone();
+            PlayerEntered?.Invoke();
         }
 
         private void OnTriggerExit2D(Collider2D other)

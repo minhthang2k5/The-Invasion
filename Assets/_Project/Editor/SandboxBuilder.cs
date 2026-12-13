@@ -272,25 +272,7 @@ namespace Invasion.EditorTools
             var existing = AssetDatabase.LoadAssetAtPath<GameObject>(path);
             if (existing != null) return existing;
 
-            var go = new GameObject("Station");
-            var col = go.AddComponent<BoxCollider2D>();
-            col.isTrigger = true;
-            col.size = new Vector2(6f, 7f);
-
-            var visual = new GameObject("Visual");
-            visual.transform.SetParent(go.transform, false);
-            visual.transform.localScale = new Vector3(6f, 7f, 1f);
-            var sr = visual.AddComponent<SpriteRenderer>();
-            sr.sprite = square;
-            sr.color = new Color(0.3f, 0.8f, 1f, 0.18f);
-            sr.sortingOrder = -5;
-
-            go.AddComponent<SafeZone>();
-            go.AddComponent<Checkpoint>();
-
-            var prefab = PrefabUtility.SaveAsPrefabAsset(go, path);
-            Object.DestroyImmediate(go);
-            return prefab;
+            return StationBuilder.Build();
         }
 
         private static GameObject Spawn(GameObject prefab, string name, Vector2 pos, Transform parent = null)
@@ -340,14 +322,14 @@ namespace Invasion.EditorTools
             Box("Pillar", level, new Vector2(33f, -1.5f), new Vector2(2f, 5f), rock, true);
 
             // Trạm & điểm oxy
-            var stationA = Spawn(stationPrefab, "Station_A", new Vector2(0f, 0f), level);
+            var stationA = Spawn(stationPrefab, "Station_A", new Vector2(1.5f, 0f), level);
             Set(stationA.GetComponent<Checkpoint>(), "id", "b1_station_a");
             Set(stationA.GetComponent<Checkpoint>(), "isStartCheckpoint", true);
 
             Spawn(oxyPrefab, "OxygenPoint_1", new Vector2(17f, 0f), level);
             Spawn(oxyPrefab, "OxygenPoint_2", new Vector2(40f, -2f), level);
 
-            var exit = Spawn(stationPrefab, "Station_Exit", new Vector2(56f, 0f), level);
+            var exit = Spawn(stationPrefab, "Station_Exit", new Vector2(54.5f, 0f), level);
             Set(exit.GetComponent<Checkpoint>(), "id", "b1_zone1_exit");
 
             EditorSceneManager.SaveScene(scene, SceneDir + "/_Sandbox_A.unity");

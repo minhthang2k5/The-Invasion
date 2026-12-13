@@ -19,7 +19,7 @@ namespace Invasion.Data
         [Range(0f, 1f)] public float noOxygenDamageFractionPerSecond = 0.1f;
 
         [Header("Vùng an toàn (trạm)")]
-        [Tooltip("Oxy hồi mỗi giây khi đứng trong trạm.")]
+        [Tooltip("Vào trạm là oxy đầy ngay. Giá trị này là tốc độ hồi khi đang ở trong trạm mà bình chưa đầy (vd vừa nâng cấp oxy tối đa).")]
         public float safeZoneRefillPerSecond = 60f;
 
         [Header("Điểm oxy nhỏ (ENT-OXY-01)")]

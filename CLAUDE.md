@@ -15,11 +15,11 @@ Assets/_Project/
   Scripts/Core      GameEvents (event tĩnh), GameManager (pause), SaveSystem + GameProgress, DebugMenu
   Scripts/Data      ScriptableObject config: PlayerConfig, OxygenConfig, ...
   Scripts/Player    PlayerInputReader, PlayerMovement (MEC-01), PlayerOxygen (MEC-03), PlayerHealth (MEC-06), PlayerInteractor (MEC-02)
-  Scripts/World     InteractableBase, SafeZone, OxygenPoint (ENT-OXY-01), Checkpoint, Spikes, CurrentZone
+  Scripts/World     InteractableBase, SafeZone, StationShield + StationDoor (trạm 3B), OxygenPoint (ENT-OXY-01), Checkpoint, Spikes, CurrentZone
   Scripts/Enemies   (EnemyBase, FishChaser, JellyRanged, CrabGuard, SharkDasher)
   Scripts/Boss      (SharkBoss)
   Scripts/UI        DebugHUD (tạm), HUD uGUI sau
-  Editor/           SandboxBuilder (menu Invasion/...)
+  Editor/           SandboxBuilder, StationBuilder... (menu Invasion/...)
   Data/             các file .asset config
   Scenes/           MainMenu, Base1 (4 khu chung 1 scene), _Sandbox_A
 ```
@@ -40,7 +40,7 @@ Assets/_Project/
 Luôn kèm: (1) file C# hoàn chỉnh, (2) các bước setup trong Editor (component, collider/trigger, layer/tag, kéo thả field), (3) cách test nhanh trong `_Sandbox_A`.
 
 ## Giá trị đã chốt (chỉnh trong asset, không trong code)
-Oxy cạn sau ~40 s · điểm oxy +1/3, reset 15 s · hết oxy −10% máu tối đa/giây · dash theo hướng di chuyển (đứng yên → hướng chuột), cooldown 1 s, bất tử trong dash · súng cơ bản băng 30 viên, tự nạp 1,5 s, đạn dự trữ vô hạn (chỉnh trong `WeaponConfig`) · chết → hồi ở checkpoint gần nhất, đầy máu/oxy, boss/công tắc/cửa giữ trạng thái.
+Oxy cạn sau ~40 s · vào vùng an toàn là oxy đầy ngay · điểm oxy +1/3, reset 15 s · hết oxy −10% máu tối đa/giây · dash theo hướng di chuyển (đứng yên → hướng chuột), cooldown 1 s, bất tử trong dash · súng cơ bản băng 30 viên, tự nạp 1,5 s, đạn dự trữ vô hạn (chỉnh trong `WeaponConfig`) · chết → hồi ở checkpoint gần nhất, đầy máu/oxy, boss/công tắc/cửa giữ trạng thái.
 
 ## Điều khiển
 WASD bơi · chuột ngắm · chuột trái bắn · chuột phải dao · R nạp đạn · Space dash · E tương tác · Tab hành trang · Esc tạm dừng · F1 debug menu (chỉ Editor/Development build).

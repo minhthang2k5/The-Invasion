@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Invasion.Player
 {
-    // MEC-03: rời vùng an toàn → oxy giảm dần; trong trạm → hồi; oxy = 0 → mất 10% máu tối đa/giây.
+    // MEC-03: rời vùng an toàn → oxy giảm dần; vào trạm → đầy ngay; oxy = 0 → mất 10% máu tối đa/giây.
     public class PlayerOxygen : MonoBehaviour
     {
         [SerializeField] private OxygenConfig config;
@@ -70,7 +70,9 @@ namespace Invasion.Player
         public void EnterSafeZone()
         {
             safeZoneCount++;
-            if (safeZoneCount == 1) GameEvents.RaiseSafeZoneChanged(true);
+            if (safeZoneCount > 1) return;
+            Refill();
+            GameEvents.RaiseSafeZoneChanged(true);
         }
 
         public void ExitSafeZone()

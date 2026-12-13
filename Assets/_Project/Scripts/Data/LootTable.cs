@@ -35,6 +35,10 @@ namespace Invasion.Data
         [Tooltip("Tối đa bao nhiêu món từ danh sách random trong một lần. 0 = không giới hạn.")]
         [Min(0)] public int maxRandomDrops;
 
+        [Header("Kinh nghiệm (MEC-07)")]
+        [Tooltip("XP nhận khi hạ quái / mở rương này. Quái hồi lại không cho XP lần 2.")]
+        [Min(0)] public int xp;
+
         /// <summary>Tung bảng, thêm kết quả vào result. Dùng rng riêng để rương có thể tung lại ra đúng kết quả cũ.</summary>
         public void Roll(System.Random rng, List<LootDrop> result)
         {

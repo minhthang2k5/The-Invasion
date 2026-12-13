@@ -31,3 +31,4 @@ MonoBehaviour:
     max: 1
     chance: 0.25
   maxRandomDrops: 0
+  xp: 15

@@ -20,18 +20,25 @@ namespace Invasion.Core
         public static event Action PlayerHit;
         public static event Action PlayerDied;
         public static event Action PlayerRespawned;
-        public static event Action<string, Vector2> EnemyKilled; // id loại quái, vị trí (rơi đồ, XP)
+        public static event Action<string, Vector2> EnemyKilled; // id loại quái, vị trí
+        public static event Action<string, string, Vector2> EnemyKilledAt; // id loại quái, khóa chỗ spawn (chống farm XP), vị trí
         public static event Action<bool> SafeZoneChanged;     // true = vào trạm
         public static event Action<string> CheckpointReached; // id checkpoint
         public static event Action<string> Toast;             // thông báo ngắn trên HUD
         public static event Action<string, ToastKind> ToastShown; // như Toast, kèm loại để HUD tô màu
         public static event Action<bool> PauseChanged;
         public static event Action<string, int> ItemPicked;   // id vật phẩm, số lượng (HUD nhặt đồ, SFX-LOOT-01)
+        public static event Action<int, Vector2> XpGained;    // lượng XP, vị trí nguồn
+        public static event Action<int> LeveledUp;            // cấp mới
 
         public static void RaisePlayerHit() => PlayerHit?.Invoke();
         public static void RaisePlayerDied() => PlayerDied?.Invoke();
         public static void RaisePlayerRespawned() => PlayerRespawned?.Invoke();
-        public static void RaiseEnemyKilled(string id, Vector2 position) => EnemyKilled?.Invoke(id, position);
+        public static void RaiseEnemyKilled(string id, Vector2 position, string spawnKey = null)
+        {
+            EnemyKilled?.Invoke(id, position);
+            EnemyKilledAt?.Invoke(id, spawnKey, position);
+        }
         public static void RaiseSafeZoneChanged(bool inside) => SafeZoneChanged?.Invoke(inside);
         public static void RaiseCheckpointReached(string id) => CheckpointReached?.Invoke(id);
         public static void RaiseToast(string message, ToastKind kind = ToastKind.Info)
@@ -41,6 +48,8 @@ namespace Invasion.Core
         }
         public static void RaisePauseChanged(bool paused) => PauseChanged?.Invoke(paused);
         public static void RaiseItemPicked(string id, int count) => ItemPicked?.Invoke(id, count);
+        public static void RaiseXpGained(int amount, Vector2 position) => XpGained?.Invoke(amount, position);
+        public static void RaiseLeveledUp(int level) => LeveledUp?.Invoke(level);
 
         // Xóa listener cũ khi tắt "Domain Reload" trong Enter Play Mode Options.
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -50,6 +59,9 @@ namespace Invasion.Core
             PlayerDied = null;
             PlayerRespawned = null;
             EnemyKilled = null;
+            EnemyKilledAt = null;
+            XpGained = null;
+            LeveledUp = null;
             SafeZoneChanged = null;
             CheckpointReached = null;
             Toast = null;

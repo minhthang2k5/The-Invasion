@@ -1,12 +1,14 @@
 using System.Collections.Generic;
 using Invasion.Core;
 using Invasion.Data;
+using Invasion.Player;
 using UnityEngine;
 
 namespace Invasion.World
 {
     /// <summary>
-    /// MEC-07: quái chết (GameEvents.EnemyKilled) → tra LootRegistry → vật phẩm bay ra quanh xác, nhặt bằng E (ItemPickup).
+    /// MEC-07: quái chết (GameEvents.EnemyKilledAt) → tra LootRegistry → vật phẩm bay ra quanh xác, nhặt bằng E (ItemPickup),
+    /// và cộng LootTable.xp cho người chơi – chỉ lần đầu với mỗi chỗ spawn (quái hồi lại không cho XP lần 2).
     /// Đồ quái rơi không lưu qua lần tải game. Một LootDropper cho mỗi scene gameplay.
     /// </summary>
     public class LootDropper : MonoBehaviour
@@ -20,11 +22,12 @@ namespace Invasion.World
 
         private readonly System.Random rng = new System.Random();
         private readonly List<LootDrop> drops = new List<LootDrop>();
+        private PlayerProgression progression;
 
-        private void OnEnable() => GameEvents.EnemyKilled += OnEnemyKilled;
-        private void OnDisable() => GameEvents.EnemyKilled -= OnEnemyKilled;
+        private void OnEnable() => GameEvents.EnemyKilledAt += OnEnemyKilled;
+        private void OnDisable() => GameEvents.EnemyKilledAt -= OnEnemyKilled;
 
-        private void OnEnemyKilled(string enemyId, Vector2 position)
+        private void OnEnemyKilled(string enemyId, string spawnKey, Vector2 position)
         {
             var table = registry != null ? registry.Get(enemyId) : null;
             if (table == null || pickupPrefab == null)
@@ -34,6 +37,13 @@ namespace Invasion.World
                                  (registry == null ? "chưa gán LootRegistry" : pickupPrefab == null ? "chưa gán pickupPrefab" : "LootRegistry chưa có dòng cho id này"));
 #endif
                 return;
+            }
+
+            if (table.xp > 0)
+            {
+                if (progression == null) progression = FindAnyObjectByType<PlayerProgression>();
+                // Không có khóa spawn (quái do script sinh ra) thì không chống farm được → không cho XP.
+                if (progression != null && !string.IsNullOrEmpty(spawnKey)) progression.AddXp(table.xp, position, spawnKey);
             }
 
             drops.Clear();

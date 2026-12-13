@@ -31,6 +31,8 @@ namespace Invasion.Enemies
         protected Collider2D Hitbox => hitbox;
         public float Health { get; private set; }
         public bool IsDead { get; private set; }
+        /// <summary>Khóa ổn định của chỗ spawn (scene + loại + vị trí gốc): chống farm XP khi quái hồi lại.</summary>
+        public string SpawnKey { get; private set; }
         public string State => currentState;
 
         protected virtual void Awake()
@@ -40,6 +42,7 @@ namespace Invasion.Enemies
             rb.gravityScale = 0f;
             rb.constraints = RigidbodyConstraints2D.FreezeRotation;
             home = transform.position;
+            SpawnKey = $"{gameObject.scene.name}/{(config != null ? config.id : name)}@{Mathf.RoundToInt(home.x * 10f)},{Mathf.RoundToInt(home.y * 10f)}";
             fillWidth = healthFill.localScale.x;
         }
 
@@ -104,7 +107,7 @@ namespace Invasion.Enemies
             body.color = Color.white;
             healthBar.gameObject.SetActive(false);
             Play("Death");
-            GameEvents.RaiseEnemyKilled(config.id, rb.position);
+            GameEvents.RaiseEnemyKilled(config.id, rb.position, SpawnKey);
         }
 
         protected virtual void OnHurt() { }

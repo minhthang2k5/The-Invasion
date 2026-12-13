@@ -26,6 +26,9 @@ namespace Invasion.Player
         /// <summary>Debug: oxy không giảm.</summary>
         public bool InfiniteOxygen { get; set; }
 
+        /// <summary>Hệ số sát thương khi hết oxy, từ kỹ năng "Chịu oxy" (PlayerProgression). 1 = gốc.</summary>
+        public float NoOxygenDamageMultiplier { get; set; } = 1f;
+
         private void Awake()
         {
             health = GetComponent<PlayerHealth>();
@@ -54,7 +57,7 @@ namespace Invasion.Player
                 Current = Mathf.Max(0f, Current - config.drainPerSecond * dt);
 
             if (IsEmpty && health != null)
-                health.TakeDamage(health.Max * config.noOxygenDamageFractionPerSecond * dt, continuous: true);
+                health.TakeDamage(health.Max * config.noOxygenDamageFractionPerSecond * NoOxygenDamageMultiplier * dt, continuous: true);
         }
 
         /// <summary>Hồi một phần bình (vd 1/3). Không vượt tối đa. Trả về lượng thực sự được hồi.</summary>

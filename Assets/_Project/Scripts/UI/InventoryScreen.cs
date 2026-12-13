@@ -16,7 +16,7 @@ namespace Invasion.UI
     /// UI-BASE-01 (GDD 9.1): màn hành trang. Tab mở/đóng, Esc cũng đóng.
     /// Mở = tạm dừng game (timeScale 0) nhưng không hiện màn "TẠM DỪNG"; oxy, quái, hồi chiêu đều đứng yên,
     /// bấm chuột trong màn này không bắn vì PlayerCombat bỏ qua input khi timeScale = 0.
-    /// Hai trang: Vật phẩm (lưới 100 ô + chi tiết) và Mục tiêu.
+    /// Ba trang: Vật phẩm (lưới 100 ô + chi tiết), Kỹ năng (SkillPanel, nâng ở trạm) và Mục tiêu.
     /// </summary>
     public class InventoryScreen : MonoBehaviour
     {
@@ -25,8 +25,10 @@ namespace Invasion.UI
         [Header("Tab")]
         [SerializeField] private Button itemsTab;
         [SerializeField] private Button objectivesTab;
+        [SerializeField] private Button skillsTab;
         [SerializeField] private GameObject itemsPage;
         [SerializeField] private GameObject objectivesPage;
+        [SerializeField] private GameObject skillsPage;
 
         [Header("Lưới ô")]
         [SerializeField] private RectTransform grid;
@@ -53,7 +55,9 @@ namespace Invasion.UI
         private PlayerHealth health;
         private Inventory inventory;
         private int selected;
-        private bool showingObjectives;
+        private Page page;
+
+        private enum Page { Items, Skills, Objectives }
 
         public bool IsOpen { get; private set; }
 
@@ -61,8 +65,9 @@ namespace Invasion.UI
         {
             root.SetActive(false);
             slotTemplate.gameObject.SetActive(false);
-            itemsTab.onClick.AddListener(() => ShowTab(false));
-            objectivesTab.onClick.AddListener(() => ShowTab(true));
+            itemsTab.onClick.AddListener(() => ShowTab(Page.Items));
+            objectivesTab.onClick.AddListener(() => ShowTab(Page.Objectives));
+            if (skillsTab != null) skillsTab.onClick.AddListener(() => ShowTab(Page.Skills));
         }
 
         private void Start()
@@ -109,7 +114,7 @@ namespace Invasion.UI
                 if (IsOpen) Close();
                 else Open();
             }
-            if (IsOpen && !showingObjectives) Navigate();
+            if (IsOpen && page == Page.Items) Navigate();
         }
 
         public void Open()
@@ -120,7 +125,14 @@ namespace Invasion.UI
             IsOpen = true;
             root.SetActive(true);
             gm.SetPaused(true, showPauseMenu: false);
-            ShowTab(false);
+            ShowTab(Page.Items);
+        }
+
+        /// <summary>Mở thẳng trang Kỹ năng (vd từ trạm).</summary>
+        public void OpenSkills()
+        {
+            Open();
+            if (IsOpen && skillsPage != null) ShowTab(Page.Skills);
         }
 
         public void Close()
@@ -142,13 +154,16 @@ namespace Invasion.UI
             root.SetActive(false);
         }
 
-        private void ShowTab(bool objectives)
+        private void ShowTab(Page target)
         {
-            showingObjectives = objectives;
-            itemsPage.SetActive(!objectives);
-            objectivesPage.SetActive(objectives);
-            itemsTab.image.sprite = objectives ? slotNormal : slotSelected;
-            objectivesTab.image.sprite = objectives ? slotSelected : slotNormal;
+            if (target == Page.Skills && skillsPage == null) target = Page.Items; // prefab cũ chưa có trang kỹ năng
+            page = target;
+            itemsPage.SetActive(page == Page.Items);
+            objectivesPage.SetActive(page == Page.Objectives);
+            if (skillsPage != null) skillsPage.SetActive(page == Page.Skills);
+            itemsTab.image.sprite = page == Page.Items ? slotSelected : slotNormal;
+            objectivesTab.image.sprite = page == Page.Objectives ? slotSelected : slotNormal;
+            if (skillsTab != null) skillsTab.image.sprite = page == Page.Skills ? slotSelected : slotNormal;
             RefreshAll();
         }
 

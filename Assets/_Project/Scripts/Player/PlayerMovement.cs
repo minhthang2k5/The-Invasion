@@ -26,9 +26,14 @@ namespace Invasion.Player
         public event System.Action Dashed;
 
         public PlayerConfig Config => config;
+        /// <summary>Hệ số tốc bơi từ kỹ năng (PlayerProgression). 1 = gốc.</summary>
+        public float SpeedMultiplier { get; set; } = 1f;
+        /// <summary>Hệ số thời gian hồi dash từ kỹ năng (PlayerProgression). 1 = gốc, nhỏ hơn = hồi nhanh hơn.</summary>
+        public float DashCooldownMultiplier { get; set; } = 1f;
+        public float DashCooldown => config.dashCooldown * DashCooldownMultiplier;
         public bool IsDashing => dashTimer > 0f;
         /// <summary>0 = vừa dash, 1 = sẵn sàng. Dùng cho icon dash trên HUD.</summary>
-        public float DashReady01 => config.dashCooldown <= 0f ? 1f : 1f - Mathf.Clamp01(dashCooldownTimer / config.dashCooldown);
+        public float DashReady01 => DashCooldown <= 0f ? 1f : 1f - Mathf.Clamp01(dashCooldownTimer / DashCooldown);
         public bool DashReady => dashCooldownTimer <= 0f;
         public Vector2 Velocity => rb.linearVelocity;
         /// <summary>Hướng ngắm chuẩn hóa từ người chơi tới con trỏ.</summary>
@@ -96,7 +101,7 @@ namespace Invasion.Player
 
             // Lực kéo về tốc độ mục tiêu + bù lực cản để tốc độ ổn định đúng bằng moveSpeed.
             // Dùng AddForce (không gán velocity) để dòng chảy (CurrentZone) vẫn đẩy được người chơi.
-            Vector2 target = input.Move * config.moveSpeed;
+            Vector2 target = input.Move * (config.moveSpeed * SpeedMultiplier);
             Vector2 force = (target - rb.linearVelocity) * config.acceleration + target * config.waterDrag;
             rb.AddForce(force * rb.mass);
         }
@@ -106,7 +111,7 @@ namespace Invasion.Player
             dashDirection = input.Move.sqrMagnitude > 0.01f ? input.Move.normalized : AimDirection;
             if (Mathf.Abs(dashDirection.x) > 0.01f) facingLeft = dashDirection.x < 0f;
             dashTimer = config.dashDuration;
-            dashCooldownTimer = config.dashCooldown;
+            dashCooldownTimer = DashCooldown;
             Dashed?.Invoke();
         }
 

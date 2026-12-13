@@ -9,11 +9,12 @@ namespace Invasion.Core
     [Serializable]
     public class SaveData
     {
-        public int version = 1;
+        public int version = 2; // 2: thêm skillLevels. Bản lưu cũ vẫn đọc được (thiếu trường = cấp 0).
         public string sceneName;
         public string checkpointId;
         public float bonusMaxOxygen;
-        public int xp;
+        public int xp;                                           // tổng XP; cấp và điểm kỹ năng tính lại từ đây
+        public int[] skillLevels = new int[0];                   // chỉ số = (int)SkillKind
         public List<string> flags = new List<string>();          // công tắc/cửa/rương/boss đã xử lý
         public List<ItemStack> items = new List<ItemStack>();
     }

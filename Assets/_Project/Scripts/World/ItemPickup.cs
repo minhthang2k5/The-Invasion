@@ -107,8 +107,7 @@ namespace Invasion.World
                 return;
             }
             if (!string.IsNullOrEmpty(persistentId)) GameProgress.SetFlag(persistentId);
-            GameEvents.RaiseItemPicked(item.id, count);
-            GameEvents.RaiseToast(count > 1 ? $"+{count} {item.displayName}" : $"+1 {item.displayName}", ToastKind.Success);
+            GameEvents.RaiseItemPicked(item.id, count); // PickupFeed hiện "+N tên" ở góc màn hình
             Destroy(gameObject);
         }
 

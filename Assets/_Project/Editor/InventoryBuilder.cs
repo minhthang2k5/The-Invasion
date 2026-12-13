@@ -272,7 +272,8 @@ namespace Invasion.EditorTools
             Label(panel, "Title", font, "HÀNH TRANG", new Vector2(48f, 34f), new Vector2(600f, 56f), 40f, Color.white);
             var capacity = Label(panel, "Capacity", font, "0/100 ô", new Vector2(50f, 88f), new Vector2(400f, 30f), 22f, muted);
 
-            var itemsTab = TabButton(panel, "TabItems", font, "Vật phẩm", new Vector2(1000f, 34f), slotSelected);
+            var itemsTab = TabButton(panel, "TabItems", font, "Vật phẩm", new Vector2(774f, 34f), slotSelected);
+            var skillsTab = TabButton(panel, "TabSkills", font, "Kỹ năng", new Vector2(1000f, 34f), slotSprite);
             var objectivesTab = TabButton(panel, "TabObjectives", font, "Mục tiêu", new Vector2(1226f, 34f), slotSprite);
 
             // Trang vật phẩm: lưới 10x10 bên trái, chi tiết bên phải.
@@ -313,6 +314,9 @@ namespace Invasion.EditorTools
             objectivesText.textWrappingMode = TextWrappingModes.Normal;
             objectivesPage.gameObject.SetActive(false);
 
+            var skillsPage = BuildSkillsPage(panel, font, panelSprite, slotSprite, slotSelected, accent, muted);
+            skillsPage.gameObject.SetActive(false);
+
             Label(panel, "Hint", font, "Tab / Esc: đóng   ·   Chuột hoặc phím mũi tên: chọn ô", new Vector2(48f, 830f),
                 new Vector2(1384f, 30f), 20f, muted, TextAlignmentOptions.Center);
 
@@ -321,8 +325,10 @@ namespace Invasion.EditorTools
             Set("root", root.gameObject);
             Set("itemsTab", itemsTab);
             Set("objectivesTab", objectivesTab);
+            Set("skillsTab", skillsTab);
             Set("itemsPage", itemsPage.gameObject);
             Set("objectivesPage", objectivesPage.gameObject);
+            Set("skillsPage", skillsPage.gameObject);
             Set("grid", grid);
             Set("slotTemplate", template);
             Set("slotNormal", slotSprite);
@@ -337,6 +343,95 @@ namespace Invasion.EditorTools
             Set("objectivesText", objectivesText);
             so.ApplyModifiedPropertiesWithoutUndo();
             SavePrefab(canvasGo, ScreenPrefabPath);
+        }
+
+        // Trang Kỹ năng (B4, MEC-08): khung cấp/XP/điểm ở trên, 3 dòng kỹ năng bên dưới (SkillPanel sinh từ mẫu).
+        private static RectTransform BuildSkillsPage(Transform panel, TMP_FontAsset font, Sprite panelSprite, Sprite slotSprite,
+            Sprite slotSelected, Color accent, Color muted)
+        {
+            var gold = new Color(1f, 0.85f, 0.35f);
+            var page = Stretch(new GameObject("SkillsPage", typeof(RectTransform)), panel);
+            var skillPanel = page.gameObject.AddComponent<SkillPanel>();
+
+            var header = Place(new GameObject("Header", typeof(RectTransform)), page, new Vector2(48f, 130f), new Vector2(1384f, 124f));
+            var headerBack = header.gameObject.AddComponent<Image>();
+            Sliced(headerBack, panelSprite);
+            headerBack.color = new Color(0.75f, 0.85f, 1f, 0.6f);
+            var level = Label(header, "Level", font, "CẤP 1", new Vector2(34f, 22f), new Vector2(220f, 56f), 44f, Color.white);
+            var xpFill = Bar(header, "XpBar", new Vector2(270f, 36f), new Vector2(640f, 22f), gold);
+            var xpText = Label(header, "Xp", font, "0/20 XP", new Vector2(270f, 66f), new Vector2(640f, 32f), 22f, muted);
+            var points = Label(header, "Points", font, "Điểm kỹ năng: 0", new Vector2(950f, 20f), new Vector2(400f, 46f), 32f,
+                Color.white, TextAlignmentOptions.Right);
+            var status = Label(header, "Status", font, "", new Vector2(850f, 70f), new Vector2(500f, 32f), 22f, muted, TextAlignmentOptions.Right);
+
+            var rows = Place(new GameObject("Rows", typeof(RectTransform)), page, new Vector2(48f, 276f), new Vector2(1384f, 540f));
+            var column = rows.gameObject.AddComponent<VerticalLayoutGroup>();
+            column.spacing = 16f;
+            column.childControlWidth = true;
+            column.childControlHeight = false;
+            column.childForceExpandWidth = true;
+            column.childForceExpandHeight = false;
+
+            // Mẫu một dòng kỹ năng.
+            var row = Place(new GameObject("SkillRowTemplate", typeof(RectTransform)), rows, Vector2.zero, new Vector2(1384f, 160f));
+            Sliced(row.gameObject.AddComponent<Image>(), slotSprite);
+            var name = Label(row, "Name", font, "Tốc bơi", new Vector2(30f, 18f), new Vector2(480f, 46f), 32f, Color.white);
+            var rowLevel = Label(row, "Level", font, "Cấp 0/5", new Vector2(30f, 68f), new Vector2(170f, 30f), 22f, accent);
+            var levelFill = Bar(row, "LevelBar", new Vector2(200f, 77f), new Vector2(300f, 14f), gold);
+            var effect = Label(row, "Effect", font, "", new Vector2(30f, 108f), new Vector2(520f, 36f), 24f, gold);
+            var desc = Label(row, "Description", font, "", new Vector2(560f, 24f), new Vector2(560f, 112f), 21f,
+                new Color(0.86f, 0.9f, 0.95f), TextAlignmentOptions.TopLeft);
+            desc.fontStyle = FontStyles.Normal;
+            desc.textWrappingMode = TextWrappingModes.Normal;
+
+            var buttonRect = Place(new GameObject("Upgrade", typeof(RectTransform)), row, new Vector2(1150f, 45f), new Vector2(204f, 70f));
+            var buttonImage = buttonRect.gameObject.AddComponent<Image>();
+            Sliced(buttonImage, slotSelected);
+            var button = buttonRect.gameObject.AddComponent<Button>();
+            button.targetGraphic = buttonImage;
+            var buttonLabel = Label(buttonRect, "Label", font, "Nâng cấp", Vector2.zero, new Vector2(204f, 70f), 26f, Color.white,
+                TextAlignmentOptions.Center);
+
+            var view = row.gameObject.AddComponent<SkillRowView>();
+            var vs = new SerializedObject(view);
+            vs.FindProperty("nameText").objectReferenceValue = name;
+            vs.FindProperty("levelText").objectReferenceValue = rowLevel;
+            vs.FindProperty("levelFill").objectReferenceValue = levelFill;
+            vs.FindProperty("effectText").objectReferenceValue = effect;
+            vs.FindProperty("descriptionText").objectReferenceValue = desc;
+            vs.FindProperty("upgradeButton").objectReferenceValue = button;
+            vs.FindProperty("buttonImage").objectReferenceValue = buttonImage;
+            vs.FindProperty("buttonLabel").objectReferenceValue = buttonLabel;
+            vs.ApplyModifiedPropertiesWithoutUndo();
+
+            var so = new SerializedObject(skillPanel);
+            so.FindProperty("levelText").objectReferenceValue = level;
+            so.FindProperty("xpFill").objectReferenceValue = xpFill;
+            so.FindProperty("xpText").objectReferenceValue = xpText;
+            so.FindProperty("pointsText").objectReferenceValue = points;
+            so.FindProperty("statusText").objectReferenceValue = status;
+            so.FindProperty("rowContainer").objectReferenceValue = rows;
+            so.FindProperty("rowTemplate").objectReferenceValue = view;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            return page;
+        }
+
+        /// <summary>Thanh ngang: nền tối + phần đầy (trả về RectTransform phần đầy, chỉnh anchorMax.x = tỉ lệ).</summary>
+        internal static RectTransform Bar(Transform parent, string name, Vector2 topLeft, Vector2 size, Color fillColor)
+        {
+            var back = Place(new GameObject(name, typeof(RectTransform)), parent, topLeft, size);
+            var backImage = back.gameObject.AddComponent<Image>();
+            backImage.color = new Color(0.05f, 0.09f, 0.15f, 0.9f);
+            backImage.raycastTarget = false;
+            var fill = new GameObject("Fill", typeof(RectTransform)).GetComponent<RectTransform>();
+            fill.SetParent(back, false);
+            fill.anchorMin = Vector2.zero;
+            fill.anchorMax = new Vector2(0f, 1f);
+            fill.offsetMin = fill.offsetMax = Vector2.zero;
+            var fillImage = fill.gameObject.AddComponent<Image>();
+            fillImage.color = fillColor;
+            fillImage.raycastTarget = false;
+            return fill;
         }
 
         private static InventorySlotView BuildSlotTemplate(Transform grid, TMP_FontAsset font, Sprite slotSprite, Sprite glowSprite, Sprite badgeSprite)
@@ -416,7 +511,7 @@ namespace Invasion.EditorTools
             return rect;
         }
 
-        private static RectTransform Place(GameObject go, Transform parent, Vector2 topLeft, Vector2 size)
+        internal static RectTransform Place(GameObject go, Transform parent, Vector2 topLeft, Vector2 size)
         {
             var rect = go.GetComponent<RectTransform>();
             rect.SetParent(parent, false);
@@ -426,7 +521,7 @@ namespace Invasion.EditorTools
             return rect;
         }
 
-        private static TMP_Text Label(Transform parent, string name, TMP_FontAsset font, string text, Vector2 topLeft, Vector2 size,
+        internal static TMP_Text Label(Transform parent, string name, TMP_FontAsset font, string text, Vector2 topLeft, Vector2 size,
             float fontSize, Color color, TextAlignmentOptions alignment = TextAlignmentOptions.Left)
         {
             var rect = Place(new GameObject(name, typeof(RectTransform)), parent, topLeft, size);
@@ -442,7 +537,7 @@ namespace Invasion.EditorTools
             return label;
         }
 
-        private static void Sliced(Image image, Sprite sprite)
+        internal static void Sliced(Image image, Sprite sprite)
         {
             image.sprite = sprite;
             image.type = Image.Type.Sliced;
@@ -528,6 +623,7 @@ namespace Invasion.EditorTools
             var noticePrefab = AssetDatabase.LoadAssetAtPath<GameObject>(NoticeHudBuilder.PrefabPath);
             if (noticePrefab != null && Object.FindAnyObjectByType<PromptToastHUD>() == null)
                 PrefabUtility.InstantiatePrefab(noticePrefab, SceneManager.GetActiveScene());
+            ProgressionBuilder.PopulateSandbox(); // thanh XP + thông báo nhặt đồ (bỏ qua nếu chưa chạy menu B/5)
         }
 
         private static void PlaceChest(GameObject prefab, Transform parent, string name, string id, Vector3 position,

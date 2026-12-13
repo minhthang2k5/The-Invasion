@@ -63,6 +63,12 @@ namespace Invasion.World
             GameProgress.SetFlag(id);
             int spawned = SpawnContents(animate: true);
             if (spawned == 0) GameEvents.RaiseToast("Rương trống");
+            // XP chỉ khi mở lần đầu: rương đã có flag thì không mở lại được.
+            if (lootTable != null && lootTable.xp > 0)
+            {
+                var progression = player.GetComponent<PlayerProgression>();
+                if (progression != null) progression.AddXp(lootTable.xp, transform.position);
+            }
             if (openSound != null) AudioSource.PlayClipAtPoint(openSound, transform.position);
             UpdateVisual();
         }

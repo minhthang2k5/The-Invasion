@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 396316197755368488cdf5601b9cea92, type: 3}
+  m_Name: ProgressionConfig
+  m_EditorClassIdentifier: Assembly-CSharp::Invasion.Data.ProgressionConfig
+  xpToNextLevel: 1400000028000000460000006e000000a0000000dc0000002201000072010000cc010000i
+  maxLevel: 16
+  skills:
+  - kind: 0
+    displayName: "T\u1ED1c b\u01A1i"
+    description: "B\u01A1i nhanh h\u01A1n: d\u1EC5 tho\xE1t qu\xE1i v\xE0 k\u1ECBp t\u1EDBi \u0111i\u1EC3m oxy."
+    maxLevel: 5
+    perLevel: 0.06
+    effectFormat: "+{0}% t\u1ED1c b\u01A1i"
+  - kind: 1
+    displayName: "Th\u1EC3 l\u1EF1c"
+    description: "Dash h\u1ED3i nhanh h\u01A1n."
+    maxLevel: 5
+    perLevel: 0.08
+    effectFormat: "-{0}% th\u1EDDi gian h\u1ED3i dash"
+  - kind: 2
+    displayName: "Ch\u1ECBu oxy"
+    description: "Khi b\xECnh oxy c\u1EA1n, m\u1EA5t m\xE1u ch\u1EADm h\u01A1n \u2013 th\xEAm th\u1EDDi gian t\xECm \u0111i\u1EC3m oxy ho\u1EB7c v\u1EC1 tr\u1EA1m."
+    maxLevel: 5
+    perLevel: 0.1
+    effectFormat: "-{0}% s\xE1t th\u01B0\u01A1ng khi h\u1EBFt oxy"
+  minDashCooldownMultiplier: 0.4

@@ -42,7 +42,7 @@ namespace Invasion.World
         {
             if (!IsReady)
             {
-                GameEvents.RaiseToast("Điểm oxy đang hồi");
+                GameEvents.RaiseToast("Điểm oxy đang hồi", ToastKind.Warning);
                 return;
             }
 
@@ -50,13 +50,13 @@ namespace Invasion.World
             if (oxygen == null) return;
             if (oxygen.IsFull)
             {
-                GameEvents.RaiseToast("Oxy đã đầy");
+                GameEvents.RaiseToast("Oxy đã đầy", ToastKind.Warning);
                 return;
             }
 
             oxygen.AddFraction(config.pointRefillFraction);
             rechargeTimer = config.pointResetTime;
-            GameEvents.RaiseToast("+ Oxy");
+            GameEvents.RaiseToast("+ Oxy", ToastKind.Success);
             UpdateVisual();
             // Hình ảnh do OxygenPointVisual lo. TODO: phát SFX-OXY-01.
         }

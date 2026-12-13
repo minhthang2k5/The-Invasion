@@ -22,6 +22,7 @@ GameObject:
   - component: {fileID: 70948574199105620}
   - component: {fileID: 5924864582668224162}
   - component: {fileID: 3440104372282888058}
+  - component: {fileID: 8146882325166250001}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -353,6 +354,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a75564a2ccff37d428acfde95fa904c7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Invasion.Player.PlayerSkillFx
+--- !u!114 &8146882325166250001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1578474516048786828}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e4e3c6534af136499e0e54707549080, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Invasion.Player.Inventory
+  config: {fileID: 11400000, guid: c82a2ce333cfb1e4a88daaf31470752a, type: 2}
+  database: {fileID: 11400000, guid: f007c4486598eb0459a301032b0fe03c, type: 2}
 --- !u!1 &6154691092583746757
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b80b50380e46054ca2f66fc3a4c1bac, type: 3}
+  m_Name: journal_b1_01
+  m_EditorClassIdentifier: Assembly-CSharp::Invasion.Data.ItemConfig
+  id: journal_b1_01
+  displayName: "Nh\u1EADt k\xFD nghi\xEAn c\u1EE9u #1"
+  kind: 3
+  icon: {fileID: 21300000, guid: 4dbb6c8c9f928984f9d0a10ca64cb570, type: 3}
+  accentColor: {r: 0.35, g: 1, b: 0.6, a: 1}
+  maxStack: 1
+  description: "Trang nh\u1EADt k\xFD c\u1EE7a b\xE1c s\u0129: \"M\u1EABu v\u1EADt ph\u1EA3n \u1EE9ng m\u1EA1nh v\u1EDBi \xE1nh s\xE1ng. N\u1EBFu ch\xFAng tho\xE1t kh\u1ECFi b\u1EC3 nu\xF4i, c\u0103n c\u1EE9 s\u1EBD kh\xF4ng tr\u1EE5 n\u1ED5i m\u1ED9t tu\u1EA7n.\""

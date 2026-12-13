@@ -17,9 +17,9 @@ Nếu ảnh thay đổi (chạy lại `python Docs/ArtPreview/gen_tiles.py`), ch
 
 | Tilemap | Thứ tự vẽ | Vẽ gì | Va chạm |
 |---|---|---|---|
-| `Ground` | 0 | Rule Tile đá/trạm/xác tàu (hàng đầu palette); ống nếu muốn ống chắn đường | `TilemapCollider2D` (Composite Operation = Merge) + `Rigidbody2D` Static + `CompositeCollider2D` (Base1 có sẵn) |
+| `Ground` | 0 | Rule Tile đá/trạm/xác tàu (hàng đầu palette); ống nếu muốn ống chắn đường | `TilemapCollider2D` (Composite Operation = Merge) + `Rigidbody2D` Static + `CompositeCollider2D` với **Geometry Type = Polygons** (Base1 đang để Outlines: nên đổi, vì kiểu viền mỏng dễ bị dash lọt qua) |
 | `Hazard` (thêm mới) | 1 | Gai 4 hướng (hàng 2 palette) | Giống `Ground`, **cộng thêm component `Spikes`** |
-| `BackWall` (thêm mới, tùy chọn) | -20 | Rule Tile đá vẽ thành mảng sau lòng hang; đặt **Color** của Tilemap = (0.20, 0.27, 0.38, 0.8) cho tối và lùi xa | Không có |
+| `BackWall` (thêm mới, tùy chọn) | -20 | Rule Tile đá vẽ thành mảng sau lòng hang; đặt **Color** của Tilemap = (0.13, 0.19, 0.28, 0.6) để nhìn rõ là nền phía sau (không có va chạm) | Không có |
 | `Background` | -10 | Ống dẫn đổ nát | Không có |
 | `Decor` (thêm mới) | -5 | San hô, rong, tảo bẹ, sò, sao biển, hải quỳ, đá nhỏ, tinh thể, thạch nhũ/rêu treo (`hang_*`) | Không có |
 | `DecorFront` (thêm mới, tùy chọn) | 15 | Vài cây rong/tảo bẹ che trước nhân vật, Color = (0.22, 0.32, 0.38, 0.9) | Không có |

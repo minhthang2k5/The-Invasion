@@ -15,6 +15,8 @@ namespace Invasion.Core
         [SerializeField] private bool loadSaveOnStart = true;
 
         public bool IsPaused { get; private set; }
+        /// <summary>false khi tạm dừng vì một màn hình khác (vd hành trang Tab): không vẽ màn "TẠM DỪNG".</summary>
+        public bool ShowPauseMenu { get; private set; }
 
         private InputAction pauseAction;
 
@@ -52,10 +54,12 @@ namespace Invasion.Core
             if (pauseAction.WasPressedThisFrame()) SetPaused(!IsPaused);
         }
 
-        public void SetPaused(bool paused)
+        /// <param name="showPauseMenu">false = màn hình khác (hành trang) tự vẽ giao diện; Esc vẫn bỏ tạm dừng.</param>
+        public void SetPaused(bool paused, bool showPauseMenu = true)
         {
             if (IsPaused == paused) return;
             IsPaused = paused;
+            ShowPauseMenu = paused && showPauseMenu;
             Time.timeScale = paused ? 0f : 1f;
             GameEvents.RaisePauseChanged(paused);
         }

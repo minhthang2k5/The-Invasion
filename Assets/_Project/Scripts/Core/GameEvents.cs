@@ -3,6 +3,14 @@ using UnityEngine;
 
 namespace Invasion.Core
 {
+    /// <summary>Loại thông báo ngắn: quyết định màu và biểu tượng trên HUD.</summary>
+    public enum ToastKind
+    {
+        Info,    // thông tin trung tính
+        Success, // nhận được gì đó (vật phẩm, oxy, đã lưu)
+        Warning  // thao tác thất bại / không làm được
+    }
+
     /// <summary>
     /// Sự kiện rời rạc dùng chung giữa gameplay, UI và âm thanh.
     /// Giá trị liên tục (máu, oxy, dash) thì UI đọc trực tiếp từ component của Player.
@@ -16,7 +24,9 @@ namespace Invasion.Core
         public static event Action<bool> SafeZoneChanged;     // true = vào trạm
         public static event Action<string> CheckpointReached; // id checkpoint
         public static event Action<string> Toast;             // thông báo ngắn trên HUD
+        public static event Action<string, ToastKind> ToastShown; // như Toast, kèm loại để HUD tô màu
         public static event Action<bool> PauseChanged;
+        public static event Action<string, int> ItemPicked;   // id vật phẩm, số lượng (HUD nhặt đồ, SFX-LOOT-01)
 
         public static void RaisePlayerHit() => PlayerHit?.Invoke();
         public static void RaisePlayerDied() => PlayerDied?.Invoke();
@@ -24,8 +34,13 @@ namespace Invasion.Core
         public static void RaiseEnemyKilled(string id, Vector2 position) => EnemyKilled?.Invoke(id, position);
         public static void RaiseSafeZoneChanged(bool inside) => SafeZoneChanged?.Invoke(inside);
         public static void RaiseCheckpointReached(string id) => CheckpointReached?.Invoke(id);
-        public static void RaiseToast(string message) => Toast?.Invoke(message);
+        public static void RaiseToast(string message, ToastKind kind = ToastKind.Info)
+        {
+            Toast?.Invoke(message);
+            ToastShown?.Invoke(message, kind);
+        }
         public static void RaisePauseChanged(bool paused) => PauseChanged?.Invoke(paused);
+        public static void RaiseItemPicked(string id, int count) => ItemPicked?.Invoke(id, count);
 
         // Xóa listener cũ khi tắt "Domain Reload" trong Enter Play Mode Options.
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -38,7 +53,9 @@ namespace Invasion.Core
             SafeZoneChanged = null;
             CheckpointReached = null;
             Toast = null;
+            ToastShown = null;
             PauseChanged = null;
+            ItemPicked = null;
         }
     }
 }

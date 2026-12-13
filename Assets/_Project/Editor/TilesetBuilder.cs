@@ -420,6 +420,9 @@ namespace Invasion.EditorTools
             var hud = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/UI/StatusHUD.prefab");
             if (hud != null) PrefabUtility.InstantiatePrefab(hud);
 
+            BakeColliders(ground);
+            BakeColliders(hazard);
+            InventoryBuilder.PopulateSandbox(); // rương + vật phẩm thử của B2 (bỏ qua nếu chưa chạy menu B/3)
             EditorSceneManager.SaveScene(scene, SandboxPath);
         }
 
@@ -440,10 +443,24 @@ namespace Invasion.EditorTools
             tc.compositeOperation = Collider2D.CompositeOperation.Merge;
             var body = go.AddComponent<Rigidbody2D>();
             body.bodyType = RigidbodyType2D.Static;
-            go.AddComponent<CompositeCollider2D>();
+            var composite = go.AddComponent<CompositeCollider2D>();
+            // Polygons = khối đặc: vật thể nhanh (dash) không lọt qua mép mỏng như kiểu Outlines.
+            composite.geometryType = CompositeCollider2D.GeometryType.Polygons;
         }
 
-        private static readonly Color BackWallTint = new Color(0.20f, 0.27f, 0.38f, 0.8f);
+        /// <summary>
+        /// Tính va chạm ngay sau khi vẽ tile, trước khi lưu scene. Nếu không, composite được lưu với đường viền rỗng
+        /// và phải chờ lúc chạy mới dựng lại.
+        /// </summary>
+        private static void BakeColliders(Tilemap map)
+        {
+            var tc = map.GetComponent<TilemapCollider2D>();
+            if (tc != null) tc.ProcessTilemapChanges();
+            var composite = map.GetComponent<CompositeCollider2D>();
+            if (composite != null) composite.GenerateGeometry();
+        }
+
+        private static readonly Color BackWallTint = new Color(0.13f, 0.19f, 0.28f, 0.6f);
         private static readonly Color FrontDecorTint = new Color(0.22f, 0.32f, 0.38f, 0.9f);
         private const int StationAreaLastCol = 13;  // không rải trang trí/vách nền đè lên Trạm A
 

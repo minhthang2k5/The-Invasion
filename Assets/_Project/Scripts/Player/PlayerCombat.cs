@@ -104,7 +104,7 @@ namespace Invasion.Player
                 if (HasSkill && Time.unscaledTime - lastSkillToast > 0.75f)
                 {
                     lastSkillToast = Time.unscaledTime;
-                    GameEvents.RaiseToast("Kỹ năng đang nạp");
+                    GameEvents.RaiseToast("Kỹ năng đang nạp", ToastKind.Warning);
                 }
                 return false;
             }
@@ -175,7 +175,7 @@ namespace Invasion.Player
             if (input.FirePressed && IsReloading && Time.unscaledTime - lastReloadToast > 0.75f)
             {
                 lastReloadToast = Time.unscaledTime;
-                GameEvents.RaiseToast("Đang nạp đạn");
+                GameEvents.RaiseToast("Đang nạp đạn", ToastKind.Warning);
             }
 
             if (input.MeleePressed) Slash(movement.AimDirection);

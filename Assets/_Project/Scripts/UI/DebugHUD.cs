@@ -21,12 +21,15 @@ namespace Invasion.UI
         private bool paused;
         private bool dead;
         private bool hasStatusHud; // StatusHUD (uGUI) đã vẽ máu/oxy/dash
+        private bool hasNoticeHud; // PromptToastHUD (uGUI) đã vẽ gợi ý tương tác và thông báo
         private GUIStyle label, center, big;
         private Texture2D white;
 
         private void Awake()
         {
+            if (string.IsNullOrEmpty(Objectives.Main)) Objectives.SetMain(objective);
             hasStatusHud = FindAnyObjectByType<StatusHUD>() != null;
+            hasNoticeHud = FindAnyObjectByType<PromptToastHUD>() != null;
             var player = FindAnyObjectByType<PlayerHealth>();
             if (health == null) health = player;
             if (player != null)
@@ -70,13 +73,15 @@ namespace Invasion.UI
         private void OnGUI()
         {
             if (health == null || oxygen == null) return;
+            // Màn khác (hành trang) đang tạm dừng game và tự vẽ giao diện: không vẽ đè.
+            if (paused && GameManager.Instance != null && !GameManager.Instance.ShowPauseMenu) return;
             EnsureStyles();
 
             // StatusHUD nằm góc dưới trái nên chữ mục tiêu lên góc trên.
             float top = hasStatusHud ? 20f : 104f;
             if (!hasStatusHud) DrawStatusBars();
 
-            GUI.Label(new Rect(20, top, 600, 26), $"Mục tiêu: {objective}", label);
+            GUI.Label(new Rect(20, top, 600, 26), $"Mục tiêu: {Objectives.Main ?? objective}", label);
             if (oxygen.InSafeZone) GUI.Label(new Rect(20, top + 26, 300, 26), "● Vùng an toàn", label);
             DrawOverlays();
         }
@@ -104,15 +109,18 @@ namespace Invasion.UI
 
         private void DrawOverlays()
         {
-            // Gợi ý tương tác
-            string prompt = interactor != null ? interactor.CurrentPrompt : null;
-            if (!string.IsNullOrEmpty(prompt))
-                GUI.Label(new Rect(0, Screen.height * 0.7f, Screen.width, 30), prompt, center);
-
-            // Toast
             toasts.RemoveAll(t => t.until < Time.unscaledTime);
-            for (int i = 0; i < toasts.Count; i++)
-                GUI.Label(new Rect(0, Screen.height * 0.25f + i * 28, Screen.width, 28), toasts[i].text, center);
+            if (!hasNoticeHud) // PromptToastHUD có trong scene thì nó vẽ phần này
+            {
+                // Gợi ý tương tác
+                string prompt = interactor != null ? interactor.CurrentPrompt : null;
+                if (!string.IsNullOrEmpty(prompt))
+                    GUI.Label(new Rect(0, Screen.height * 0.7f, Screen.width, 30), prompt, center);
+
+                // Toast
+                for (int i = 0; i < toasts.Count; i++)
+                    GUI.Label(new Rect(0, Screen.height * 0.25f + i * 28, Screen.width, 28), toasts[i].text, center);
+            }
 
             if (dead) GUI.Label(new Rect(0, 0, Screen.width, Screen.height), "BẠN ĐÃ GỤC", big);
             if (paused)

@@ -15,6 +15,10 @@
 | Tileset Căn cứ 1: đá hang, kim loại trạm, xác tàu (mỗi loại 47 ô blob + 3 biến thể), gai biển 4 hướng, ống dẫn đổ nát 10 ô; 128 px/ô, PPU 128 | `Assets/_Project/Art/Environment/Tiles/` | Script `Docs/ArtPreview/gen_tiles.py` (Python + Pillow + numpy + scipy), do AI Claude viết; thiết kế gốc, không dùng ảnh ngoài | 2026-12-13 |
 | Trang trí: san hô nhánh, quạt biển, rong (2), đá nhỏ, tinh thể đột biến, sò, sao biển, hải quỳ, tảo bẹ cao, thạch nhũ, rêu rủ | `Assets/_Project/Art/Environment/Decor/` | Cùng script `gen_tiles.py`, do AI Claude viết | 2026-12-13 |
 | Nền parallax 3 lớp (nước sâu + luồng sáng, vách đá xa, bóng đá gần + rong), lặp ngang liền mạch, PPU 64 | `Assets/_Project/Art/Environment/Backgrounds/` | Cùng script `gen_tiles.py`, do AI Claude viết | 2026-12-13 |
+| Icon vật phẩm: kim loại bạc/vàng, kim cương nén, đá đột biến 4 màu, răng cá mập đột biến, nhật ký nghiên cứu; 128×128 | `Assets/_Project/Art/Items/` | Script `Docs/ArtPreview/gen_items.py` (Python + Pillow), do AI Claude viết | 2026-12-14 |
+| Rương nghiên cứu đóng/mở (192×160, PPU 128, pivot đáy) | `Assets/_Project/Art/Interactables/` | Cùng script `gen_items.py`, do AI Claude viết | 2026-12-14 |
+| Khung màn hành trang: panel, ô thường, ô đang chọn, quầng sáng sau icon, nhãn số lượng (9-slice) | `Assets/_Project/Art/UI/Inventory/` | Cùng script `gen_items.py`, do AI Claude viết | 2026-12-14 |
+| Khung thông báo & gợi ý tương tác: nền, viền, phím E, nền biểu tượng tròn (9-slice) | `Assets/_Project/Art/UI/Notice/` | Cùng script `gen_items.py`, do AI Claude viết | 2026-12-14 |
 | Font LiberationSans (TextMeshPro) | `Assets/TextMesh Pro/Fonts/` | Gói TMP Essential Resources của Unity, giấy phép SIL OFL | 2026-12-13 |
 | Tiếng súng cơ bản (B), tiếng dash (2), tiếng dao (1), tiếng trúng đòn (5), tiếng nạp đạn (2), tiếng đạn trúng (1), tiếng cá đỏ cắn (1) | `Assets/_Project/Audio/SFX/` | Tổng hợp bằng script `Docs/gen_sfx.py` (Python + numpy), do AI Claude viết; không dùng mẫu âm ngoài | 2026-12-13 |
 

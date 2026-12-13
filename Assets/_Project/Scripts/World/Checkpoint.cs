@@ -53,7 +53,7 @@ namespace Invasion.World
             GameProgress.Data.checkpointId = id;
             bool saved = GameProgress.SaveToDisk();
             GameEvents.RaiseCheckpointReached(id);
-            if (saved) GameEvents.RaiseToast("Đã lưu checkpoint");
+            if (saved) GameEvents.RaiseToast("Đã lưu checkpoint", ToastKind.Success);
             // TODO (B): phát SFX-CHK-01 + đổi đèn trạm.
         }
 

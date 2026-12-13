@@ -15,12 +15,12 @@ namespace Invasion.World
         {
             if (!zone.IsActive)
             {
-                GameEvents.RaiseToast("Trạm đang bị chiếm");
+                GameEvents.RaiseToast("Trạm đang bị chiếm", ToastKind.Warning);
                 return;
             }
 
             // TODO: vào bên trong trạm (nâng cấp, hành trang, hội thoại bộ đàm).
-            GameEvents.RaiseToast("Bên trong trạm chưa mở");
+            GameEvents.RaiseToast("Bên trong trạm chưa mở", ToastKind.Warning);
         }
     }
 }

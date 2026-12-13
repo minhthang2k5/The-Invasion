@@ -13,6 +13,7 @@ namespace Invasion.Core
         private bool visible;
         private PlayerHealth health;
         private PlayerOxygen oxygen;
+        private Inventory inventory;
 
         private void Update()
         {
@@ -24,8 +25,9 @@ namespace Invasion.Core
             if (!visible) return;
             if (health == null) health = FindAnyObjectByType<PlayerHealth>();
             if (oxygen == null && health != null) oxygen = health.GetComponent<PlayerOxygen>();
+            if (inventory == null && health != null) inventory = health.GetComponent<Inventory>();
 
-            GUILayout.BeginArea(new Rect(Screen.width - 260, 20, 240, 320), "DEBUG (F1)", GUI.skin.window);
+            GUILayout.BeginArea(new Rect(Screen.width - 260, 20, 240, 430), "DEBUG (F1)", GUI.skin.window);
             if (oxygen != null)
             {
                 if (GUILayout.Button("Đầy oxy")) oxygen.Refill();
@@ -36,6 +38,15 @@ namespace Invasion.Core
                 health.GodMode = GUILayout.Toggle(health.GodMode, "Bất tử");
                 if (GUILayout.Button("Hồi đầy máu")) health.Heal(health.Max);
                 if (GUILayout.Button("Tự sát (test hồi sinh)")) health.Kill();
+            }
+            if (inventory != null && inventory.Database != null)
+            {
+                GUILayout.Space(8);
+                if (GUILayout.Button("Túi: +5 mỗi loại vật phẩm"))
+                    foreach (var item in inventory.Database.items)
+                        if (item != null) inventory.TryAdd(item, Mathf.Min(5, item.maxStack));
+                if (GUILayout.Button("Túi: đổ đầy (test túi đầy)")) inventory.DebugFill();
+                if (GUILayout.Button("Túi: xóa sạch")) inventory.DebugClear();
             }
             GUILayout.Space(8);
             if (GUILayout.Button("Xóa bản lưu")) GameProgress.NewGame();

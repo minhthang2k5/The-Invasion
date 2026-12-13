@@ -23,6 +23,7 @@ namespace Invasion.Core
     {
         public string itemId;
         public int count;
+        public int slot = -1; // ô trong túi đồ (-1 = ô trống đầu tiên); bản lưu cũ không có trường này vẫn đọc được
     }
 
     public static class SaveSystem
@@ -50,7 +51,7 @@ namespace Invasion.Core
             catch (Exception e)
             {
                 Debug.LogError($"[SaveSystem] Lưu thất bại: {e}");
-                GameEvents.RaiseToast("Lỗi lưu game – tiến độ có thể chưa được ghi");
+                GameEvents.RaiseToast("Lỗi lưu game – tiến độ có thể chưa được ghi", ToastKind.Warning);
                 return false;
             }
         }

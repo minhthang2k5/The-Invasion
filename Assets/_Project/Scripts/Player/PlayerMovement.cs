@@ -69,7 +69,7 @@ namespace Invasion.Player
                 else if (Time.unscaledTime - lastDashDeniedToast > 0.75f)
                 {
                     lastDashDeniedToast = Time.unscaledTime;
-                    GameEvents.RaiseToast("Dash chưa hồi");
+                    GameEvents.RaiseToast("Dash chưa hồi", ToastKind.Warning);
                 }
             }
 

@@ -1,0 +1,99 @@
+using System;
+using System.Collections.Generic;
+using Invasion.Core;
+using Invasion.Data;
+using Invasion.Player;
+using UnityEngine;
+
+namespace Invasion.World
+{
+    /// <summary>
+    /// MEC-02 / GDD 4.11: rương. E để mở → vật phẩm bay ra nằm trước rương, người chơi nhặt từng món (ItemPickup).
+    /// Không nhét thẳng vào túi để luật "túi đầy thì vật phẩm nằm lại" chỉ nằm ở một chỗ.
+    /// Lưu: flag id = đã mở; mỗi món có flag "{id}_item{i}" khi đã nhặt. Tải lại game: rương vẫn mở,
+    /// món chưa nhặt nằm lại đúng chỗ → không bao giờ mất vật phẩm.
+    /// </summary>
+    public class Chest : InteractableBase
+    {
+        [Serializable]
+        public class Entry
+        {
+            public ItemConfig item;
+            [Min(1)] public int count = 1;
+        }
+
+        [Tooltip("Id duy nhất, vd \"chest_b1_01_a\".")]
+        [SerializeField] private string id = "chest";
+        [SerializeField] private List<Entry> contents = new List<Entry>();
+        [SerializeField] private ItemPickup pickupPrefab;
+
+        [Header("Hình & tiếng")]
+        [SerializeField] private SpriteRenderer visual;
+        [SerializeField] private Sprite closedSprite;
+        [SerializeField] private Sprite openSprite;
+        [Tooltip("Tùy chọn: đèn/hiệu ứng bật khi rương đã mở.")]
+        [SerializeField] private Behaviour openEffect;
+        [SerializeField] private AudioClip openSound;
+
+        [Header("Chỗ vật phẩm nằm (tính từ gốc rương)")]
+        [SerializeField] private float dropHeight = 1.2f;
+        [SerializeField] private float dropSpacing = 0.75f;
+
+        private bool opened;
+
+        public string Id => id;
+        public bool IsOpened => opened;
+        public override string Prompt => "[E] Mở rương";
+        public override bool IsAvailable => !opened;
+
+        private void Start()
+        {
+            opened = GameProgress.HasFlag(id);
+            if (opened) SpawnContents(animate: false);
+            UpdateVisual();
+        }
+
+        public override void Interact(PlayerInteractor player)
+        {
+            if (opened) return;
+            opened = true;
+            GameProgress.SetFlag(id);
+            int spawned = SpawnContents(animate: true);
+            if (spawned == 0) GameEvents.RaiseToast("Rương trống");
+            if (openSound != null) AudioSource.PlayClipAtPoint(openSound, transform.position);
+            UpdateVisual();
+        }
+
+        private int SpawnContents(bool animate)
+        {
+            if (pickupPrefab == null)
+            {
+                Debug.LogWarning($"[Chest] {name}: chưa gán pickupPrefab.");
+                return 0;
+            }
+            int spawned = 0;
+            float start = -(contents.Count - 1) * dropSpacing * 0.5f;
+            for (int i = 0; i < contents.Count; i++)
+            {
+                var entry = contents[i];
+                if (entry == null || entry.item == null) continue;
+                string itemId = $"{id}_item{i}";
+                if (GameProgress.HasFlag(itemId)) continue; // đã nhặt ở lần chơi trước
+                Vector3 rest = transform.position + new Vector3(start + i * dropSpacing, dropHeight, 0f);
+                Vector3? from = animate ? transform.position + Vector3.up * 0.5f : (Vector3?)null;
+                if (ItemPickup.Spawn(pickupPrefab, entry.item, entry.count, rest, itemId, from) != null) spawned++;
+            }
+            return spawned;
+        }
+
+        private void UpdateVisual()
+        {
+            if (visual != null)
+            {
+                var sprite = opened ? openSprite : closedSprite;
+                if (sprite != null) visual.sprite = sprite;
+            }
+            if (openEffect != null) openEffect.enabled = opened;
+        }
+    }
+}

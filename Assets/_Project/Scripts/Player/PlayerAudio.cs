@@ -19,6 +19,7 @@ namespace Invasion.Player
         [SerializeField, Range(0f, 0.2f)] private float pitchJitter = 0.06f;
 
         private AudioSource source;
+        private AudioSource reloadSource; // tách riêng để không bị đổi cao độ, lệch thời gian nạp
         private PlayerMovement movement;
         private PlayerCombat combat;
 
@@ -27,6 +28,10 @@ namespace Invasion.Player
             source = GetComponent<AudioSource>();
             source.playOnAwake = false;
             source.spatialBlend = 0f;
+            reloadSource = gameObject.AddComponent<AudioSource>();
+            reloadSource.playOnAwake = false;
+            reloadSource.spatialBlend = 0f;
+            reloadSource.outputAudioMixerGroup = source.outputAudioMixerGroup;
             movement = GetComponent<PlayerMovement>();
             combat = GetComponent<PlayerCombat>();
         }
@@ -35,6 +40,8 @@ namespace Invasion.Player
         {
             movement.Dashed += OnDashed;
             combat.Used += OnWeaponUsed;
+            combat.ReloadStarted += OnReload;
+            GameEvents.PlayerRespawned += StopReload; // hồi sinh là đầy đạn
             GameEvents.PlayerHit += OnHurt;
         }
 
@@ -42,10 +49,18 @@ namespace Invasion.Player
         {
             movement.Dashed -= OnDashed;
             combat.Used -= OnWeaponUsed;
+            combat.ReloadStarted -= OnReload;
+            GameEvents.PlayerRespawned -= StopReload;
             GameEvents.PlayerHit -= OnHurt;
         }
 
         private void OnHurt() => Play(hurtSound, hurtVolume);
+        private void OnReload(WeaponConfig weapon)
+        {
+            if (weapon.reloadSound != null) reloadSource.PlayOneShot(weapon.reloadSound, weaponVolume);
+        }
+
+        private void StopReload() => reloadSource.Stop();
         private void OnDashed() => Play(dashSound, dashVolume);
         private void OnWeaponUsed(WeaponConfig weapon) => Play(weapon.useSound, weaponVolume);
 

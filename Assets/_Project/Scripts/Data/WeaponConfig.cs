@@ -21,8 +21,17 @@ namespace Invasion.Data
         [Tooltip("Giây giữa hai phát bắn / hai nhát chém.")]
         public float cooldown;
 
+        [Header("Băng đạn")]
+        [Tooltip("Số viên mỗi băng. 0 = không giới hạn. Đạn dự trữ vô hạn.")]
+        public int magazineSize;
+        public float reloadTime;
+        [Tooltip("HUD cảnh báo khi còn từ chừng này viên trở xuống.")]
+        public int lowAmmo;
+
         [Header("Âm thanh")]
         public AudioClip useSound;
+        [Tooltip("Nên dài bằng reloadTime.")]
+        public AudioClip reloadSound;
 
         [Header("Súng")]
         public Sprite projectileSprite;

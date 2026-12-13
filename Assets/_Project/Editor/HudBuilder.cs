@@ -1,3 +1,4 @@
+using Invasion.Data;
 using Invasion.UI;
 using TMPro;
 using UnityEditor;
@@ -18,6 +19,7 @@ namespace Invasion.EditorTools
         [MenuItem("Invasion/UI/Dựng HUD thanh máu")]
         public static void Build()
         {
+            SetUpGun();
             GameObject prefab = BuildPrefab(BuildFont());
             var scene = EditorSceneManager.OpenScene(ScenePath);
             if (Object.FindAnyObjectByType<StatusHUD>() == null)
@@ -26,6 +28,17 @@ namespace Invasion.EditorTools
                 EditorSceneManager.SaveScene(scene);
             }
             Debug.Log("[HudBuilder] Xong. Mở _Sandbox_A và bấm Play.");
+        }
+
+        private static void SetUpGun()
+        {
+            var gun = AssetDatabase.LoadAssetAtPath<WeaponConfig>("Assets/_Project/Data/Weapons/GunBasic.asset");
+            if (gun == null || gun.magazineSize > 0) return; // đã điền thì giữ số của nhóm
+            gun.magazineSize = 30;
+            gun.reloadTime = 1.5f;
+            gun.lowAmmo = 6;
+            EditorUtility.SetDirty(gun);
+            AssetDatabase.SaveAssets();
         }
 
         private static TMP_FontAsset BuildFont()
@@ -62,7 +75,7 @@ namespace Invasion.EditorTools
             var panel = new GameObject("Panel", typeof(RectTransform)).GetComponent<RectTransform>();
             panel.SetParent(root.transform, false);
             panel.anchorMin = panel.anchorMax = panel.pivot = Vector2.zero;
-            panel.anchoredPosition = new Vector2(8f, 8f);
+            panel.anchoredPosition = new Vector2(8f, 130f); // chừa chỗ cho khung vũ khí bên dưới
             panel.sizeDelta = new Vector2(560f, 240f);
             Transform t = panel;
 
@@ -94,6 +107,8 @@ namespace Invasion.EditorTools
             title.margin = Vector4.zero;
             warning.rectTransform.anchoredPosition = new Vector2(388f, -75f);
 
+            BuildWeaponPanel(root.transform, font);
+
             var serialized = new SerializedObject(hud);
             void Set(string field, Object value) => serialized.FindProperty(field).objectReferenceValue = value;
             Set("healthRing", healthRing);
@@ -110,6 +125,69 @@ namespace Invasion.EditorTools
             GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, PrefabPath);
             Object.DestroyImmediate(root);
             return prefab;
+        }
+
+        // Khung vũ khí (súng: số đạn; dao: thời gian hồi), góc dưới trái, dưới thanh máu.
+        private static void BuildWeaponPanel(Transform root, TMP_FontAsset font)
+        {
+            var panel = new GameObject("WeaponPanel", typeof(RectTransform)).GetComponent<RectTransform>();
+            panel.SetParent(root, false);
+            panel.anchorMin = panel.anchorMax = panel.pivot = Vector2.zero;
+            panel.anchoredPosition = new Vector2(24f, 12f);
+            panel.sizeDelta = new Vector2(376f, 140f);
+            var hud = panel.gameObject.AddComponent<WeaponHUD>();
+            Transform t = panel;
+            var frameCenter = new Vector2(188f, 53f);
+            var frameSize = new Vector2(376f, 106f);
+
+            Image fill = Picture(t, "Frame", "hud_weapon_fill", frameCenter, 1f);
+            fill.rectTransform.sizeDelta = frameSize;
+            Image border = Picture(t, "Border", "hud_weapon_border", frameCenter, 1f);
+            border.rectTransform.sizeDelta = frameSize;
+
+            Image icon = Picture(t, "Icon", "hud_bullet", new Vector2(92f, 40f), 1f);
+            icon.sprite = null; // lấy sprite của WeaponConfig lúc chạy
+            icon.preserveAspect = true;
+            icon.rectTransform.sizeDelta = new Vector2(140f, 56f);
+
+            TMP_Text number = Label(t, "Ammo", font, new Vector2(190f, 40f), 115f, 52f, TextAlignmentOptions.Left);
+            number.alignment = TextAlignmentOptions.Right;
+            TMP_Text total = Label(t, "Magazine", font, new Vector2(312f, 48f), 60f, 22f, TextAlignmentOptions.Left);
+
+            var row = new GameObject("Bullets", typeof(RectTransform)).GetComponent<RectTransform>();
+            Place(row.gameObject, t, new Vector2(20f, 82f), new Vector2(340f, 24f), new Vector2(0f, 0.5f));
+            Image template = Picture(row, "Bullet", "hud_bullet", new Vector2(0f, 0f), 1f);
+            template.rectTransform.sizeDelta = new Vector2(8f, 22f);
+            template.gameObject.SetActive(false);
+
+            Image barBack = Picture(t, "KnifeBarBack", "hud_bullet", new Vector2(190f, 82f), 1f);
+            barBack.sprite = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/UISprite.psd");
+            barBack.type = Image.Type.Sliced;
+            barBack.color = new Color(0.17f, 0.2f, 0.32f);
+            barBack.rectTransform.sizeDelta = new Vector2(340f, 12f);
+            var barFill = new GameObject("KnifeBarFill", typeof(RectTransform)).GetComponent<RectTransform>();
+            barFill.SetParent(barBack.transform, false);
+            barFill.anchorMin = Vector2.zero;
+            barFill.anchorMax = Vector2.one;
+            barFill.offsetMin = barFill.offsetMax = Vector2.zero;
+            var barImage = barFill.gameObject.AddComponent<Image>();
+            barImage.raycastTarget = false;
+
+            TMP_Text caption = Label(t, "Caption", font, new Vector2(20f, 123f), 352f, 19f, TextAlignmentOptions.Left);
+            caption.alignment = TextAlignmentOptions.Right;
+
+            var serialized = new SerializedObject(hud);
+            void Set(string field, Object value) => serialized.FindProperty(field).objectReferenceValue = value;
+            Set("border", border);
+            Set("icon", icon);
+            Set("number", number);
+            Set("total", total);
+            Set("caption", caption);
+            Set("bulletRow", row);
+            Set("bulletTemplate", template);
+            Set("knifeBar", barBack.gameObject);
+            Set("knifeFill", barFill);
+            serialized.ApplyModifiedPropertiesWithoutUndo();
         }
 
         private static RectTransform Place(GameObject go, Transform parent, Vector2 position, Vector2 size, Vector2 pivot)

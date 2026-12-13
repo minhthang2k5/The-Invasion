@@ -240,3 +240,109 @@ def hurt_bite():                      # 6: bị cắn/quật, "phập" nặng v�
 
 for name, fn in (('dau_4_chap_dien', hurt_short), ('dau_5_nut_giap', hurt_crack), ('dau_6_bi_can', hurt_bite)):
     save_hurt(f'{sys.argv[1]}/{name}.wav', fn())
+
+
+# ---------- nạp đạn (dài đúng 1,5 s = reloadTime) ----------
+def put(out, at, sig):
+    k = int(SR*at); m = min(len(sig), len(out)-k)
+    out[k:k+m] += sig[:m]
+
+def click(lo, hi, decay, body=0.0, d=.09):
+    y = t(d)
+    s = noise(y, lo, hi)*env(y, .0004, decay)
+    if body: s += sweep(y, body*2, body, .01)*env(y, .001, .025)*.8
+    return s
+
+def reload_mag():                     # 1: tháo băng, lắp băng, lên đạn
+    out = np.zeros(int(SR*1.5))
+    put(out, .04, click(900, 5000, .012, 160))             # nhả chốt
+    y = t(.18); put(out, .11, noise(y, 600, 2600)*np.sin(np.pi*y/.18)**2*.3)   # băng trượt ra
+    put(out, .62, click(500, 3500, .02, 110))              # băng mới vào
+    put(out, .71, click(1200, 6000, .008, 220)*.7)
+    put(out, 1.14, click(1500, 7000, .012)*.8)             # lên đạn
+    put(out, 1.27, click(700, 5000, .022, 140))
+    bubbles(out, 10, .2, .5, 600, 1500, .09)
+    return band(out, 80, 7000)
+
+def reload_charge():                  # 2: nạp lõi năng lượng, rít tăng dần rồi "ting"
+    out = np.zeros(int(SR*1.5))
+    put(out, .02, click(800, 4000, .015, 150))
+    y = t(1.12)
+    rise = 180 + 760*(y/1.12)**1.7
+    ph = 2*np.pi*np.cumsum(rise)/SR
+    whine = (np.sin(ph) + .4*np.sin(2.01*ph))*np.clip(y/.15, 0, 1)*np.clip((1.12-y)/.05, 0, 1)
+    put(out, .14, whine*(.6 + .4*np.sin(2*np.pi*np.cumsum(6 + 14*y)/SR))*.32)
+    z = t(.22)
+    put(out, 1.27, (np.sin(2*np.pi*1320*z) + .6*np.sin(2*np.pi*1980*z))*env(z, .002, .06)*.55)
+    put(out, 1.27, click(2000, 8000, .008)*.5)
+    return band(out, 70, 8000)
+
+def reload_water():                   # 3: xả nước, lắp bình khí nén, chốt "cạch"
+    out = np.zeros(int(SR*1.5))
+    put(out, .03, click(400, 2500, .02, 120))
+    y = t(.42); put(out, .1, noise(y, 1500, 6000)*env(y, .02, .12)*.45)          # xì khí
+    bubbles(out, 42, .12, .6, 350, 1300, .2)
+    put(out, .8, click(250, 2000, .03, 90))                # bình mới vào
+    y = t(.25); put(out, .9, noise(y, 2000, 7000)*np.clip(y/.2, 0, 1)**2*np.clip((.25-y)/.02, 0, 1)*.3)
+    put(out, 1.2, click(900, 4500, .012, 180))
+    put(out, 1.31, click(600, 3500, .025, 100))
+    return band(out, 60, 6000)
+
+for name, fn in (('nap_1_bang_dan', reload_mag), ('nap_2_nang_luong', reload_charge), ('nap_3_binh_khi', reload_water)):
+    s = fn()
+    s = s/np.abs(s).max()*.8
+    fade = int(SR*.02); s[-fade:] *= np.linspace(1, 0, fade)
+    with wave.open(f'{sys.argv[1]}/{name}.wav', 'wb') as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((s*32767).astype('<i2').tobytes())
+    print(name, round(len(s)/SR, 2), 's')
+
+
+def beep(f, d, gain=.4):
+    y = t(d)
+    return np.tanh(2*np.sin(2*np.pi*f*y))*np.sin(np.pi*y/d)**.4*gain
+
+def reload_digital():                 # 4: máy đếm đạn điện tử, bíp dồn rồi chốt
+    out = np.zeros(int(SR*1.5))
+    put(out, .03, click(900, 5000, .012, 170))
+    at, gap, f = .16, .15, 620.0
+    while at < 1.12:                                  # bíp nhanh dần, cao dần
+        put(out, at, beep(f, .035, .3))
+        put(out, at, click(3000, 9000, .003)*.2)
+        at += gap; gap *= .86; f *= 1.07
+    put(out, 1.2, beep(1175, .08, .5)); put(out, 1.3, beep(1760, .14, .55))
+    return band(out, 100, 8000)
+
+def reload_magnet():                  # 5: cuộn từ quay lên, từng viên nạp "tạch tạch"
+    out = np.zeros(int(SR*1.5))
+    y = t(1.2)
+    ph = 2*np.pi*np.cumsum(55 + 190*(y/1.2)**2)/SR
+    motor = np.tanh(3*np.sin(ph))*(.55 + .45*np.sin(3*ph/4))
+    put(out, .06, motor*np.clip(y/.2, 0, 1)*np.clip((1.2-y)/.08, 0, 1)*.3)
+    for i in range(12):
+        put(out, .22 + i*.078, click(1400, 6500, .006, 200 + i*14)*.45)
+    put(out, 1.3, click(500, 4000, .03, 110))
+    bubbles(out, 12, .2, .9, 500, 1400, .09)
+    return band(out, 60, 6500)
+
+def reload_heavy():                   # 6: khoá nòng nặng, kéo - đóng "cà-chạch"
+    out = np.zeros(int(SR*1.5))
+    def slam(at, gain, pitch):
+        y = t(.22)
+        metal = sum(np.sin(2*np.pi*f*pitch*y) for f in (410, 930, 1610))/3*env(y, .001, .04)
+        put(out, at, (noise(y, 300, 4500)*env(y, .0005, .022) + metal*.6 + sweep(y, 150, 55, .02)*env(y, .001, .05))*gain)
+    slam(.04, .7, 1.1)
+    y = t(.3); put(out, .2, noise(y, 400, 1800)*np.sin(np.pi*y/.3)*.22)      # kéo khoá
+    slam(.52, .85, .85)
+    y = t(.18); put(out, .92, noise(y, 800, 3200)*np.clip(y/.15, 0, 1)*np.clip((.18-y)/.02, 0, 1)*.25)
+    slam(1.12, 1.0, 1.0)
+    return echo(band(out, 50, 6000), .05, .2, tail=0)
+
+for name, fn in (('nap_4_dien_tu', reload_digital), ('nap_5_cuon_tu', reload_magnet), ('nap_6_khoa_nong', reload_heavy)):
+    s = fn()
+    s = s/np.abs(s).max()*.8
+    fade = int(SR*.02); s[-fade:] *= np.linspace(1, 0, fade)
+    with wave.open(f'{sys.argv[1]}/{name}.wav', 'wb') as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((s*32767).astype('<i2').tobytes())
+    print(name, round(len(s)/SR, 2), 's')

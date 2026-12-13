@@ -31,6 +31,7 @@ namespace Invasion.Player
         private PlayerMovement movement;
         private PlayerInputReader input;
         private PlayerInteractor interactor;
+        private PlayerCombat combat;
         private Action action;
         private float actionTimer;
         private float pitch;
@@ -42,6 +43,7 @@ namespace Invasion.Player
             movement = GetComponent<PlayerMovement>();
             input = GetComponent<PlayerInputReader>();
             interactor = GetComponent<PlayerInteractor>();
+            combat = GetComponent<PlayerCombat>();
             if (animator == null) animator = GetComponentInChildren<Animator>();
             if (spriteRenderer == null) spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         }
@@ -99,7 +101,7 @@ namespace Invasion.Player
             if (action != Action.Death)
             {
                 if (input.MeleePressed && action < Action.Knife) Play(Action.Knife, "Knife", knifeTime);
-                else if (input.FireHeld && action < Action.Shoot) Play(Action.Shoot, "Shoot", shootTime);
+                else if (input.FireHeld && action < Action.Shoot && (combat == null || combat.CanShoot)) Play(Action.Shoot, "Shoot", shootTime);
                 else if (input.InteractPressed && action < Action.Interact && interactor != null && interactor.Current != null)
                     Play(Action.Interact, "Interact", interactTime);
             }

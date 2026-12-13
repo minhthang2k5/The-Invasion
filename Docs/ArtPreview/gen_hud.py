@@ -56,6 +56,23 @@ def warning():
     d.ellipse([28*S, 45*S, 36*S, 53*S], fill=OUT)
     return img
 
+CHAMFER = [(30, 4), (372, 4), (372, 102), (4, 102), (4, 30)]     # khung vũ khí 376x106
+
+def weapon_frame(border):
+    img = Image.new('RGBA', (376*S, 106*S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    pts = [(x*S, y*S) for x, y in CHAMFER]
+    if border:
+        d.line(pts + [pts[0], pts[1]], fill=WHITE, width=3*S, joint='curve')
+    else:
+        d.polygon(pts, fill=BG)
+    return img
+
+def bullet():                                # một viên đạn đứng, Unity tô màu
+    img = Image.new('RGBA', (16*S, 44*S), (0, 0, 0, 0))
+    ImageDraw.Draw(img).polygon([(8*S, 0), (16*S, 14*S), (16*S, 44*S), (0, 44*S), (0, 14*S)], fill=WHITE)
+    return img
+
 def helmet():
     g.img = g.blank()
     g.head()
@@ -67,7 +84,8 @@ if __name__ == '__main__':
     for name, fn in (('hud_disc', disc), ('hud_ring_health', lambda: ring(304, 152, 32)),
                      ('hud_ring_oxygen', lambda: ring(220, 110, 16)), ('hud_ticks', ticks), ('hud_glow', glow),
                      ('hud_dash_bg', dash_bg), ('hud_dash_ring', lambda: ring(72, 34, 6)),
-                     ('hud_dash_arrows', arrows), ('hud_warning', warning)):
+                     ('hud_dash_arrows', arrows), ('hud_warning', warning), ('hud_weapon_fill', lambda: weapon_frame(False)),
+                     ('hud_weapon_border', lambda: weapon_frame(True)), ('hud_bullet', bullet)):
         im = fn()
         im.resize((im.width//S, im.height//S), Image.LANCZOS).save(os.path.join(out, name + '.png'))
     g.img = g.blank()

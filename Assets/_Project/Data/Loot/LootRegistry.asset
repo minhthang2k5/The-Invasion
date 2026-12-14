@@ -15,3 +15,7 @@ MonoBehaviour:
   enemies:
   - enemyId: fish_red
     table: {fileID: 11400000, guid: 6bc3c0da2d481a64e86006c29f16b6db, type: 2}
+  - enemyId: jelly_purple
+    table: {fileID: 11400000, guid: a74394c6ee170dd4c9891552b013c56d, type: 2}
+  - enemyId: crab_orange
+    table: {fileID: 11400000, guid: 5d56e2ce6d2bb144988b94f5dd4ce2a1, type: 2}

@@ -39,7 +39,7 @@ def water_mask():
     for cx, cy, rx, ry in ISLANDS: d.ellipse([(cx-rx)*U, (cy-ry)*U, (cx+rx)*U, (cy+ry)*U], fill=0)
     return np.asarray(im, np.float32)/255
 
-def build_rock():
+def build_rock(shade=True):
     Y, X = np.mgrid[0:H, 0:W].astype(np.float32)
     big = lambda s: (T.fbm(W, H, 2.4*U, s, 4) - .5)
     dx = big(5)*1.9*U + (T.fbm(W, H, .55*U, 6, 3) - .5)*.7*U
@@ -53,8 +53,14 @@ def build_rock():
     st = (X > 2.2*U) & (X < 15*U)
     water = np.where(st & (Y >= FLOOR_A*U), False, water)
     water = np.where(st & (Y < FLOOR_A*U) & (Y > 8*U), True, water)
+    # chỗ nối sang Khu 2: ống thẳng đúng bằng đầu vào của Khu 2
+    wx_ = X/U
+    mid_ = 12.5 + .45*np.sin(wx_*.9) + .2*np.sin(wx_*2.7)
+    half_ = 2.5 + .45*np.sin(wx_*1.7 + 1.3) + .2*np.sin(wx_*4.3)
+    water = np.where(X > 73*U, np.abs(Y/U - mid_) < half_, water).astype(bool)
     mask = ~water
     flat = st & (np.abs(Y - FLOOR_A*U) < .6*U)
+    if not shade: return None, mask
     wx = (T.fbm(W, H, .7*U, 25) - .5)*.45*U; wy = (T.fbm(W, H, .7*U, 35) - .5)*.45*U
     return T.shade_rock(mask, flat, 3, 37, X, Y, X + wx, Y + wy), mask
 

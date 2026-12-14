@@ -16,6 +16,8 @@ namespace Invasion.CameraSystem
 
         [Tooltip("Biên của màn (unit). Để trống (rộng 0) = không giới hạn.")]
         [SerializeField] private Rect bounds;
+        [Tooltip("Nhiều khu nối nhau: mỗi khu một khung. Có khung thì bỏ qua 'bounds'.")]
+        [SerializeField] private Rect[] rooms;
 
         private Vector3 velocity;
         private Rigidbody2D targetBody;
@@ -34,13 +36,44 @@ namespace Invasion.CameraSystem
             Vector2 ahead = targetBody != null ? Vector2.ClampMagnitude(targetBody.linearVelocity * lookAhead, maxLookAhead) : Vector2.zero;
             Vector3 goal = new Vector3(target.position.x + ahead.x, target.position.y + ahead.y, transform.position.z);
             Vector3 next = Vector3.SmoothDamp(transform.position, goal, ref velocity, smoothTime);
-            if (bounds.width > 0f && TryGetComponent(out Camera view))
+            if (rooms != null && rooms.Length > 0 && TryGetComponent(out Camera lens)) next = ClampToRooms(next, lens);
+            else if (bounds.width > 0f && TryGetComponent(out Camera view))
             {
                 float halfHeight = view.orthographicSize, halfWidth = halfHeight * view.aspect;
                 next.x = Mathf.Clamp(next.x, bounds.xMin + halfWidth, bounds.xMax - halfWidth);
                 next.y = Mathf.Clamp(next.y, bounds.yMin + halfHeight, bounds.yMax - halfHeight);
             }
             transform.position = next;
+        }
+
+        // Các khu nằm tách nhau: giữ máy quay trong khung của khu người chơi đang đứng.
+        private Vector3 ClampToRooms(Vector3 next, Camera lens)
+        {
+            Vector2 at = target.position;
+            Rect room = rooms[0];
+            float best = float.MaxValue;
+            foreach (Rect candidate in rooms)
+            {
+                var nearest = new Vector2(Mathf.Clamp(at.x, candidate.xMin, candidate.xMax), Mathf.Clamp(at.y, candidate.yMin, candidate.yMax));
+                float distance = (nearest - at).sqrMagnitude;
+                if (distance >= best) continue;
+                best = distance;
+                room = candidate;
+            }
+            float halfHeight = lens.orthographicSize, halfWidth = halfHeight * lens.aspect;
+            next.x = Mathf.Clamp(next.x, room.xMin + halfWidth, room.xMax - halfWidth);
+            next.y = Mathf.Clamp(next.y, room.yMin + halfHeight, room.yMax - halfHeight);
+            return next;
+        }
+
+        /// <summary>Nhảy thẳng tới người chơi (sau khi chuyển khu), không lướt qua khoảng giữa.</summary>
+        public void Snap()
+        {
+            if (target == null) return;
+            velocity = Vector3.zero;
+            var goal = new Vector3(target.position.x, target.position.y, transform.position.z);
+            if (rooms != null && rooms.Length > 0 && TryGetComponent(out Camera lens)) goal = ClampToRooms(goal, lens);
+            transform.position = goal;
         }
     }
 }

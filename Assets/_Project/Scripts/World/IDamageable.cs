@@ -14,4 +14,10 @@ namespace Invasion.World
     {
         void TakeMelee(float amount, Vector2 hitPoint);
     }
+
+    // Thứ chỉ kỹ năng súng mới tác động được (tảng đá nứt). SharkShot gọi TakeSkill thay cho TakeDamage.
+    public interface ISkillTarget : IDamageable
+    {
+        void TakeSkill(float amount, Vector2 hitPoint);
+    }
 }

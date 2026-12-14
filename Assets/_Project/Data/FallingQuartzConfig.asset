@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c59f6a553ed88ba4ba13230d3cdc68c7, type: 3}
+  m_Name: FallingQuartzConfig
+  m_EditorClassIdentifier: Assembly-CSharp::Invasion.Data.FallingQuartzConfig
+  cycle: 4.2
+  warnTime: 0.7
+  gravity: 13
+  regrowTime: 1.3
+  damage: 10
+  fallSound: {fileID: 8300000, guid: fc9759403afa8764c8a43be860e14ab4, type: 3}
+  smashSound: {fileID: 8300000, guid: 15c7482aad3396d48bc6ec6fefeb2104, type: 3}

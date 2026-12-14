@@ -125,6 +125,7 @@ namespace Invasion.EditorTools
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
             SteamVentBuilder.Build(); // bẫy hơi nóng ở lối xuống rương
+            Zone2Builder.Build();     // Khu 2 nối tiếp bên phải
             Debug.Log("[Zone1Builder] Xong. Mở Base1 và bấm Play.");
         }
 

@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7ef0a0a9cbbba141875a11f6be1f5cb, type: 3}
+  m_Name: FishRedTutorial
+  m_EditorClassIdentifier: Assembly-CSharp::Invasion.Data.EnemyConfig
+  id: fish_red
+  displayName: "C\xE1 \u0111\u1ECF"
+  maxHealth: 160
+  patrolSpeed: 1.6
+  patrolRadius: 1.5
+  chaseSpeed: 3
+  acceleration: 12
+  detectRange: 7
+  loseRange: 11
+  attackRange: 2.8
+  alertTime: 0.4
+  windupTime: 0.6
+  lungeTime: 0.35
+  recoverTime: 1.4
+  lungeSpeed: 8
+  damage: 6
+  biteRadius: 0.45
+  biteReach: 0.75
+  keepMin: 0
+  keepMax: 0
+  fireCooldown: 0
+  boltCount: 0
+  boltSpread: 0
+  boltSpeed: 0
+  boltRange: 0
+  boltRadius: 0
+  stunDuration: 0
+  strikeRange: 0
+  strikeCenter: {x: 0, y: 0}
+  strikeSize: {x: 0, y: 0}
+  strikeCooldown: 0
+  blockPush: 0
+  blockPushPerDamage: 0
+  blockHoldTime: 0
+  blockSound: {fileID: 0}
+  contactDamage: 4
+  knockbackSpeed: 7
+  knockbackTime: 0.45
+  biteSound: {fileID: 8300000, guid: a044e13c3cdba09449a03b165af44315, type: 3}
+  attackSound: {fileID: 0}
+  hurtTime: 0.18

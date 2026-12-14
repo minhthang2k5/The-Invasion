@@ -6,7 +6,7 @@ using UnityEngine;
 namespace Invasion.EditorTools
 {
     /// <summary>
-    /// Gắn giao diện chơi vào Base1: hành trang (Tab), thanh XP, thông báo, menu tạm dừng (Esc) và rơi đồ.
+    /// Gắn giao diện chơi vào Base1: hành trang (Tab), thanh XP, thông báo, menu tạm dừng (Esc), cảnh báo hết oxy và rơi đồ.
     /// Chỉ thêm thứ còn thiếu, chạy lại nhiều lần không sao. Zone1Builder gọi sau khi dựng lại Base1.
     /// </summary>
     public static class Base1UiBuilder
@@ -29,6 +29,7 @@ namespace Invasion.EditorTools
                 NoticeHudBuilder.PrefabPath,
                 ProgressionBuilder.HudPrefabPath,
                 MenuBuilder.PausePrefabPath,
+                OxygenWarningBuilder.PrefabPath,
             };
             foreach (string path in prefabs)
             {

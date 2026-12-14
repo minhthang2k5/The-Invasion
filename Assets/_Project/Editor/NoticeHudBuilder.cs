@@ -61,7 +61,7 @@ namespace Invasion.EditorTools
             // ---- thông báo: xếp dọc giữa phía trên màn hình
             var toasts = New("Toasts", root.transform);
             toasts.anchorMin = toasts.anchorMax = toasts.pivot = new Vector2(0.5f, 1f);
-            toasts.anchoredPosition = new Vector2(0f, -120f);
+            toasts.anchoredPosition = new Vector2(0f, -215f); // chừa chỗ cho huy hiệu hết oxy
             toasts.sizeDelta = new Vector2(1400f, 420f);
             var column = toasts.gameObject.AddComponent<VerticalLayoutGroup>();
             column.spacing = 10f;

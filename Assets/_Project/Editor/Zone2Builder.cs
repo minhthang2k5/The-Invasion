@@ -275,19 +275,11 @@ namespace Invasion.EditorTools
             trigger.isTrigger = true;
             trigger.radius = 1.4f;
             trigger.offset = new Vector2(0f, 0.7f);
-            var pivot = new Vector2(0.5f, 0.12f);
-            Sprite closed = Import(Zone1Dir + "/chest_closed", 80f, pivot), open = Import(Zone1Dir + "/chest_open", 80f, pivot);
-            var lid = Sprite(chestObject.transform, "Visual", closed, chestObject.transform.position, 2);
+            var lid = Sprite(chestObject.transform, "Visual", null, chestObject.transform.position, 2);
             var burst = Vents(chestObject.transform, "Burst", Import(Zone1Dir + "/bubble", 64f, Center),
                 new[] { (Vector2)chestObject.transform.position + Vector2.up * 0.8f }, 14, 2.4f);
-            var chest = chestObject.AddComponent<TreasureChest>();
-            var chestData = new SerializedObject(chest);
-            chestData.FindProperty("id").stringValue = "b1_z2_chest";
-            chestData.ApplyModifiedPropertiesWithoutUndo();
-            Set(chest, "body", lid);
-            Set(chest, "closedSprite", closed);
-            Set(chest, "openSprite", open);
-            Set(chest, "burst", burst);
+            // khó lấy hơn (thạch anh rơi) nên dùng bảng rương nhánh: đồ hiếm và nhiều XP hơn
+            LevelChestBuilder.Add(chestObject, "b1_z2_chest", LootBuilder.ChestBranchTable, lid, "temple", burst);
 
             // ---- tinh thể phát sáng và bóng tối
             var lamps = new Vector3[layout.glows.Length];

@@ -100,6 +100,21 @@ namespace Invasion.EditorTools
             list.Add(new LootTable.Entry { item = item, min = min, max = max, chance = chance });
         }
 
+        /// <summary>Đặt LootDropper (quái chết rơi đồ) vào scene đang mở. Bỏ qua nếu chưa chạy menu B/4.</summary>
+        public static void AddDropper(Transform parent = null)
+        {
+            var registry = AssetDatabase.LoadAssetAtPath<LootRegistry>(RegistryPath);
+            var pickup = AssetDatabase.LoadAssetAtPath<ItemPickup>(PickupPrefabPath);
+            if (registry == null || pickup == null) return;
+
+            var dropper = new GameObject("LootDropper").AddComponent<LootDropper>();
+            dropper.transform.SetParent(parent, false);
+            var so = new SerializedObject(dropper);
+            so.FindProperty("registry").objectReferenceValue = registry;
+            so.FindProperty("pickupPrefab").objectReferenceValue = pickup;
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
         /// <summary>
         /// Đặt LootDropper + 2 cá đỏ vào scene đang mở (_Sandbox_B) và gán bảng rơi đồ cho 2 rương thử.
         /// InventoryBuilder.PopulateSandbox gọi hàm này sau khi đặt rương.
@@ -114,12 +129,7 @@ namespace Invasion.EditorTools
             if (old != null) Object.DestroyImmediate(old);
             var group = new GameObject(SandboxRootName).transform;
 
-            var dropper = new GameObject("LootDropper").AddComponent<LootDropper>();
-            dropper.transform.SetParent(group, false);
-            var so = new SerializedObject(dropper);
-            so.FindProperty("registry").objectReferenceValue = registry;
-            so.FindProperty("pickupPrefab").objectReferenceValue = pickup;
-            so.ApplyModifiedPropertiesWithoutUndo();
+            AddDropper(group);
 
             var fish = AssetDatabase.LoadAssetAtPath<GameObject>(FishPrefabPath);
             if (fish != null)

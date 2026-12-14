@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using Invasion.Core;
 using Invasion.Data;
@@ -36,7 +37,16 @@ namespace Invasion.World
         [SerializeField] private Sprite openSprite;
         [Tooltip("Tùy chọn: đèn/hiệu ứng bật khi rương đã mở.")]
         [SerializeField] private Behaviour openEffect;
+        [Tooltip("Tiếng chốt + kẽo kẹt + nắp bật; nắp bật ở giây thứ lidDelay của tiếng này.")]
         [SerializeField] private AudioClip openSound;
+        [Tooltip("Tiếng đồ văng ra.")]
+        [SerializeField] private AudioClip lootSound;
+
+        [Header("Nhịp mở (giây)")]
+        [SerializeField] private float lidDelay = 0.55f;
+        [SerializeField] private float ejectDelay = 0.15f;
+        [Tooltip("Độ rung của rương trước khi bật nắp.")]
+        [SerializeField] private float shake = 0.05f;
 
         [Header("Chỗ vật phẩm nằm (tính từ gốc rương)")]
         [SerializeField] private float dropHeight = 1.2f;
@@ -61,6 +71,25 @@ namespace Invasion.World
             if (opened) return;
             opened = true;
             GameProgress.SetFlag(id);
+            StartCoroutine(OpenSequence(player));
+        }
+
+        // Rung theo tiếng kẽo kẹt → nắp bật → đồ văng ra kèm tiếng của nó.
+        private IEnumerator OpenSequence(PlayerInteractor player)
+        {
+            Play(openSound);
+            Transform body = visual != null ? visual.transform : null;
+            Vector3 home = body != null ? body.localPosition : Vector3.zero;
+            for (float t = 0f; t < lidDelay; t += Time.deltaTime)
+            {
+                if (body != null) body.localPosition = home + Vector3.right * (Mathf.Sin(t * 55f) * shake * (t / lidDelay));
+                yield return null;
+            }
+            if (body != null) body.localPosition = home;
+            UpdateVisual();
+            yield return new WaitForSeconds(ejectDelay);
+
+            Play(lootSound);
             int spawned = SpawnContents(animate: true);
             if (spawned == 0) GameEvents.RaiseToast("Rương trống");
             // XP chỉ khi mở lần đầu: rương đã có flag thì không mở lại được.
@@ -69,8 +98,18 @@ namespace Invasion.World
                 var progression = player.GetComponent<PlayerProgression>();
                 if (progression != null) progression.AddXp(lootTable.xp, transform.position);
             }
-            if (openSound != null) AudioSource.PlayClipAtPoint(openSound, transform.position, Settings.Volume(AudioChannel.Sfx));
-            UpdateVisual();
+        }
+
+        // Phát 2D: PlayClipAtPoint tính khoảng cách tới máy quay (z = -10) nên tiếng bị nhỏ hẳn.
+        private static void Play(AudioClip clip)
+        {
+            if (clip == null) return;
+            var source = new GameObject("ChestSound").AddComponent<AudioSource>();
+            source.spatialBlend = 0f;
+            source.volume = Settings.Volume(AudioChannel.Sfx);
+            source.clip = clip;
+            source.Play();
+            Destroy(source.gameObject, clip.length + 0.1f);
         }
 
         private int SpawnContents(bool animate)

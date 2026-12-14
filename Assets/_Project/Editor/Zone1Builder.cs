@@ -126,6 +126,7 @@ namespace Invasion.EditorTools
             EditorSceneManager.SaveScene(scene);
             SteamVentBuilder.Build(); // bẫy hơi nóng ở lối xuống rương
             Zone2Builder.Build();     // Khu 2 nối tiếp bên phải
+            Base1UiBuilder.Build();   // hành trang, XP, thông báo, tạm dừng
             Debug.Log("[Zone1Builder] Xong. Mở Base1 và bấm Play.");
         }
 
@@ -161,15 +162,9 @@ namespace Invasion.EditorTools
             trigger.isTrigger = true;
             trigger.radius = 1.4f;
             trigger.offset = new Vector2(0f, 0.7f);
-            Sprite closed = Import("chest_closed", ppu, new Vector2(0.5f, 0.12f));
-            Sprite open = Import("chest_open", ppu, new Vector2(0.5f, 0.12f));
-            var body = Sprite(go.transform, "Visual", closed, position, 2);
+            var body = Sprite(go.transform, "Visual", null, position, 2);
             var burst = Vents(go.transform, "Burst", bubble, new[] { position + new Vector2(0f, 0.8f) }, 14, 2.4f);
-            var chest = go.AddComponent<TreasureChest>();
-            Set(chest, "body", body);
-            Set(chest, "closedSprite", closed);
-            Set(chest, "openSprite", open);
-            Set(chest, "burst", burst);
+            LevelChestBuilder.Add(go, "b1_z1_chest", LootBuilder.ChestCommonTable, body, "wreck", burst);
         }
 
         private static BubbleVents Vents(Transform parent, string name, Sprite bubble, Vector2[] positions, int perVent, float height)

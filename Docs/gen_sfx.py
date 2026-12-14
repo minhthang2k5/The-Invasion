@@ -943,3 +943,40 @@ for name, fall, smash in (('thach_anh_1_thuy_tinh', glass_fall, glass_smash), ('
     if name == 'thach_anh_1_thuy_tinh':                   # nhóm chọn tiếng 1
         save_clip(f'{sys.argv[1]}/quartz_fall.wav', a)
         save_clip(f'{sys.argv[1]}/quartz_smash.wav', b)
+
+# ---- mở rương (chung cho mọi rương) ----
+def creak(d, f0, f1, gain):
+    """Bản lề/gỗ kẽo kẹt: chuỗi xung giật cục qua cộng hưởng."""
+    x = t(d); f = f0 + (f1 - f0)*x/d + 14*np.sin(2*np.pi*7*x)
+    pulses = (np.sin(2*np.pi*np.cumsum(f)/SR) > .93).astype(float)*(.6 + .4*rng.random(len(x)))
+    s = band(pulses, 280, 1900) + band(pulses, 2000, 3600)*.35
+    return s/np.abs(s).max()*np.sin(np.pi*x/d)**.6*gain
+
+CHEST_LID = .55      # nắp bật lúc này (khớp Chest.lidDelay)
+CHEST_FLIGHT = .45   # đồ bay từ rương tới chỗ nằm (khớp ItemPickup.launchTime)
+
+def chest_open():                     # chốt "cạch", gỗ kẽo kẹt, nắp bật "bộp"
+    out = np.zeros(int(SR*.95))
+    put(out, 0, click(700, 4200, .016, 150)*.9)
+    put(out, .07, click(1500, 6500, .01, 320)*.6)
+    put(out, .11, creak(CHEST_LID - .11, 38, 105, .8))
+    y = t(.3); put(out, CHEST_LID, noise(y, 60, 900)*env(y, .001, .07)*.9 + sweep(y, 140, 55, .05)*env(y, .002, .1)*1.1)
+    bubbles(out, 8, CHEST_LID, .25, 350, 900, .25)
+    return echo(out, .07, .18, tail=.15)
+
+def chest_loot():                     # đồ văng ra: "phụt" bọt khí, tiền vàng leng keng, chạm chỗ nằm "keng"
+    out = np.zeros(int(SR*1.3))
+    x = t(.3); put(out, 0, noise(x, 300, 2600)*np.minimum(x/.015, 1)*np.exp(-x/.07)*.7 + sweep(x, 220, 520, .1)*env(x, .004, .07)*.5)
+    def coin(at, gain):
+        z = t(.16); f = rng.uniform(2600, 6400)
+        put(out, at, (np.sin(2*np.pi*f*z) + .5*np.sin(2*np.pi*f*1.47*z))*env(z, .0005, .035)*gain)
+    for i in range(22):
+        coin(.01 + .7*rng.random()**2.2, rng.uniform(.08, .22))
+    for i in range(5):
+        coin(CHEST_FLIGHT + .03*i + .01*rng.random(), .3 - .035*i)
+    bubbles(out, 14, 0, .5, 400, 1400, .28)
+    return echo(out, .08, .2, tail=.25)
+
+for name, fn in (('chest_open', chest_open), ('chest_loot', chest_loot)):
+    s = fn(); s = s/np.abs(s).max()*.85
+    save_clip(f'{sys.argv[1]}/{name}.wav', s)

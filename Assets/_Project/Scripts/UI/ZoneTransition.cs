@@ -1,4 +1,5 @@
 using System.Collections;
+using Invasion.Core;
 using Invasion.Player;
 using Invasion.World;
 using TMPro;
@@ -86,7 +87,8 @@ namespace Invasion.UI
             }
 
             Destroy(canvas.gameObject);
-            Time.timeScale = timeScale;
+            bool paused = GameManager.Instance != null && GameManager.Instance.IsPaused;
+            Time.timeScale = paused ? 0f : timeScale;
             running = false;
         }
 

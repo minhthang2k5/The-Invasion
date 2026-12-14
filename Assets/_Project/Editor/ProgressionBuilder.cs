@@ -45,6 +45,15 @@ namespace Invasion.EditorTools
             Debug.Log("[ProgressionBuilder] Xong. _Sandbox_B: hạ cá đỏ / mở rương để nhận XP, lên cấp rồi vào Trạm A, Tab → Kỹ năng.");
         }
 
+        /// <summary>Chỉ dựng lại prefab ProgressHUD (thanh XP, mục tiêu, thông báo nhặt đồ). Base1/_Sandbox_B tự cập nhật theo prefab.</summary>
+        [MenuItem("Invasion/B/5b. Dựng lại HUD cấp độ + mục tiêu")]
+        public static void BuildHudFromMenu()
+        {
+            BuildHudPrefab();
+            AssetDatabase.SaveAssets();
+            Debug.Log("[ProgressionBuilder] Đã dựng lại ProgressHUD. Play Base1 hoặc _Sandbox_B để xem khung mục tiêu.");
+        }
+
         public static void Build()
         {
             var config = BuildConfig();
@@ -161,6 +170,8 @@ namespace Invasion.EditorTools
                 TextAlignmentOptions.Center);
             badge.gameObject.SetActive(false);
 
+            BuildObjectivePanel(root.transform, font, bg, border, badge.gameObject);
+
             var bar = root.AddComponent<XpBarHUD>();
             var bs = new SerializedObject(bar);
             bs.FindProperty("fill").objectReferenceValue = fill;
@@ -220,6 +231,84 @@ namespace Invasion.EditorTools
             Directory.CreateDirectory(Path.GetDirectoryName(HudPrefabPath));
             PrefabUtility.SaveAsPrefabAsset(root, HudPrefabPath);
             Object.DestroyImmediate(root);
+        }
+
+        // Khung mục tiêu (ObjectiveHUD): dưới thanh cấp, cao tự co theo nội dung.
+        private static void BuildObjectivePanel(Transform root, TMP_FontAsset font, Sprite bg, Sprite border, GameObject pointsBadge)
+        {
+            var accent = new Color(0.55f, 0.86f, 0.95f);
+            var muted = new Color(0.68f, 0.76f, 0.85f);
+            var safe = new Color(0.42f, 0.95f, 0.55f);
+            var circle = AssetDatabase.LoadAssetAtPath<Sprite>($"{NoticeArt}/notice_circle.png");
+
+            var panel = Anchored(New("Objective", root), new Vector2(0f, 1f), new Vector2(24f, -152f), new Vector2(560f, 110f));
+            Sliced(panel.gameObject, bg).color = new Color(1f, 1f, 1f, 0.92f);
+            var column = panel.gameObject.AddComponent<VerticalLayoutGroup>();
+            column.padding = new RectOffset(20, 24, 14, 16);
+            column.spacing = 6f;
+            column.childControlWidth = column.childControlHeight = true;
+            column.childForceExpandWidth = true;
+            column.childForceExpandHeight = false;
+            var fit = panel.gameObject.AddComponent<ContentSizeFitter>();
+            fit.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+            var borderRect = Stretch(New("Border", panel));
+            borderRect.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            var borderImage = Sliced(borderRect.gameObject, border);
+            borderImage.color = accent;
+
+            // Hàng tiêu đề: biểu tượng "!" + "MỤC TIÊU".
+            var head = New("Header", panel);
+            var row = head.gameObject.AddComponent<HorizontalLayoutGroup>();
+            row.spacing = 10f;
+            row.childAlignment = TextAnchor.MiddleLeft;
+            row.childControlWidth = row.childControlHeight = true;
+            row.childForceExpandWidth = row.childForceExpandHeight = false;
+            var iconRect = New("Icon", head);
+            var icon = iconRect.gameObject.AddComponent<Image>();
+            icon.sprite = circle;
+            icon.color = accent;
+            icon.raycastTarget = false;
+            var iconSize = iconRect.gameObject.AddComponent<LayoutElement>();
+            iconSize.minWidth = iconSize.preferredWidth = iconSize.minHeight = iconSize.preferredHeight = 30f;
+            var glyph = Text(Stretch(New("Glyph", iconRect)), font, "!", 24f, new Color(0.08f, 0.12f, 0.18f));
+            glyph.alignment = TextAlignmentOptions.Center;
+            glyph.rectTransform.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            // Không giãn chữ: dấu tiếng Việt (Ụ, Ê) lệch khỏi chữ khi characterSpacing lớn.
+            var header = Text(New("Title", head), font, "MỤC TIÊU", 23f, accent);
+
+            var main = Text(New("Main", panel), font, "Tới lối ra phía bên phải", 34f, Color.white);
+            main.textWrappingMode = TextWrappingModes.Normal;
+            var side = Text(New("Side", panel), font, "1 nhiệm vụ phụ  ·  Tab để xem", 22f, muted);
+            side.fontStyle = FontStyles.Normal;
+            var safeText = Text(New("Safe", panel), font, "Vùng an toàn – oxy được nạp đầy", 22f, safe);
+            side.gameObject.SetActive(false);
+            safeText.gameObject.SetActive(false);
+
+            var hud = root.gameObject.AddComponent<ObjectiveHUD>();
+            var so = new SerializedObject(hud);
+            so.FindProperty("panel").objectReferenceValue = panel;
+            so.FindProperty("border").objectReferenceValue = borderImage;
+            so.FindProperty("icon").objectReferenceValue = icon;
+            so.FindProperty("header").objectReferenceValue = header;
+            so.FindProperty("mainText").objectReferenceValue = main;
+            so.FindProperty("sideRow").objectReferenceValue = side.gameObject;
+            so.FindProperty("sideText").objectReferenceValue = side;
+            so.FindProperty("safeRow").objectReferenceValue = safeText.gameObject;
+            so.FindProperty("pointsBadge").objectReferenceValue = pointsBadge;
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        private static TextMeshProUGUI Text(RectTransform rect, TMP_FontAsset font, string text, float size, Color color)
+        {
+            var label = rect.gameObject.AddComponent<TextMeshProUGUI>();
+            if (font != null) label.font = font;
+            label.text = text;
+            label.fontSize = size;
+            label.fontStyle = FontStyles.Bold;
+            label.color = color;
+            label.textWrappingMode = TextWrappingModes.NoWrap;
+            label.raycastTarget = false;
+            return label;
         }
 
         /// <summary>Đặt ProgressHUD vào scene đang mở nếu chưa có. InventoryBuilder.PopulateSandbox gọi.</summary>

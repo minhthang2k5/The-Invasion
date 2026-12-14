@@ -17,6 +17,7 @@
 | Kỹ năng súng: tụ lực 12 frame, chớp bung 4 frame, tiếng tụ lực và gầm | `Assets/_Project/Art/Weapons/SkillCharge/`, `Audio/SFX/gun_basic_skill.wav` | Script `Docs/ArtPreview/charge_frames.py` và `Docs/gen_sfx.py`, do AI Claude viết | 2026-12-13 |
 | Font LiberationSans (TextMeshPro) | `Assets/TextMesh Pro/Fonts/` | Gói TMP Essential Resources của Unity, giấy phép SIL OFL | 2026-12-13 |
 | Tiếng súng cơ bản (B), tiếng dash (2), tiếng dao (1), tiếng trúng đòn (5), tiếng nạp đạn (2), tiếng đạn trúng (1), tiếng điện của sứa (1), tiếng cá đỏ cắn (1) | `Assets/_Project/Audio/SFX/` | Tổng hợp bằng script `Docs/gen_sfx.py` (Python + numpy), do AI Claude viết; không dùng mẫu âm ngoài | 2026-12-13 |
+| Khu 1: đá hang (10 mảnh, 80 px/unit), nước, tàu và cột lớp sau, rong, dây leo, san hô, bọt, tia nắng, cá, rương | `Assets/_Project/Art/Levels/Zone1/` | Dựng bằng `Docs/ArtPreview/zone1/export.py`, do AI Claude viết | 2026-12-14 |
 
 ## Thêm súng / dao mới (không vẽ lại giáp)
 1. Vẽ 1 ảnh PNG vũ khí nằm ngang, quay sang phải, cùng tỉ lệ (PPU 180), chép vào `Assets/_Project/Art/Weapons/`.

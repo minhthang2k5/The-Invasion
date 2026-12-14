@@ -120,6 +120,13 @@ namespace Invasion.Player
             Dashed?.Invoke();
         }
 
+        /// <summary>Bị bật lại (luồng hơi nóng...): cắt ngang cú dash đang dở và đổi vận tốc.</summary>
+        public void Knockback(Vector2 velocity)
+        {
+            dashTimer = 0f;
+            rb.linearVelocity = velocity;
+        }
+
         /// <summary>Dịch chuyển tức thời (hồi sinh, tải game).</summary>
         public void Teleport(Vector2 position)
         {

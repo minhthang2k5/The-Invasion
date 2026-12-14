@@ -14,6 +14,9 @@ namespace Invasion.CameraSystem
         [SerializeField] private float lookAhead = 0.35f;
         [SerializeField] private float maxLookAhead = 3f;
 
+        [Tooltip("Biên của màn (unit). Để trống (rộng 0) = không giới hạn.")]
+        [SerializeField] private Rect bounds;
+
         private Vector3 velocity;
         private Rigidbody2D targetBody;
 
@@ -30,7 +33,14 @@ namespace Invasion.CameraSystem
             if (target == null) return;
             Vector2 ahead = targetBody != null ? Vector2.ClampMagnitude(targetBody.linearVelocity * lookAhead, maxLookAhead) : Vector2.zero;
             Vector3 goal = new Vector3(target.position.x + ahead.x, target.position.y + ahead.y, transform.position.z);
-            transform.position = Vector3.SmoothDamp(transform.position, goal, ref velocity, smoothTime);
+            Vector3 next = Vector3.SmoothDamp(transform.position, goal, ref velocity, smoothTime);
+            if (bounds.width > 0f && TryGetComponent(out Camera view))
+            {
+                float halfHeight = view.orthographicSize, halfWidth = halfHeight * view.aspect;
+                next.x = Mathf.Clamp(next.x, bounds.xMin + halfWidth, bounds.xMax - halfWidth);
+                next.y = Mathf.Clamp(next.y, bounds.yMin + halfHeight, bounds.yMax - halfHeight);
+            }
+            transform.position = next;
         }
     }
 }

@@ -29,13 +29,23 @@ namespace Invasion.World
             ? "[E] Nạp oxy"
             : $"Điểm oxy đang hồi ({Mathf.CeilToInt(rechargeTimer)}s)";
 
-        private void Start() => UpdateVisual();
+        private AudioSource sound;
+
+        private void Start()
+        {
+            sound = gameObject.AddComponent<AudioSource>();
+            sound.playOnAwake = false;
+            sound.spatialBlend = 0f;
+            UpdateVisual();
+        }
 
         private void Update()
         {
             if (rechargeTimer <= 0f) return;
             rechargeTimer -= Time.deltaTime;
-            if (rechargeTimer <= 0f) UpdateVisual();
+            if (rechargeTimer > 0f) return;
+            UpdateVisual();
+            Play(config.readySound, HearingVolume());
         }
 
         public override void Interact(PlayerInteractor player)
@@ -58,7 +68,22 @@ namespace Invasion.World
             rechargeTimer = config.pointResetTime;
             GameEvents.RaiseToast("+ Oxy", ToastKind.Success);
             UpdateVisual();
-            // Hình ảnh do OxygenPointVisual lo. TODO: phát SFX-OXY-01.
+            // Hình ảnh do OxygenPointVisual lo.
+            Play(config.useSound, 1f); // SFX-OXY-01
+        }
+
+        private void Play(AudioClip clip, float volume)
+        {
+            if (clip != null && volume > 0f) sound.PlayOneShot(clip, volume * 0.8f);
+        }
+
+        // Trai mở lại: ở gần thì nghe rõ, xa dần thì nhỏ, ngoài màn hình xa thì im.
+        private float HearingVolume()
+        {
+            Camera view = Camera.main;
+            if (view == null) return 0f;
+            float distance = Vector2.Distance(view.transform.position, transform.position);
+            return 1f - Mathf.InverseLerp(4f, 14f, distance);
         }
 
         private void UpdateVisual()

@@ -34,6 +34,41 @@ namespace Invasion.Data
         [Tooltip("Vùng cắn nằm trước tâm quái bao xa.")]
         public float biteReach;
 
+        [Header("Tầm xa (quái bắn)")]
+        [Tooltip("Người chơi gần hơn mức này thì lùi ra.")]
+        public float keepMin;
+        [Tooltip("Xa hơn mức này thì nhích lại.")]
+        public float keepMax;
+        [Tooltip("Giây giữa hai loạt bắn. Đoạn tụ điện lấy windupTime.")]
+        public float fireCooldown;
+        public int boltCount;
+        [Tooltip("Góc giữa hai tia liền nhau (độ).")]
+        public float boltSpread;
+        public float boltSpeed;
+        public float boltRange;
+        public float boltRadius;
+        [Tooltip("Trúng tia thì người chơi tê liệt chừng này giây. 0 = không.")]
+        public float stunDuration;
+
+        [Header("Cận chiến (quái dưới đáy)")]
+        [Tooltip("Người chơi lệch ngang trong khoảng này (unit) thì ra đòn. Đoạn báo trước lấy windupTime.")]
+        public float strikeRange;
+        [Tooltip("Tâm vùng trúng đòn so với tâm quái.")]
+        public Vector2 strikeCenter;
+        public Vector2 strikeSize;
+        [Tooltip("Giây nghỉ sau một đòn.")]
+        public float strikeCooldown;
+
+        [Header("Giáp đỡ đạn")]
+        [Tooltip("Trúng đạn bất kỳ thì bị đẩy lùi chừng này unit...")]
+        public float blockPush;
+        [Tooltip("...cộng thêm chừng này unit cho mỗi điểm sát thương của viên đạn.")]
+        public float blockPushPerDamage;
+        [Tooltip("Ngừng trúng đạn chừng này giây thì buông thế thủ.")]
+        public float blockHoldTime;
+        [Tooltip("Tiếng đạn gõ vào giáp.")]
+        public AudioClip blockSound;
+
         [Header("Va chạm")]
         [Tooltip("Sát thương khi người chơi đụng vào lúc quái không lao.")]
         public float contactDamage;
@@ -45,6 +80,8 @@ namespace Invasion.Data
         [Header("Âm thanh")]
         [Tooltip("Cắn/đụng trúng người chơi.")]
         public AudioClip biteSound;
+        [Tooltip("Tiếng chiêu (tụ + phóng). Đoạn tụ nên dài bằng windupTime.")]
+        public AudioClip attackSound;
 
         [Header("Trúng đòn")]
         [Tooltip("Khựng lại khi bị đánh lúc đang bơi/đuổi. Không ngắt được lúc đang lao.")]

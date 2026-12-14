@@ -15,6 +15,8 @@ namespace Invasion.Player
         private PlayerMovement movement;
         private PlayerHealth health;
         private PlayerWeaponVisual weapons;
+        private PlayerStun stun;
+        private bool Stunned => stun != null && stun.IsStunned;
         private readonly HashSet<IDamageable> slashed = new HashSet<IDamageable>();
 
         private float fireTimer, knifeTimer, slashDelay;
@@ -78,6 +80,7 @@ namespace Invasion.Player
             movement = GetComponent<PlayerMovement>();
             health = GetComponent<PlayerHealth>();
             weapons = GetComponent<PlayerWeaponVisual>();
+            stun = GetComponent<PlayerStun>();
         }
 
         private void OnEnable() => GameEvents.PlayerRespawned += Refill;
@@ -99,6 +102,7 @@ namespace Invasion.Player
 
         public bool UseSkill()
         {
+            if (Stunned) return false;
             if (!SkillReady || IsCharging)
             {
                 if (HasSkill && Time.unscaledTime - lastSkillToast > 0.75f)
@@ -163,6 +167,18 @@ namespace Invasion.Player
                 ApplySlash(slashDirection);
             }
 
+            if (Stunned)
+            {
+                slashPending = false;
+                if (IsCharging) // bị tê giữa lúc tụ lực: hủy và trả lại thanh kỹ năng
+                {
+                    charging = null;
+                    skillTimer = 0f;
+                    SkillCancelled?.Invoke();
+                }
+                return;
+            }
+
             if (input.ReloadPressed) Reload();
             if (input.SkillPressed) UseSkill();
             if (IsCharging)
@@ -185,7 +201,7 @@ namespace Invasion.Player
         public bool Fire(Vector2 direction)
         {
             WeaponConfig gun = weapons.Gun;
-            if (gun == null || fireTimer > 0f || IsReloading) return false;
+            if (gun == null || fireTimer > 0f || IsReloading || Stunned) return false;
             bool limited = gun.magazineSize > 0;
             if (limited && Ammo <= 0)
             {
@@ -204,7 +220,7 @@ namespace Invasion.Player
         public bool Slash(Vector2 direction)
         {
             WeaponConfig knife = weapons.Knife;
-            if (knife == null || knifeTimer > 0f) return false;
+            if (knife == null || knifeTimer > 0f || Stunned) return false;
             knifeTimer = knife.cooldown;
             slashDirection = direction.normalized;
             slashDelay = knife.hitDelay;
@@ -225,7 +241,8 @@ namespace Invasion.Player
                 var target = other.GetComponentInParent<IDamageable>();
                 if (target == null || !slashed.Add(target)) continue; // mỗi mục tiêu một lần mỗi nhát
                 Vector2 point = other.ClosestPoint(center);
-                target.TakeDamage(knife.damage, point);
+                if (target is IMeleeTarget armored) armored.TakeMelee(knife.damage, point);
+                else target.TakeDamage(knife.damage, point);
                 HitEffect.Spawn(weapons.Gun != null ? weapons.Gun.impactSprite : null, point, 0.8f);
             }
         }

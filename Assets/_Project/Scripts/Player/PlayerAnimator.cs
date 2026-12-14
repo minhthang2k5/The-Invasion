@@ -10,7 +10,7 @@ namespace Invasion.Player
     public class PlayerAnimator : MonoBehaviour
     {
         // Số càng lớn càng được ưu tiên.
-        private enum Action { None, Interact, Shoot, Knife, Dash, Hurt, Death }
+        private enum Action { None, Interact, Shoot, Knife, Dash, Hurt, Stun, Death }
 
         [SerializeField] private Animator animator;
         [SerializeField] private SpriteRenderer spriteRenderer;
@@ -32,6 +32,7 @@ namespace Invasion.Player
         private PlayerInputReader input;
         private PlayerInteractor interactor;
         private PlayerCombat combat;
+        private PlayerStun stun;
         private Action action;
         private float actionTimer;
         private float pitch;
@@ -44,6 +45,7 @@ namespace Invasion.Player
             input = GetComponent<PlayerInputReader>();
             interactor = GetComponent<PlayerInteractor>();
             combat = GetComponent<PlayerCombat>();
+            stun = GetComponent<PlayerStun>();
             if (animator == null) animator = GetComponentInChildren<Animator>();
             if (spriteRenderer == null) spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         }
@@ -95,6 +97,13 @@ namespace Invasion.Player
                 actionTimer -= Time.deltaTime;
                 if (actionTimer <= 0f) action = Action.None;
             }
+
+            if (stun != null && stun.IsStunned && action != Action.Death)
+            {
+                if (action != Action.Stun) Play(Action.Stun, "Stun", float.PositiveInfinity);
+                return; // giữ nguyên góc người lúc bị giật
+            }
+            if (action == Action.Stun) { action = Action.None; locomotion = 0; }
 
             bool dashing = movement.IsDashing;
             if (dashing && !wasDashing) Play(Action.Dash, "Dash", dashTime);

@@ -33,6 +33,7 @@ namespace Invasion.EditorTools
         {
             ("idle", 6, 7f, true), ("swim", 8, 10f, true), ("dash", 6, 20f, false), ("shoot", 4, 16f, false),
             ("knife", 6, 20f, false), ("hurt", 4, 14f, false), ("death", 8, 8f, false), ("interact", 6, 12f, false),
+            ("stun", 3, 8f, true),
         };
 
         [MenuItem("Invasion/Giáp cơ bản/1. Tạo animation")]

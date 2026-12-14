@@ -34,6 +34,7 @@ namespace Invasion.Player
             Current = FindNearest();
             if (Time.timeScale == 0f || Current == null) return;
             if (health != null && health.IsDead) return;
+            if (TryGetComponent(out PlayerStun stun) && stun.IsStunned) return;
 
             if (input.InteractPressed) Current.Interact(this);
         }

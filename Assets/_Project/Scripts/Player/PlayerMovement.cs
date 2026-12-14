@@ -15,6 +15,7 @@ namespace Invasion.Player
         private Rigidbody2D rb;
         private PlayerInputReader input;
         private PlayerHealth health;
+        private PlayerStun stun;
 
         private float dashTimer;
         private float dashCooldownTimer;
@@ -51,6 +52,7 @@ namespace Invasion.Player
             rb = GetComponent<Rigidbody2D>();
             input = GetComponent<PlayerInputReader>();
             health = GetComponent<PlayerHealth>();
+            stun = GetComponent<PlayerStun>();
             if (spriteRenderer == null) spriteRenderer = GetComponentInChildren<SpriteRenderer>();
 
             rb.gravityScale = 0f;
@@ -67,6 +69,7 @@ namespace Invasion.Player
             if (dashCooldownTimer > 0f) dashCooldownTimer -= Time.deltaTime;
 
             if (health != null && health.IsDead) return;
+            if (stun != null && stun.IsStunned) return; // tê liệt: không dash, không đổi hướng
 
             if (input.DashPressed)
             {
@@ -86,6 +89,13 @@ namespace Invasion.Player
         private void FixedUpdate()
         {
             if (health != null && health.IsDead)
+            {
+                rb.linearVelocity = Vector2.zero;
+                dashTimer = 0f;
+                return;
+            }
+
+            if (stun != null && stun.IsStunned) // đứng im bất động
             {
                 rb.linearVelocity = Vector2.zero;
                 dashTimer = 0f;
@@ -113,6 +123,13 @@ namespace Invasion.Player
             dashTimer = config.dashDuration;
             dashCooldownTimer = DashCooldown;
             Dashed?.Invoke();
+        }
+
+        /// <summary>Bị bật lại (luồng hơi nóng...): cắt ngang cú dash đang dở và đổi vận tốc.</summary>
+        public void Knockback(Vector2 velocity)
+        {
+            dashTimer = 0f;
+            rb.linearVelocity = velocity;
         }
 
         /// <summary>Dịch chuyển tức thời (hồi sinh, tải game).</summary>

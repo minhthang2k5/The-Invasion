@@ -7,6 +7,9 @@
 | Đạn, hiệu ứng trúng, bia tập | `Assets/_Project/Art/Combat/` | Script `Docs/ArtPreview/gen_combat.py`, do AI Claude viết | 2026-12-11 |
 | HUD vòng quanh mũ (máu, oxy, dash) | `Assets/_Project/Art/UI/` | Script `Docs/ArtPreview/gen_hud.py`, do AI Claude viết | 2026-12-13 |
 | Cá đỏ: bơi 8, phát hiện 4, báo hiệu 6, lao cắn 6, trúng đòn 4, chết 8 frame (320×288, PPU 140, pixel art) | `Assets/_Project/Art/Enemies/FishRed/` | Hình gốc là concept trong `Docs/GDD.docx` của nhóm (công cụ tạo: cần bổ sung); animation uốn hình bằng `Docs/ArtPreview/fish_anim.py`, do AI Claude viết | 2026-12-13 |
+| Sứa tím: đứng 16, tụ điện 8, phóng 6, trúng đòn 4, chết 8 frame (pixel art, PPU 95); điện tụ 16, tia 6, nổ 6 frame | `Assets/_Project/Art/Enemies/JellyPurple/` | Hình gốc là concept trong `Docs/GDD.docx` của nhóm (công cụ tạo: cần bổ sung); hiệu ứng bằng `Docs/ArtPreview/jelly_frames.py`, do AI Claude viết | 2026-12-13 |
+| Cua cam: đứng 8, bò 12, kẹp 46, thu giáp 2 + đỡ 4 + buông 3, trúng đòn 4, chết 10 frame (pixel art, PPU 70); khiên loé 6 frame | `Assets/_Project/Art/Enemies/CrabOrange/` | Hình gốc là concept trong `Docs/GDD.docx` của nhóm (công cụ tạo: cần bổ sung); chuyển động bằng `Docs/ArtPreview/crab/frames.py`, do AI Claude viết | 2026-12-13 |
+| Tê liệt: thân đổi màu 3 frame, lớp điện 10 frame | `Art/Characters/PlayerBasicSuit/player_basic_stun_*`, `Art/VFX/Stun/` | Script `Docs/ArtPreview/stun_frames.py`, do AI Claude viết | 2026-12-13 |
 | Điểm oxy (trai ngậm bóng khí): sẵn sàng 8, nạp 6, hé dần 48, bật mở 6 frame, vòng báo 4 frame, PPU 150 | `Assets/_Project/Art/Environment/OxygenClam/` | Script `Docs/ArtPreview/oxy_anim.py`, do AI Claude viết | 2026-12-13 |
 | Kỹ năng súng: cá mập cầu vồng 12 frame, PPU 190 | `Assets/_Project/Art/Weapons/SharkSkill/` | Script `Docs/ArtPreview/shark_frames.py` (dùng `shark.py`, `fish2.py`), do AI Claude viết | 2026-12-13 |
 | Súng cá mập trắng (hình của súng cơ bản) | `Assets/_Project/Art/Weapons/weapon_gun_shark.png` | Script `Docs/ArtPreview/gun_export.py` (dùng `greatwhite.py`, `fish2.py`), do AI Claude viết | 2026-12-13 |
@@ -22,7 +25,9 @@
 | Trang trí menu chính: bong bóng, tia sáng mặt nước, viền tối, dải tối, đường kẻ | `Assets/_Project/Art/UI/Menu/` | Script `Docs/ArtPreview/gen_menu.py` (Python + numpy/scipy), do AI Claude viết | 2026-12-14 |
 | Menu chính "biển sâu": nền, tia nắng, vân nước, cá mập, đàn cá, tên game, hoa văn, chữ các mục (chữ vẽ bằng font Constantia của Windows) | `Assets/_Project/Art/UI/MenuOcean/` | Script `Docs/ArtPreview/menu_ocean/gen_menu_ocean.py` (Python + numpy + Pillow), do AI Claude viết | 2026-12-14 |
 | Font LiberationSans (TextMeshPro) | `Assets/TextMesh Pro/Fonts/` | Gói TMP Essential Resources của Unity, giấy phép SIL OFL | 2026-12-13 |
-| Tiếng súng cơ bản (B), tiếng dash (2), tiếng dao (1), tiếng trúng đòn (5), tiếng nạp đạn (2), tiếng đạn trúng (1), tiếng cá đỏ cắn (1) | `Assets/_Project/Audio/SFX/` | Tổng hợp bằng script `Docs/gen_sfx.py` (Python + numpy), do AI Claude viết; không dùng mẫu âm ngoài | 2026-12-13 |
+| Tiếng súng cơ bản (B), tiếng dash (2), tiếng dao (1), tiếng trúng đòn (5), tiếng nạp đạn (2), tiếng đạn trúng (1), tiếng điện của sứa (1), tiếng cá đỏ cắn (1) | `Assets/_Project/Audio/SFX/` | Tổng hợp bằng script `Docs/gen_sfx.py` (Python + numpy), do AI Claude viết; không dùng mẫu âm ngoài | 2026-12-13 |
+| Khu 1: đá hang (10 mảnh, 80 px/unit), nước, tàu và cột lớp sau, rong, dây leo, san hô, bọt, tia nắng, cá, rương | `Assets/_Project/Art/Levels/Zone1/` | Dựng bằng `Docs/ArtPreview/zone1/export.py`, do AI Claude viết | 2026-12-14 |
+| Khu 2: đá hang, nước, 3 tượng bỏ hoang (nặn 3D), tảng đá nứt và mảnh vỡ, thạch anh phát sáng/rơi, bóng tối | `Assets/_Project/Art/Levels/Zone2/` | Dựng bằng `Docs/ArtPreview/zone2/export.py` (tượng: `statues.py`), do AI Claude viết | 2026-12-14 |
 
 ## Thêm súng / dao mới (không vẽ lại giáp)
 1. Vẽ 1 ảnh PNG vũ khí nằm ngang, quay sang phải, cùng tỉ lệ (PPU 180), chép vào `Assets/_Project/Art/Weapons/`.

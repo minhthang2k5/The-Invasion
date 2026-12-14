@@ -87,9 +87,10 @@ namespace Invasion.Player
                 var target = other.GetComponentInParent<IDamageable>();
                 if (target == null || !struck.Add(target)) continue;
                 Vector2 point = Hits[i].distance > 0f ? Hits[i].point : start;
-                target.TakeDamage(config.skillDamage, point);
+                if (target is ISkillTarget breakable) breakable.TakeSkill(config.skillDamage, point);
+                else target.TakeDamage(config.skillDamage, point);
                 HitEffect.Spawn(config.impactSprite, point, 2f);
-                owner.NotifyHit(config);
+                if (!(target is IMeleeTarget)) owner.NotifyHit(config);
             }
         }
 

@@ -88,7 +88,7 @@ namespace Invasion.Enemies
             animator.Play(state, 0, 0f);
         }
 
-        public void TakeDamage(float amount, Vector2 hitPoint)
+        public virtual void TakeDamage(float amount, Vector2 hitPoint)
         {
             if (IsDead) return;
             Health = Mathf.Max(0f, Health - amount);

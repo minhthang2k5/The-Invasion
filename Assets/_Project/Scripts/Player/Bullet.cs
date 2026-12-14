@@ -62,7 +62,8 @@ namespace Invasion.Player
                 if (target != null)
                 {
                     target.TakeDamage(config.damage, point);
-                    if (owner.TryGetComponent(out PlayerCombat combat)) combat.NotifyHit(config);
+                    // Trúng giáp thì quái tự kêu tiếng đỡ, không phát tiếng trúng thịt của súng.
+                    if (!(target is IMeleeTarget) && owner.TryGetComponent(out PlayerCombat combat)) combat.NotifyHit(config);
                 }
                 HitEffect.Spawn(config.impactSprite, point, target != null ? 1f : 0.6f);
                 Release();

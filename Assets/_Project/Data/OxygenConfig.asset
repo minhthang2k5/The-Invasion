@@ -19,3 +19,5 @@ MonoBehaviour:
   safeZoneRefillPerSecond: 60
   pointRefillFraction: 0.33333334
   pointResetTime: 15
+  useSound: {fileID: 8300000, guid: abf3649120dcc82499936e79e089c539, type: 3}
+  readySound: {fileID: 8300000, guid: 5b7b93bd551be5c42ae0f5dae4558997, type: 3}

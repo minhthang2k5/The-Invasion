@@ -595,3 +595,351 @@ with wave.open(f'{sys.argv[1]}/camap_2_tuluc.wav', 'wb') as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
     w.writeframes((s*32767).astype('<i2').tobytes())
 print('camap_2_tuluc', round(len(s)/SR, 2), 's')
+
+
+# ---------- sứa phóng điện: 0,8 s tụ (khớp windupTime) rồi bắn ----------
+CHG = .8
+
+def crackle(x, rate, lo=1500, hi=9000):
+    """Lách tách: các xung điện ngẫu nhiên, mật độ theo mảng rate (xung mỗi giây)."""
+    hits = (rng.random(len(x)) < rate/SR).astype(float)*rng.uniform(.4, 1, len(x))
+    y = t(.006); k = noise(y, lo, hi)*env(y, .0002, .0015)
+    return np.convolve(hits, k)[:len(x)]
+
+def buzz(x, f0):
+    """Tiếng rè của hồ quang: xung vuông méo, cao độ theo mảng f0."""
+    ph = np.cumsum(f0)/SR
+    s = np.sign(np.sin(2*np.pi*ph))*.6 + np.sin(2*np.pi*ph*2.01)*.4
+    return s*(.65 + .35*np.sign(np.sin(2*np.pi*np.cumsum(60 + 25*np.sin(2*np.pi*7*x))/SR)))
+
+def jelly_arc():                      # 1: lách tách dồn dập rồi "XẸT" đanh
+    x = t(CHG + .65); c = np.clip(x/CHG, 0, 1); on = x < CHG; y = np.clip(x - CHG, 0, None); f_ = x >= CHG
+    s = crackle(x, 20 + 260*c**2)*on*(.3 + .9*c) + buzz(x, 70 + 150*c**2)*c**2*on*.22
+    s += noise(x, 1500, 11000)*env(y, .0004, .09)*f_*1.3 + buzz(x, 900*np.exp(-y/.07) + 90)*env(y, .001, .12)*f_*.6
+    s += sweep(y, 160, 45, .05)*env(y, .002, .14)*f_*1.0 + crackle(x, 220*np.exp(-y/.16))*f_*.8
+    return echo(band(np.tanh(s*1.3), 60, 10000), .055, .25, tail=.15)
+
+def jelly_wet():                      # 2: điện dưới nước: ù rền, bọt sủi, nổ "bùm-zzz"
+    x = t(CHG + .7); c = np.clip(x/CHG, 0, 1); on = x < CHG; y = np.clip(x - CHG, 0, None); f_ = x >= CHG
+    hum = np.tanh(3*(np.sin(2*np.pi*np.cumsum(55 + 85*c**1.5)/SR) + .6*np.sin(2*np.pi*np.cumsum(111 + 170*c**1.5)/SR)))
+    s = hum*c**1.3*on*.55 + crackle(x, 10 + 90*c, 600, 3500)*on*.7
+    s += sweep(y, 240, 40, .06)*env(y, .003, .2)*f_*1.3 + buzz(x, 140 + 260*np.exp(-y/.12))*env(y, .002, .2)*f_*.45
+    s += crackle(x, 150*np.exp(-y/.2), 500, 4000)*f_
+    bubbles(s, 34, .15, 1.1, 250, 950, .17)
+    return echo(band(np.tanh(s*1.4), 40, 3600), .09, .36, tail=.2)
+
+def jelly_scifi():                    # 3: rít nạp năng lượng, "píu" ba tia liền nhau
+    x = t(CHG + .65); c = np.clip(x/CHG, 0, 1); on = x < CHG
+    whine = np.sin(2*np.pi*np.cumsum(260 + 1500*c**2)/SR)*(.6 + .4*np.sin(2*np.pi*np.cumsum(10 + 45*c)/SR))
+    s = whine*c*on*.42 + crackle(x, 90*c**2)*on*.6
+    for i, at in enumerate((CHG, CHG + .055, CHG + .11)):           # ba tia
+        y = np.clip(x - at, 0, None); g_ = x >= at
+        s += sweep(y, 3200 - i*350, 280, .035)*env(y, .001, .075)*g_*.6 + noise(x, 2000, 9000)*env(y, .0004, .03)*g_*.55
+    y = np.clip(x - CHG, 0, None); f_ = x >= CHG
+    s += buzz(x, 190 + 0*x)*env(y, .01, .16)*f_*.3 + sweep(y, 150, 55, .04)*env(y, .002, .09)*f_*.8
+    return echo(band(s, 80, 9500), .065, .3, tail=.18)
+
+for name, fn in (('sua_1_ho_quang', jelly_arc), ('sua_2_duoi_nuoc', jelly_wet), ('sua_3_nang_luong', jelly_scifi)):
+    s = fn()
+    s = s/np.abs(s).max()*.82
+    fade = int(SR*.06); s[-fade:] *= np.linspace(1, 0, fade)
+    with wave.open(f'{sys.argv[1]}/{name}.wav', 'wb') as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((s*32767).astype('<i2').tobytes())
+    print(name, round(len(s)/SR, 2), 's')
+
+
+# ---------- cua cam ----------
+# Đòn kẹp: rít dang càng trong CRAB_WIND giây (bằng windupTime) rồi hai càng sập. Đỡ đạn: một tiếng ngắn.
+CRAB_WIND = .55
+
+def ticks(out, start, end, count, lo, hi, gain):
+    """Khớp giáp lách cách, dồn dần về cuối."""
+    for i in range(count):
+        at = start + (end - start)*(i/count)**.6
+        put(out, at, click(lo, hi, .006, body=0, d=.03)*gain*(.45 + .55*i/count))
+
+def ring(x, freqs, decay):
+    return sum(np.sin(2*np.pi*f*x)*np.exp(-x/(decay/(1 + i*.5))) for i, f in enumerate(freqs))/len(freqs)
+
+def crab_stone_attack():              # 1: khớp đá kẽo kẹt rồi "CỐP" nặng
+    out = np.zeros(int(SR*1.0))
+    ticks(out, .02, CRAB_WIND - .03, 16, 500, 2600, .55)
+    x = t(CRAB_WIND)
+    put(out, 0, noise(x, 90, 420)*(x/CRAB_WIND)**2*.45)
+    y = t(.4)
+    hit = noise(y, 600, 5000)*env(y, .0005, .022)*1.1 + sweep(y, 230, 55, .03)*env(y, .002, .1)*1.3
+    put(out, CRAB_WIND, np.tanh(hit*1.8))
+    put(out, CRAB_WIND + .045, click(900, 3500, .02, body=180, d=.12)*.6)
+    return echo(band(out, 40, 6000), .07, .28)
+
+def crab_stone_block():
+    x = t(.22)
+    s = noise(x, 400, 2200)*env(x, .0005, .018) + sweep(x, 420, 150, .012)*env(x, .001, .045)*1.1
+    return echo(np.tanh(s*1.5), .04, .2)
+
+def crab_metal_attack():              # 2: càng nghiến kim loại rồi "KENG-RẬP"
+    out = np.zeros(int(SR*1.1))
+    x = t(CRAB_WIND)
+    rasp = noise(x, 1500, 6000)*(.5 + .5*np.sign(np.sin(2*np.pi*np.cumsum(28 + 60*x/CRAB_WIND)/SR)))
+    put(out, 0, (rasp*.35 + np.sin(2*np.pi*np.cumsum(180 + 520*(x/CRAB_WIND)**2)/SR)*.25)*(x/CRAB_WIND))
+    y = t(.45)
+    hit = noise(y, 1200, 9000)*env(y, .0005, .015) + sweep(y, 170, 60, .025)*env(y, .002, .08)*1.2 \
+        + ring(y, (610, 1370, 2210, 3490), .16)*1.3
+    put(out, CRAB_WIND, np.tanh(hit*1.7))
+    return echo(out, .06, .3)
+
+def crab_metal_block():
+    x = t(.3)
+    s = noise(x, 2500, 10000)*env(x, .0003, .006)*.9 + ring(x, (1480, 2350, 3920), .07)*1.2 \
+        + sweep(x, 3600, 1700, .05)*env(x, .002, .06)*.25          # viên đạn văng ra
+    return echo(s, .045, .25)
+
+def crab_beast_attack():              # 3: rít sùi bọt, gằn rồi ngoạm
+    out = np.zeros(int(SR*1.1))
+    x = t(CRAB_WIND)
+    put(out, 0, noise(x, 2500, 8000)*(x/CRAB_WIND)**1.5*(.6 + .4*np.sin(2*np.pi*34*x))*.45)
+    put(out, .08, snarl(t(CRAB_WIND - .08), 75, 150, 1.0)*np.linspace(.15, .8, len(t(CRAB_WIND - .08))))
+    bubbles(out, 14, .05, CRAB_WIND - .1, 350, 900, .3)
+    y = t(.4)
+    hit = noise(y, 300, 4000)*env(y, .001, .03) + sweep(y, 160, 45, .035)*env(y, .002, .11)*1.4
+    put(out, CRAB_WIND, np.tanh(hit*2.2))
+    put(out, CRAB_WIND + .06, click(700, 3000, .018, body=140, d=.1)*.7)
+    return echo(band(out, 40, 7000), .08, .3)
+
+def crab_beast_block():
+    x = t(.26)
+    s = sweep(x, 260, 80, .02)*env(x, .002, .06)*1.3 + noise(x, 150, 1200)*env(x, .001, .035)*.8 \
+        + np.sin(2*np.pi*(1900*x + 1400*x*x))*env(x, .003, .05)*.22
+    bubbles(s, 3, .04, .1, 500, 900, .25)
+    return echo(np.tanh(s*1.4), .05, .25)
+
+def save_crab(path, attack, block):
+    attack = attack/np.abs(attack).max()*.85
+    block = block/np.abs(block).max()*.7
+    demo = np.zeros(int(SR*3.4))
+    put(demo, .1, attack)
+    for i in range(3):                               # ba viên đạn liên tiếp, đúng nhịp súng
+        put(demo, 1.7 + .25*i, block)
+    put(demo, 2.65, block)
+    with wave.open(path, 'wb') as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((np.clip(demo, -1, 1)*32767).astype('<i2').tobytes())
+    print(path)
+    return attack, block
+
+def save_clip(path, sig):
+    with wave.open(path, 'wb') as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((np.clip(sig, -1, 1)*32767).astype('<i2').tobytes())
+    print(path)
+
+for name, attack, block in (('cua_1_da', crab_stone_attack, crab_stone_block),
+                            ('cua_2_kim_loai', crab_metal_attack, crab_metal_block),
+                            ('cua_3_quai_thu', crab_beast_attack, crab_beast_block)):
+    clips = save_crab(f'{sys.argv[1]}/{name}.wav', attack(), block())
+    if name == 'cua_1_da':                                # nhóm chọn bộ 1
+        save_clip(f'{sys.argv[1]}/crab_orange_attack.wav', clips[0])
+        save_clip(f'{sys.argv[1]}/crab_orange_block.wav', clips[1])
+
+
+# ---------- điểm hồi oxy (trai ngậm bóng khí) ----------
+# Mỗi bộ: tiếng nạp (bóng vỡ, hít khí) và tiếng báo trai đã mở lại.
+def blip(f, d, rise=5.0, gain=1.0):
+    y = t(d)
+    return np.sin(2*np.pi*(f*y + f*rise*y*y))*np.sin(np.pi*y/d)**2*gain
+
+def bell(f, d, decay, gain=1.0):
+    y = t(d)
+    return sum(a*np.sin(2*np.pi*f*r*y)*np.exp(-y/(decay/r)) for r, a in ((1, 1.0), (2.76, .45), (5.4, .2)))*np.minimum(y/.003, 1)*gain
+
+def oxy_bubble_use():                 # 1: "bóc" bóng vỡ rồi bọt ùa vào "ùng ục"
+    out = np.zeros(int(SR*1.0))
+    y = t(.09)
+    put(out, 0, sweep(y, 900, 240, .012)*env(y, .0008, .022)*1.3 + noise(y, 800, 5000)*env(y, .0005, .008)*.6)
+    bubbles(out, 34, .05, .55, 320, 1100, .55)
+    x = t(.8)
+    put(out, .05, noise(x, 200, 1400)*np.sin(np.pi*x/.8)**2*.22)
+    for i, f in enumerate((420, 560, 750)):
+        put(out, .5 + .09*i, blip(f, .09, 4, .5))
+    return echo(band(out, 60, 5000), .06, .25)
+
+def oxy_bubble_ready():
+    out = np.zeros(int(SR*.6))
+    put(out, 0, blip(520, .1, 5, .8)); put(out, .11, blip(780, .16, 6, 1.0))
+    bubbles(out, 6, .1, .25, 700, 1300, .3)
+    return echo(out, .07, .3)
+
+def oxy_breath_use():                 # 2: hít sâu qua bình khí, có tiếng nạp đầy dần
+    out = np.zeros(int(SR*1.15))
+    y = t(.07); put(out, 0, click(500, 4000, .012, body=240, d=.07))
+    x = t(.85)
+    shape = np.minimum(x/.45, 1)**1.4*np.clip((.85 - x)/.25, 0, 1)
+    put(out, .05, moving_noise(x, 600, 3600, .35)*shape*.9)
+    put(out, .05, (np.sin(2*np.pi*np.cumsum(260 + 320*(x/.85))/SR) + .4*np.sin(2*np.pi*np.cumsum(520 + 640*(x/.85))/SR))*shape*.18)
+    bubbles(out, 10, .65, .3, 500, 1000, .35)
+    put(out, .9, click(900, 5000, .01, body=330, d=.08)*.8)
+    return echo(out, .05, .18)
+
+def oxy_breath_ready():
+    out = np.zeros(int(SR*.7))
+    ticks(out, 0, .14, 5, 500, 2400, .45)               # vỏ trai hé kẽo kẹt
+    put(out, .15, bell(1320, .45, .12, .7))
+    bubbles(out, 5, .15, .2, 600, 1100, .3)
+    return echo(out, .06, .25)
+
+def oxy_crystal_use():                # 3: chuỗi chuông pha lê đi lên, lấp lánh kiểu "hồi phục"
+    out = np.zeros(int(SR*1.2))
+    for i, f in enumerate((523, 659, 784, 1047, 1319)):
+        put(out, .02 + .085*i, bell(f, .6, .16, .55 + .1*i))
+    x = t(.9)
+    put(out, .05, noise(x, 4000, 11000)*np.sin(np.pi*x/.9)**2*(.6 + .4*np.sin(2*np.pi*13*x))*.14)
+    put(out, 0, np.sin(2*np.pi*np.cumsum(130 + 180*(x/.9))/SR)*np.sin(np.pi*x/.9)*.3)
+    bubbles(out, 9, .1, .5, 600, 1400, .2)
+    return echo(out, .09, .35)
+
+def oxy_crystal_ready():
+    out = np.zeros(int(SR*.8))
+    put(out, 0, bell(1047, .5, .16, .6)); put(out, .12, bell(1568, .6, .2, .8))
+    return echo(out, .09, .35)
+
+def save_oxy(path, use, ready):
+    use = use/np.abs(use).max()*.8
+    ready = ready/np.abs(ready).max()*.6
+    demo = np.zeros(int(SR*3.0))
+    put(demo, .1, use)
+    put(demo, 2.0, ready)
+    save_clip(path, demo)
+    return use, ready
+
+for name, use, ready in (('oxy_1_bong_bong', oxy_bubble_use, oxy_bubble_ready),
+                         ('oxy_2_hit_khi', oxy_breath_use, oxy_breath_ready),
+                         ('oxy_3_pha_le', oxy_crystal_use, oxy_crystal_ready)):
+    clips = save_oxy(f'{sys.argv[1]}/{name}.wav', use(), ready())
+    if name == 'oxy_1_bong_bong':                         # nhóm chọn bộ 1
+        save_clip(f'{sys.argv[1]}/oxygen_use.wav', clips[0])
+        save_clip(f'{sys.argv[1]}/oxygen_ready.wav', clips[1])
+
+
+# ---------- tảng đá nứt vỡ (Khu 2) ----------
+def rubble(out, start, span, count, lo, hi, gain):
+    """Đá vụn lăn lộp cộp, thưa và nhỏ dần."""
+    for _ in range(count):
+        u = rng.random()**1.6
+        at = start + span*u
+        put(out, at, click(lo*rng.uniform(.6, 1.4), hi*rng.uniform(.7, 1.3), rng.uniform(.008, .03), body=rng.uniform(70, 260), d=.1)*gain*(1 - .75*u))
+
+def rock_boom():                      # 1: "ẦM" nặng rồi đá đổ lộp cộp
+    out = np.zeros(int(SR*1.9))
+    x = t(.9)
+    hit = noise(x, 80, 2500)*env(x, .001, .12)*1.1 + sweep(x, 160, 34, .09)*env(x, .002, .3)*1.6 + noise(x, 900, 6000)*env(x, .0005, .03)
+    put(out, 0, np.tanh(hit*1.8))
+    rubble(out, .08, 1.3, 46, 250, 2600, .8)
+    bubbles(out, 30, .1, 1.1, 250, 900, .3)
+    return echo(band(out, 30, 7000), .09, .3, tail=.3)
+
+def rock_crystal():                   # 2: vết nứt xanh bung ra: "choang" pha lê rồi đá sập
+    out = np.zeros(int(SR*1.9))
+    x = t(1.1)
+    for f, g in ((1180, 1.0), (1760, .8), (2640, .6), (3520, .45), (4700, .3)):
+        put(out, 0, np.sin(2*np.pi*f*(1 + .004*np.sin(2*np.pi*7*x))*x)*env(x, .002, .34)*g*.28)
+    y = t(.5)
+    put(out, 0, noise(y, 3500, 11000)*env(y, .0005, .07)*.9 + sweep(y, 150, 40, .05)*env(y, .002, .18)*1.3)
+    for i in range(26):                # mảnh pha lê rơi leng keng
+        at = .06 + 1.1*rng.random()**1.5; z = t(.12); f = rng.uniform(2200, 6200)
+        put(out, at, np.sin(2*np.pi*f*z)*env(z, .0005, .025)*rng.uniform(.1, .3))
+    rubble(out, .12, 1.0, 26, 300, 2400, .55)
+    bubbles(out, 22, .15, 1.0, 300, 1000, .25)
+    return echo(out, .11, .34, tail=.35)
+
+def rock_quake():                     # 3: rắc... rắc... rồi cả khối đổ sụp, rung đất
+    out = np.zeros(int(SR*2.3))
+    for at, g in ((0, .6), (.13, .8), (.22, 1.0)):
+        y = t(.12)
+        put(out, at, (noise(y, 700, 5000)*env(y, .0004, .018) + sweep(y, 320, 90, .012)*env(y, .001, .03))*g)
+    x = t(1.7)
+    shape = np.minimum(x/.06, 1)*np.exp(-x/.55)
+    low = noise(x, 35, 260)*shape*(.75 + .25*np.sin(2*np.pi*11*x))*1.5 + sweep(x, 90, 30, .25)*shape
+    put(out, .32, np.tanh((low + noise(x, 250, 1800)*np.exp(-x/.22)*.7)*1.7))
+    rubble(out, .4, 1.5, 60, 180, 1800, .7)
+    bubbles(out, 34, .45, 1.3, 200, 800, .28)
+    return echo(band(out, 28, 6000), .12, .32, tail=.4)
+
+for name, fn in (('da_1_am_nang', rock_boom), ('da_2_pha_le', rock_crystal), ('da_3_dia_chan', rock_quake)):
+    s = fn()
+    s = s/np.abs(s).max()*.85
+    save_clip(f'{sys.argv[1]}/{name}.wav', np.concatenate([np.zeros(int(SR*.1)), s, np.zeros(int(SR*.4))]))
+    if name == 'da_3_dia_chan':                           # nhóm chọn tiếng 3
+        save_clip(f'{sys.argv[1]}/rock_break.wav', s)
+
+
+# ---------- thạch anh rơi rồi vỡ (hang rương Khu 2) ----------
+# Mỗi tiếng gồm hai phần khớp bẫy trong game: 'fall' lúc rời trần, 'smash' lúc chạm đáy (sau chừng 0,7 giây).
+QUARTZ_FALL = .7
+
+def ping(f, d, decay, gain=1.0):
+    y = t(d)
+    return np.sin(2*np.pi*f*y)*env(y, .0005, decay)*gain
+
+def tinkle(out, start, span, count, lo, hi, gain):
+    """Mảnh vụn nảy leng keng."""
+    for _ in range(count):
+        u = rng.random()**1.5
+        put(out, start + span*u, ping(rng.uniform(lo, hi), .14, rng.uniform(.012, .045), gain*(1 - .7*u)*rng.uniform(.4, 1)))
+
+def glass_fall():                     # 1: "tách" nứt gốc rồi rít gió nhẹ
+    out = np.zeros(int(SR*QUARTZ_FALL))
+    y = t(.08); put(out, 0, noise(y, 2500, 10000)*env(y, .0003, .008)*.8 + np.sin(2*np.pi*3100*y)*env(y, .0005, .02)*.5)
+    x = t(QUARTZ_FALL)
+    put(out, 0, moving_noise(x, 900, 3800, .5)*(x/QUARTZ_FALL)**2*.3)
+    return out
+
+def glass_smash():                    # "choảng" thuỷ tinh trong, vụn rơi
+    out = np.zeros(int(SR*.9))
+    y = t(.3)
+    put(out, 0, noise(y, 3000, 12000)*env(y, .0004, .05) + noise(y, 900, 3000)*env(y, .0004, .02)*.7)
+    for f in (2450, 3380, 4720, 6100): put(out, 0, ping(f*rng.uniform(.98, 1.02), .3, .06, .35))
+    tinkle(out, .04, .6, 34, 2600, 8000, .4)
+    return echo(out, .05, .2)
+
+def chime_fall():                     # 2: tiếng chuông pha lê rung, hạ giọng dần khi rơi
+    x = t(QUARTZ_FALL)
+    f = 2300 - 900*(x/QUARTZ_FALL)**1.5
+    tone = np.sin(2*np.pi*np.cumsum(f)/SR) + .4*np.sin(2*np.pi*np.cumsum(f*1.5)/SR)
+    return tone*np.minimum(x/.02, 1)*(.35 + .25*np.sin(2*np.pi*18*x))*(1 - .4*x/QUARTZ_FALL)*.6
+
+def chime_smash():                    # vỡ thành hợp âm chuông
+    out = np.zeros(int(SR*1.2))
+    y = t(.2); put(out, 0, noise(y, 4000, 12000)*env(y, .0004, .03)*.6)
+    for i, f in enumerate((1568, 1976, 2349, 3136, 3951)):
+        put(out, .012*i, bell(f, .9, .22, .4))
+    tinkle(out, .08, .7, 20, 3000, 7000, .22)
+    return echo(out, .1, .35, tail=.25)
+
+def gem_fall():                       # 3: "rắc" gãy đá rồi vù một cái
+    out = np.zeros(int(SR*QUARTZ_FALL))
+    y = t(.1); put(out, 0, noise(y, 600, 4500)*env(y, .0004, .015) + sweep(y, 420, 120, .012)*env(y, .001, .03)*.8)
+    put(out, .05, noise(y, 800, 5000)*env(y, .0004, .01)*.5)
+    x = t(QUARTZ_FALL - .2)
+    put(out, .2, noise(x, 200, 1200)*(x/(QUARTZ_FALL - .2))**3*.45)
+    return out
+
+def gem_smash():                      # "chát" đanh, nặng, mảnh đá quý văng
+    out = np.zeros(int(SR*.9))
+    y = t(.25)
+    put(out, 0, np.tanh((noise(y, 1200, 7000)*env(y, .0003, .025) + sweep(y, 260, 80, .015)*env(y, .001, .06)*1.3)*2.0))
+    put(out, .005, ping(1850, .25, .05, .35)); put(out, .005, ping(2790, .25, .035, .25))
+    rubble(out, .05, .45, 14, 900, 5000, .5)
+    tinkle(out, .05, .5, 12, 2000, 5000, .2)
+    return echo(out, .06, .22)
+
+for name, fall, smash in (('thach_anh_1_thuy_tinh', glass_fall, glass_smash), ('thach_anh_2_chuong', chime_fall, chime_smash), ('thach_anh_3_da_quy', gem_fall, gem_smash)):
+    a, b = fall(), smash()
+    a = a/np.abs(a).max()*.45; b = b/np.abs(b).max()*.85
+    demo = np.zeros(int(SR*4.0))
+    for start in (.1, 2.0):                                    # nghe hai lần
+        put(demo, start, a); put(demo, start + QUARTZ_FALL, b)
+    save_clip(f'{sys.argv[1]}/{name}.wav', demo)
+    if name == 'thach_anh_1_thuy_tinh':                   # nhóm chọn tiếng 1
+        save_clip(f'{sys.argv[1]}/quartz_fall.wav', a)
+        save_clip(f'{sys.argv[1]}/quartz_smash.wav', b)

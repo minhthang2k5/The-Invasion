@@ -20,6 +20,7 @@
 | Khung màn hành trang: panel, ô thường, ô đang chọn, quầng sáng sau icon, nhãn số lượng (9-slice) | `Assets/_Project/Art/UI/Inventory/` | Cùng script `gen_items.py`, do AI Claude viết | 2026-12-14 |
 | Khung thông báo & gợi ý tương tác: nền, viền, phím E, nền biểu tượng tròn (9-slice) | `Assets/_Project/Art/UI/Notice/` | Cùng script `gen_items.py`, do AI Claude viết | 2026-12-14 |
 | Trang trí menu chính: bong bóng, tia sáng mặt nước, viền tối, dải tối, đường kẻ | `Assets/_Project/Art/UI/Menu/` | Script `Docs/ArtPreview/gen_menu.py` (Python + numpy/scipy), do AI Claude viết | 2026-12-14 |
+| Menu chính "biển sâu": nền, tia nắng, vân nước, cá mập, đàn cá, tên game, hoa văn, chữ các mục (chữ vẽ bằng font Constantia của Windows) | `Assets/_Project/Art/UI/MenuOcean/` | Script `Docs/ArtPreview/menu_ocean/gen_menu_ocean.py` (Python + numpy + Pillow), do AI Claude viết | 2026-12-14 |
 | Font LiberationSans (TextMeshPro) | `Assets/TextMesh Pro/Fonts/` | Gói TMP Essential Resources của Unity, giấy phép SIL OFL | 2026-12-13 |
 | Tiếng súng cơ bản (B), tiếng dash (2), tiếng dao (1), tiếng trúng đòn (5), tiếng nạp đạn (2), tiếng đạn trúng (1), tiếng cá đỏ cắn (1) | `Assets/_Project/Audio/SFX/` | Tổng hợp bằng script `Docs/gen_sfx.py` (Python + numpy), do AI Claude viết; không dùng mẫu âm ngoài | 2026-12-13 |
 

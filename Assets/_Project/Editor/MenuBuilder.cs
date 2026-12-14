@@ -18,7 +18,7 @@ namespace Invasion.EditorTools
 {
     /// <summary>
     /// B5 (UI-MENU-01, UI-PAUSE-01, UI-SET-01): menu chính, menu tạm dừng, cài đặt, điều khiển, hộp xác nhận.
-    /// - Prefabs/UI/MainMenu.prefab + scene MainMenu (nền biển Base1 phía sau).
+    /// - Prefabs/UI/MainMenu.prefab + scene MainMenu (nền biển sâu vẽ bằng UI, ảnh ở Art/UI/MenuOcean).
     /// - Prefabs/UI/PauseMenu.prefab (đặt vào _Sandbox_B; A thêm vào Base1).
     /// - Kênh âm lượng: AudioChannelVolume (Hiệu ứng) trên Player và cá đỏ; UITextScaler trên các HUD chữ.
     /// - Build Profiles: MainMenu đầu tiên, rồi Base1 và các sandbox.
@@ -29,7 +29,6 @@ namespace Invasion.EditorTools
         public const string PausePrefabPath = "Assets/_Project/Prefabs/UI/PauseMenu.prefab";
         private const string MainMenuScenePath = "Assets/_Project/Scenes/MainMenu.unity";
         private const string SandboxPath = "Assets/_Project/Scenes/_Sandbox_B.unity";
-        private const string BackgroundPrefabPath = "Assets/_Project/Prefabs/Environment/Background_Base1.prefab";
         private const string FontPath = "Assets/_Project/Fonts/VietnameseUI SDF.asset";
         private const string UiArt = "Assets/_Project/Art/UI";
 
@@ -53,10 +52,7 @@ namespace Invasion.EditorTools
         private static readonly Color Warn = new Color(1f, 0.62f, 0.35f);
 
         private static TMP_FontAsset font;
-        private static Sprite panelSprite, buttonSprite, buttonSelected, knobSprite, glowSprite;
-        private static Sprite bubbleSprite, raySprite, vignetteSprite, shadeSprite, dividerSprite;
-        private const string PlayerIdleArt = "Assets/_Project/Art/Characters/PlayerBasicSuit/player_basic_idle_{0:00}.png";
-        private const string FishSwimArt = "Assets/_Project/Art/Enemies/FishRed/fish_red_swim_{0:00}.png";
+        private static Sprite panelSprite, buttonSprite, buttonSelected, knobSprite;
 
         [MenuItem("Invasion/B/6. Dựng menu chính + tạm dừng + cài đặt")]
         public static void BuildFromMenu()
@@ -113,14 +109,7 @@ namespace Invasion.EditorTools
             cam.backgroundColor = new Color(0.02f, 0.08f, 0.15f);
             camGo.AddComponent<UniversalAdditionalCameraData>();
             camGo.AddComponent<AudioListener>();
-            camGo.AddComponent<MenuCameraDrift>(); // camera trôi chậm → nền parallax lệch nhau
-            var light = new GameObject("Global Light 2D").AddComponent<Light2D>();
-            light.lightType = Light2D.LightType.Global;
-            light.intensity = 0.75f; // tối hơn một chút để đèn mũ thợ lặn nổi lên
 
-            var bg = AssetDatabase.LoadAssetAtPath<GameObject>(BackgroundPrefabPath);
-            if (bg != null) PrefabUtility.InstantiatePrefab(bg, scene);
-            BuildMenuScenery();
             PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(MainMenuPrefabPath), scene);
             new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
 
@@ -187,62 +176,81 @@ namespace Invasion.EditorTools
             var canvas = NewCanvas("MainMenu", 10);
             var menu = canvas.AddComponent<MainMenu>();
 
-            // Lớp trang trí (không nhận chuột): tia sáng, viền tối, dải tối bên trái sau chữ.
-            var decor = Stretch(New("Decor", canvas.transform));
-            var rays = new List<Image>();
-            foreach (var (x, angle, width) in new[] { (820f, -14f, 300f), (1180f, -6f, 420f), (1560f, 4f, 340f), (1840f, 11f, 260f) })
+            // Nền biển sâu (không nhận chuột), nằm ngoài MainPanel nên vẫn chạy khi mở màn con.
+            var decor = Stretch(New("Ocean", canvas.transform));
+            Stretch(Raw(decor, "Water", "bg").rectTransform);
+            var causticsNear = Caustics(decor, "CausticsNear", "caustic_a");
+            var causticsFar = Caustics(decor, "CausticsFar", "caustic_b");
+            causticsNear.color = causticsFar.color = new Color(1f, 1f, 1f, 0.5f);
+            var raysA = Wide(Raw(decor, "RaysA", "rays_a"));
+            var raysB = Wide(Raw(decor, "RaysB", "rays_b"));
+            var schools = new[]
             {
-                var ray = InventoryBuilder.Place(new GameObject("Ray", typeof(RectTransform)), decor, new Vector2(x, -60f), new Vector2(width, 1200f));
-                ray.pivot = new Vector2(0.5f, 1f);
-                ray.anchoredPosition = new Vector2(x, 60f);
-                ray.localRotation = Quaternion.Euler(0f, 0f, angle);
-                rays.Add(DecorImage(ray.gameObject, raySprite, new Color(0.7f, 0.92f, 1f, 0.12f)));
-            }
-            var shade = InventoryBuilder.Place(new GameObject("ShadeLeft", typeof(RectTransform)), decor, Vector2.zero, new Vector2(1250f, 0f));
-            shade.anchorMin = new Vector2(0f, 0f);
-            shade.anchorMax = new Vector2(0f, 1f);
-            shade.offsetMin = Vector2.zero;
-            shade.offsetMax = new Vector2(1250f, 0f);
-            DecorImage(shade.gameObject, shadeSprite, new Color(1f, 1f, 1f, 0.8f));
-            DecorImage(Stretch(New("Vignette", decor)).gameObject, vignetteSprite, new Color(1f, 1f, 1f, 0.85f));
+                Picture(decor, "SchoolA", "school_a", new Vector2(690f, 120f)).rectTransform,
+                Picture(decor, "SchoolB", "school_b", new Vector2(-680f, -340f)).rectTransform,
+                Picture(decor, "SchoolC", "school_c", new Vector2(-60f, 350f)).rectTransform,
+            };
+            var haze = Raw(decor, "Haze", "haze");
+            haze.color = new Color(1f, 1f, 1f, 0.55f);
+            Stretch(haze.rectTransform);
+            var shark = Centered(New("Shark", decor), new Vector2(1140f, 472f));
+            shark.anchoredPosition = new Vector2(0f, -184f);
+            var sharkGraphic = shark.gameObject.AddComponent<MenuShark>();
+            sharkGraphic.raycastTarget = false;
+            Set(sharkGraphic, "texture", OceanTexture("shark"));
+            var bubbles = Stretch(New("Bubbles", decor));
+            Stretch(Raw(decor, "Vignette", "vignette").rectTransform);
 
             var main = Stretch(New("MainPanel", canvas.transform));
-            var glow = DecorImage(InventoryBuilder.Place(new GameObject("TitleGlow", typeof(RectTransform)), main,
-                new Vector2(40f, 90f), new Vector2(980f, 300f)).gameObject, glowSprite, new Color(Accent.r, Accent.g, Accent.b, 0.2f));
-            var title = InventoryBuilder.Label(main, "Title", font, "THE INVASION", new Vector2(160f, 170f), new Vector2(1200f, 120f), 104f, Color.white);
-            title.characterSpacing = 6f;
-            var subtitle = InventoryBuilder.Label(main, "Subtitle", font, "Phiêu lưu hành động dưới đáy biển", new Vector2(166f, 290f),
-                new Vector2(1200f, 44f), 32f, Accent);
-            var divider = InventoryBuilder.Place(new GameObject("Divider", typeof(RectTransform)), main, new Vector2(166f, 346f), new Vector2(620f, 8f));
-            DecorImage(divider.gameObject, dividerSprite, new Color(Accent.r, Accent.g, Accent.b, 0.9f));
-            InventoryBuilder.Label(main, "Version", font, "Bản thử nghiệm", new Vector2(1500f, 1020f), new Vector2(380f, 34f), 20f,
-                new Color(Muted.r, Muted.g, Muted.b, 0.7f), TextAlignmentOptions.Right).fontStyle = FontStyles.Normal;
+            var title = Centered(New("Title", main), new Vector2(1440f, 480f));
+            title.anchoredPosition = new Vector2(0f, 220f);
+            var halo = Picture(title, "Halo", "title_halo", Vector2.zero);
+            Picture(title, "Name", "title", Vector2.zero);
 
-            var column = Column(main, new Vector2(160f, 400f), new Vector2(440f, 520f));
-            var continueButton = MenuButton(column, "Continue", "Tiếp tục");
-            var newGame = MenuButton(column, "NewGame", "Chơi mới");
-            var settingsButton = MenuButton(column, "Settings", "Cài đặt");
-            var controlsButton = MenuButton(column, "Controls", "Điều khiển");
-            var creditsButton = MenuButton(column, "Credits", "Danh đề");
-            var quit = MenuButton(column, "Quit", "Thoát");
-            var status = InventoryBuilder.Label(main, "Status", font, "", new Vector2(160f, 940f), new Vector2(1400f, 40f), 24f, Warn);
-            status.fontStyle = FontStyles.Normal;
-            var hint = InventoryBuilder.Label(main, "Hint", font, "Chuột, phím mũi tên hoặc tay cầm để chọn  ·  Enter để xác nhận  ·  Esc để quay lại",
-                new Vector2(160f, 1000f), new Vector2(1300f, 34f), 20f, Muted);
-            hint.fontStyle = FontStyles.Normal;
+            var continueButton = Choice(main, "Continue", "continue", 0, 174f);
+            var newGame = Choice(main, "NewGame", "newgame", 1, 198f);
+            var settingsButton = Choice(main, "Settings", "settings", 2, 157f);
+            var controlsButton = Choice(main, "Controls", "controls", 3, 230f);
+            var creditsButton = Choice(main, "Credits", "credits", 4, 180f);
+            var quit = Choice(main, "Quit", "quit", 5, 137f);
 
-            var lights = canvas.AddComponent<MenuLightRays>();
-            var ls = new SerializedObject(lights);
-            var rayList = ls.FindProperty("rays");
-            rayList.arraySize = rays.Count;
-            for (int i = 0; i < rays.Count; i++) rayList.GetArrayElementAtIndex(i).objectReferenceValue = rays[i];
-            ls.FindProperty("titleGlow").objectReferenceValue = glow;
-            ls.ApplyModifiedPropertiesWithoutUndo();
+            var icons = Picture(main, "Icons", "footer_icons", Vector2.zero).rectTransform;
+            icons.anchorMin = icons.anchorMax = icons.pivot = Vector2.zero;
+            icons.anchoredPosition = new Vector2(276f, 105f);
+            var version = Footer(main, "Version", "Bản thử nghiệm 0.1", new Vector2(300f, 66f), new Vector2(360f, 34f), 22f,
+                new Color(0.73f, 0.88f, 0.93f, 0.7f), TextAlignmentOptions.Left, Vector2.zero);
+            var status = Footer(main, "Status", "", new Vector2(0f, 68f), new Vector2(1100f, 36f), 22f, Warn,
+                TextAlignmentOptions.Center, new Vector2(0.5f, 0f));
+            var hint = Footer(main, "Hint", "Chuột, phím mũi tên hoặc tay cầm để chọn  ·  Enter để xác nhận  ·  Esc để quay lại",
+                new Vector2(0f, 18f), new Vector2(1300f, 30f), 18f, new Color(Muted.r, Muted.g, Muted.b, 0.6f),
+                TextAlignmentOptions.Center, new Vector2(0.5f, 0f));
 
-            // Hiện dần lần lượt: tiêu đề → nút → chữ dưới.
+            var ocean = decor.gameObject.AddComponent<MenuOcean>();
+            Set(ocean, "causticsNear", causticsNear);
+            Set(ocean, "causticsFar", causticsFar);
+            Set(ocean, "raysA", raysA);
+            Set(ocean, "raysB", raysB);
+            Set(ocean, "shark", sharkGraphic);
+            Set(ocean, "bubbleRoot", bubbles);
+            Set(ocean, "bubble", OceanSprite("bubble"));
+            Set(ocean, "titleHalo", halo);
+            var os = new SerializedObject(ocean);
+            var schoolList = os.FindProperty("schools");
+            var directions = os.FindProperty("schoolDirections");
+            schoolList.arraySize = directions.arraySize = schools.Length;
+            for (int i = 0; i < schools.Length; i++)
+            {
+                schoolList.GetArrayElementAtIndex(i).objectReferenceValue = schools[i];
+                directions.GetArrayElementAtIndex(i).floatValue = i == 0 ? -1f : 1f;
+            }
+            os.ApplyModifiedPropertiesWithoutUndo();
+
+            // Hiện dần lần lượt: tên game → các mục → chữ dưới.
             var intro = main.gameObject.AddComponent<MenuIntro>();
-            var introItems = new List<RectTransform> { title.rectTransform, subtitle.rectTransform, divider };
-            foreach (Transform b in column) introItems.Add((RectTransform)b);
+            var introItems = new List<RectTransform> { title };
+            foreach (var choice in new[] { continueButton, newGame, settingsButton, controlsButton, creditsButton, quit })
+                introItems.Add((RectTransform)choice.transform);
+            introItems.Add(version.rectTransform);
             introItems.Add(status.rectTransform);
             introItems.Add(hint.rectTransform);
             var isx = new SerializedObject(intro);
@@ -257,19 +265,19 @@ namespace Invasion.EditorTools
             var confirm = BuildConfirm(canvas.transform);
 
             var so = new SerializedObject(menu);
-            void Set(string field, Object value) => so.FindProperty(field).objectReferenceValue = value;
-            Set("mainPanel", main.gameObject);
-            Set("newGameButton", newGame);
-            Set("continueButton", continueButton);
-            Set("settingsButton", settingsButton);
-            Set("controlsButton", controlsButton);
-            Set("creditsButton", creditsButton);
-            Set("quitButton", quit);
-            Set("statusText", status);
-            Set("settings", settings);
-            Set("controls", controls);
-            Set("credits", credits);
-            Set("confirm", confirm);
+            void Field(string field, Object value) => so.FindProperty(field).objectReferenceValue = value;
+            Field("mainPanel", main.gameObject);
+            Field("newGameButton", newGame);
+            Field("continueButton", continueButton);
+            Field("settingsButton", settingsButton);
+            Field("controlsButton", controlsButton);
+            Field("creditsButton", creditsButton);
+            Field("quitButton", quit);
+            Field("statusText", status);
+            Field("settings", settings);
+            Field("controls", controls);
+            Field("credits", credits);
+            Field("confirm", confirm);
             so.ApplyModifiedPropertiesWithoutUndo();
             canvas.AddComponent<UITextScaler>();
             SavePrefab(canvas, MainMenuPrefabPath);
@@ -470,36 +478,9 @@ namespace Invasion.EditorTools
             buttonSprite = AssetDatabase.LoadAssetAtPath<Sprite>($"{UiArt}/Inventory/inv_slot.png");
             buttonSelected = AssetDatabase.LoadAssetAtPath<Sprite>($"{UiArt}/Inventory/inv_slot_selected.png");
             knobSprite = AssetDatabase.LoadAssetAtPath<Sprite>($"{UiArt}/Notice/notice_circle.png");
-            glowSprite = AssetDatabase.LoadAssetAtPath<Sprite>($"{UiArt}/Inventory/inv_glow.png");
             if (panelSprite == null || knobSprite == null)
                 Debug.LogWarning("[MenuBuilder] Thiếu ảnh Art/UI – chạy Invasion/B/3 trước.");
-            bubbleSprite = ImportMenuSprite("menu_bubble", 256);
-            raySprite = ImportMenuSprite("menu_ray", 100);
-            vignetteSprite = ImportMenuSprite("menu_vignette", 100);
-            shadeSprite = ImportMenuSprite("menu_shade", 100);
-            dividerSprite = ImportMenuSprite("menu_divider", 100);
-        }
-
-        /// <summary>Ảnh do Docs/ArtPreview/gen_menu.py sinh ra (Art/UI/Menu).</summary>
-        private static Sprite ImportMenuSprite(string name, float pixelsPerUnit)
-        {
-            string path = $"{UiArt}/Menu/{name}.png";
-            var importer = (TextureImporter)AssetImporter.GetAtPath(path);
-            if (importer == null)
-            {
-                Debug.LogWarning($"[MenuBuilder] Không thấy {path} – chạy python Docs/ArtPreview/gen_menu.py trước.");
-                return null;
-            }
-            importer.textureType = TextureImporterType.Sprite;
-            importer.spriteImportMode = SpriteImportMode.Single;
-            importer.mipmapEnabled = false;
-            importer.alphaIsTransparency = true;
-            importer.textureCompression = TextureImporterCompression.Uncompressed;
-            importer.filterMode = FilterMode.Bilinear;
-            importer.wrapMode = TextureWrapMode.Clamp;
-            importer.spritePixelsPerUnit = pixelsPerUnit;
-            importer.SaveAndReimport();
-            return AssetDatabase.LoadAssetAtPath<Sprite>(path);
+            ImportOceanArt();
         }
 
         private static Image DecorImage(GameObject go, Sprite sprite, Color color)
@@ -511,78 +492,112 @@ namespace Invasion.EditorTools
             return image;
         }
 
-        // ---------------------------------------------------------------- cảnh sau menu (world space)
+        // ---------------------------------------------------------------- menu chính "biển sâu"
 
-        /// <summary>Thợ lặn bồng bềnh bên phải có đèn mũ, bong bóng từ bình khí, bóng cá bơi xa.</summary>
-        private static void BuildMenuScenery()
+        private static string OceanPath(string name) => $"{UiArt}/MenuOcean/{name}.png";
+
+        private static void ImportOceanArt()
         {
-            var root = new GameObject("MenuScenery").transform;
-
-            var idle = LoadFrames(PlayerIdleArt);
-            if (idle.Length > 0)
+            AssetDatabase.Refresh();
+            foreach (string file in Directory.GetFiles($"{UiArt}/MenuOcean", "*.png"))
             {
-                var diver = new GameObject("Diver").transform;
-                diver.SetParent(root, false);
-                diver.position = new Vector3(4.4f, -0.6f, 0f);
-                diver.localScale = new Vector3(1.25f, 1.25f, 1f);
-                var body = new GameObject("Body").AddComponent<SpriteRenderer>();
-                body.transform.SetParent(diver, false);
-                body.sprite = idle[0];
-                body.flipX = true; // nhìn về phía tiêu đề
-                body.sortingOrder = 10;
-                var floating = diver.gameObject.AddComponent<MenuFloat>();
-                var fs = new SerializedObject(floating);
-                fs.FindProperty("target").objectReferenceValue = body;
-                var frames = fs.FindProperty("frames");
-                frames.arraySize = idle.Length;
-                for (int i = 0; i < idle.Length; i++) frames.GetArrayElementAtIndex(i).objectReferenceValue = idle[i];
-                fs.ApplyModifiedPropertiesWithoutUndo();
-
-                var lamp = new GameObject("HelmetLamp").AddComponent<Light2D>();
-                lamp.transform.SetParent(diver, false);
-                lamp.transform.localPosition = new Vector3(-0.3f, 0.5f, 0f);
-                lamp.lightType = Light2D.LightType.Point;
-                lamp.color = new Color(0.6f, 0.9f, 1f);
-                lamp.intensity = 1.1f;
-                lamp.pointLightOuterRadius = 4.5f;
-                lamp.pointLightInnerRadius = 0.4f;
-
-                var tank = new GameObject("BubbleEmitter").transform;
-                tank.SetParent(diver, false);
-                tank.localPosition = new Vector3(0.55f, 0.55f, 0f); // bình khí sau lưng (thợ lặn quay trái)
-
-                var bubbles = new GameObject("Bubbles").AddComponent<MenuBubbles>();
-                bubbles.transform.SetParent(root, false);
-                var bs = new SerializedObject(bubbles);
-                bs.FindProperty("sprite").objectReferenceValue = bubbleSprite;
-                bs.FindProperty("emitter").objectReferenceValue = tank;
-                bs.ApplyModifiedPropertiesWithoutUndo();
-            }
-
-            var fishFrames = LoadFrames(FishSwimArt);
-            if (fishFrames.Length > 0)
-            {
-                var school = new GameObject("FishSchool").AddComponent<MenuFishSchool>();
-                school.transform.SetParent(root, false);
-                var ss = new SerializedObject(school);
-                var frames = ss.FindProperty("frames");
-                frames.arraySize = fishFrames.Length;
-                for (int i = 0; i < fishFrames.Length; i++) frames.GetArrayElementAtIndex(i).objectReferenceValue = fishFrames[i];
-                ss.FindProperty("sortingOrder").intValue = -85; // giữa lớp nền giữa và lớp nền gần → trông ở xa
-                ss.ApplyModifiedPropertiesWithoutUndo();
+                string path = file.Replace('\\', '/');
+                var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+                importer.textureType = TextureImporterType.Sprite;
+                importer.spriteImportMode = SpriteImportMode.Single;
+                importer.mipmapEnabled = false;
+                importer.alphaIsTransparency = true;
+                importer.textureCompression = TextureImporterCompression.Uncompressed;
+                importer.wrapMode = Path.GetFileName(path).StartsWith("caustic") ? TextureWrapMode.Repeat : TextureWrapMode.Clamp;
+                importer.npotScale = TextureImporterNPOTScale.None;
+                importer.SaveAndReimport();
             }
         }
 
-        private static Sprite[] LoadFrames(string pattern)
+        private static Sprite OceanSprite(string name) => AssetDatabase.LoadAssetAtPath<Sprite>(OceanPath(name));
+        private static Texture2D OceanTexture(string name) => AssetDatabase.LoadAssetAtPath<Texture2D>(OceanPath(name));
+
+        private static void Set(Object target, string field, Object value)
         {
-            var list = new List<Sprite>();
-            for (int i = 0; i < 32; i++)
-            {
-                var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(string.Format(pattern, i));
-                if (sprite == null) break;
-                list.Add(sprite);
-            }
-            return list.ToArray();
+            var so = new SerializedObject(target);
+            so.FindProperty(field).objectReferenceValue = value;
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        private static RawImage Raw(Transform parent, string name, string art)
+        {
+            var image = New(name, parent).gameObject.AddComponent<RawImage>();
+            image.texture = OceanTexture(art);
+            image.raycastTarget = false;
+            return image;
+        }
+
+        /// <summary>Phủ kín màn, chừa dư hai bên để lắc ngang không hở mép.</summary>
+        private static RawImage Wide(RawImage image)
+        {
+            var rect = Stretch(image.rectTransform);
+            rect.offsetMin = new Vector2(-60f, 0f);
+            rect.offsetMax = new Vector2(60f, 0f);
+            return image;
+        }
+
+        private static RawImage Caustics(Transform parent, string name, string art)
+        {
+            var image = Raw(parent, name, art);
+            var rect = image.rectTransform;
+            rect.anchorMin = new Vector2(0f, 1f);
+            rect.anchorMax = Vector2.one;
+            rect.pivot = new Vector2(0.5f, 1f);
+            rect.anchoredPosition = Vector2.zero;
+            rect.sizeDelta = new Vector2(0f, 256f);
+            return image;
+        }
+
+        /// <summary>Ảnh đúng cỡ gốc, đặt theo tâm cha.</summary>
+        private static Image Picture(Transform parent, string name, string art, Vector2 position)
+        {
+            var sprite = OceanSprite(art);
+            var rect = Centered(New(name, parent), sprite.rect.size);
+            rect.anchoredPosition = position;
+            return DecorImage(rect.gameObject, sprite, Color.white);
+        }
+
+        private static Button Choice(Transform parent, string name, string art, int index, float textWidth)
+        {
+            var rect = Centered(New(name, parent), new Vector2(380f, 62f));
+            rect.anchoredPosition = new Vector2(0f, -55f - 66f * index);
+            var hit = rect.gameObject.AddComponent<Image>(); // vùng nhận chuột, trong suốt
+            hit.color = Color.clear;
+            var button = rect.gameObject.AddComponent<Button>();
+            button.targetGraphic = hit;
+            button.transition = Selectable.Transition.None;
+
+            var glow = Picture(rect, "Glow", "glow_" + art, Vector2.zero);
+            var label = Picture(rect, "Label", "label_" + art, Vector2.zero);
+            var left = Picture(rect, "FishLeft", "marker", new Vector2(-textWidth, -2f));
+            var right = Picture(rect, "FishRight", "marker", new Vector2(textWidth, -2f));
+            right.rectTransform.localScale = new Vector3(-1f, 1f, 1f);
+
+            var fx = rect.gameObject.AddComponent<MenuChoiceFx>();
+            Set(fx, "label", label);
+            Set(fx, "glow", glow);
+            Set(fx, "leftMarker", left);
+            Set(fx, "rightMarker", right);
+            var so = new SerializedObject(fx);
+            so.FindProperty("halfWidth").floatValue = textWidth * 0.5f;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            return button;
+        }
+
+        private static TMP_Text Footer(Transform parent, string name, string text, Vector2 position, Vector2 size, float fontSize,
+            Color color, TextAlignmentOptions alignment, Vector2 anchor)
+        {
+            var label = InventoryBuilder.Label(parent, name, font, text, Vector2.zero, size, fontSize, color, alignment);
+            var rect = label.rectTransform;
+            rect.anchorMin = rect.anchorMax = rect.pivot = anchor;
+            rect.anchoredPosition = position;
+            label.fontStyle = FontStyles.Normal;
+            return label;
         }
 
         private static GameObject NewCanvas(string name, int order)

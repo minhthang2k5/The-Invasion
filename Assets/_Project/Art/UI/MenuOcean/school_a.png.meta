@@ -1,0 +1,1198 @@
+fileFormatVersion: 2
+guid: a69a8a7d9799c6f4abdef4ea9b792acb
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2150117406374592739
+    second: school_a_0
+  - first:
+      213: 6303804985420944286
+    second: school_a_1
+  - first:
+      213: -1967892198436371140
+    second: school_a_2
+  - first:
+      213: 4227985519870108171
+    second: school_a_3
+  - first:
+      213: -2272278788426543733
+    second: school_a_4
+  - first:
+      213: -836172116178417003
+    second: school_a_5
+  - first:
+      213: -2557976177172026924
+    second: school_a_6
+  - first:
+      213: 2729815014093677183
+    second: school_a_7
+  - first:
+      213: 4550132223612806981
+    second: school_a_8
+  - first:
+      213: -7610074775450358261
+    second: school_a_9
+  - first:
+      213: 7135517762018488155
+    second: school_a_10
+  - first:
+      213: 5848367498010112246
+    second: school_a_11
+  - first:
+      213: -7960659903336284765
+    second: school_a_12
+  - first:
+      213: 9014972298911016824
+    second: school_a_13
+  - first:
+      213: -2166023203105771642
+    second: school_a_14
+  - first:
+      213: 6860650793691810386
+    second: school_a_15
+  - first:
+      213: 6434399364574106630
+    second: school_a_16
+  - first:
+      213: 6715284506691030768
+    second: school_a_17
+  - first:
+      213: 6584169946648364887
+    second: school_a_18
+  - first:
+      213: 7718953202917906762
+    second: school_a_19
+  - first:
+      213: 4965701069596614539
+    second: school_a_20
+  - first:
+      213: -3049506912146106390
+    second: school_a_21
+  - first:
+      213: 2943680313942893251
+    second: school_a_22
+  - first:
+      213: -6927963318579344704
+    second: school_a_23
+  - first:
+      213: 3105140058255394978
+    second: school_a_24
+  - first:
+      213: -6028910493557191490
+    second: school_a_25
+  - first:
+      213: 6731162297517743327
+    second: school_a_26
+  - first:
+      213: 5407109496997993624
+    second: school_a_27
+  - first:
+      213: -6367838666465392920
+    second: school_a_28
+  - first:
+      213: 8832197169521535915
+    second: school_a_29
+  - first:
+      213: 8848954365892639531
+    second: school_a_30
+  - first:
+      213: 710653037400355397
+    second: school_a_31
+  - first:
+      213: 2092029117518561823
+    second: school_a_32
+  - first:
+      213: -7809092771841267884
+    second: school_a_33
+  - first:
+      213: -3418432126174361059
+    second: school_a_34
+  - first:
+      213: 4377419970025286189
+    second: school_a_35
+  - first:
+      213: 2619762018975824714
+    second: school_a_36
+  - first:
+      213: 3622007080383629477
+    second: school_a_37
+  - first:
+      213: -6346314113067115674
+    second: school_a_38
+  - first:
+      213: -5807084745238522407
+    second: school_a_39
+  - first:
+      213: 3449962956565632802
+    second: school_a_40
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: school_a_0
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 244
+        width: 34
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1f78a75c9f3922e0800000000000000
+      internalID: -2150117406374592739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_a_1
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 232
+        width: 32
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e931a593c3d9b7750800000000000000
+      internalID: 6303804985420944286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_a_2
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 236
+        width: 26
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3500fbc874a0b4e0800000000000000
+      internalID: -1967892198436371140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_a_3
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 248
+        width: 25
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b026a53fd62dcaa30800000000000000
+      internalID: 4227985519870108171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_a_4
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 215
+        width: 32
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8d4e212b7e3770e0800000000000000
+      internalID: -2272278788426543733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_a_5
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 214
+        width: 35
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59a491cf3e15564f0800000000000000
+      internalID: -836172116178417003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_a_6
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 209
+        width: 41
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d9efb7383e308cd0800000000000000
+      internalID: -2557976177172026924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_a_7
+      rect:
+        serializedVersion: 2
+        x: 502
+        y: 218
+        width: 24
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f72e499ca4042e520800000000000000
+      internalID: 2729815014093677183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_a_8
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 191
+        width: 28
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 547ef755621552f30800000000000000
+      internalID: 4550132223612806981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_a_9
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 187
+        width: 29
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0eee17cf45936690800000000000000
+      internalID: -7610074775450358261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_a_10
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 189
+        width: 32
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5f2a955993760360800000000000000
+      internalID: 7135517762018488155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_a_11
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 167
+        width: 59
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f035d2e043992150800000000000000
+      internalID: 5848367498010112246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_a_12
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 195
+        width: 36
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3adf1fbcefd068190800000000000000
+      internalID: -7960659903336284765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_a_13
+      rect:
+        serializedVersion: 2
+        x: 491
+        y: 180
+        width: 32
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 877e390ea8d9b1d70800000000000000
+      internalID: 9014972298911016824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_a_14
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 167
+        width: 26
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68f60a37f5db0f1e0800000000000000
+      internalID: -2166023203105771642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_a_15
+      rect:
+        serializedVersion: 2
+        x: 186
+        y: 147
+        width: 50
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25a800e2c8de53f50800000000000000
+      internalID: 6860650793691810386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_a_16
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 79
+        width: 120
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 604507491249b4950800000000000000
+      internalID: 6434399364574106630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_a_17
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 170
+        width: 26
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fec0030eab713d50800000000000000
+      internalID: 6715284506691030768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_a_18
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 147
+        width: 36
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75747ca9eabaf5b50800000000000000
+      internalID: 6584169946648364887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_a_19
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 159
+        width: 48
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4919c19a0b3f1b60800000000000000
+      internalID: 7718953202917906762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_a_20
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 144
+        width: 50
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8f551a30d6b9e440800000000000000
+      internalID: 4965701069596614539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_a_21
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 140
+        width: 28
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae7de61de99fda5d0800000000000000
+      internalID: -3049506912146106390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_a_22
+      rect:
+        serializedVersion: 2
+        x: 439
+        y: 152
+        width: 24
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c260e436ad0ad820800000000000000
+      internalID: 2943680313942893251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_a_23
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 151
+        width: 35
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ca4423511eeadf90800000000000000
+      internalID: -6927963318579344704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_a_24
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 132
+        width: 29
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a806266e6ca71b20800000000000000
+      internalID: 3105140058255394978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_a_25
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 103
+        width: 47
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebc06e049d1055ca0800000000000000
+      internalID: -6028910493557191490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_a_26
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 117
+        width: 78
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdc1c054274e96d50800000000000000
+      internalID: 6731162297517743327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_a_27
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 114
+        width: 36
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89cd43e7079e90b40800000000000000
+      internalID: 5407109496997993624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_a_28
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 110
+        width: 48
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e6455a9874e0a7a0800000000000000
+      internalID: -6367838666465392920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_a_29
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 117
+        width: 34
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: babaa8bd784429a70800000000000000
+      internalID: 8832197169521535915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_a_30
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 82
+        width: 28
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2b3cacac1dcdca70800000000000000
+      internalID: 8848954365892639531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_a_31
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 94
+        width: 48
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 542fccc1c2fbcd900800000000000000
+      internalID: 710653037400355397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_a_32
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 89
+        width: 32
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f12c779f561680d10800000000000000
+      internalID: 2092029117518561823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_a_33
+      rect:
+        serializedVersion: 2
+        x: 428
+        y: 98
+        width: 32
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 457a4549f7780a390800000000000000
+      internalID: -7809092771841267884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_a_34
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 75
+        width: 34
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1a0896c71a4f80d0800000000000000
+      internalID: -3418432126174361059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_a_35
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 66
+        width: 33
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2aee0a2548bfbc30800000000000000
+      internalID: 4377419970025286189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_a_36
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 45
+        width: 35
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4b3d191da34b5420800000000000000
+      internalID: 2619762018975824714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_a_37
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 46
+        width: 25
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a84738df34f34230800000000000000
+      internalID: 3622007080383629477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_a_38
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 51
+        width: 23
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66b169930fc5de7a0800000000000000
+      internalID: -6346314113067115674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_a_39
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 34
+        width: 22
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d5d7730137196fa0800000000000000
+      internalID: -5807084745238522407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_a_40
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 9
+        width: 24
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 227d952c70bb0ef20800000000000000
+      internalID: 3449962956565632802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      school_a_0: -2150117406374592739
+      school_a_1: 6303804985420944286
+      school_a_10: 7135517762018488155
+      school_a_11: 5848367498010112246
+      school_a_12: -7960659903336284765
+      school_a_13: 9014972298911016824
+      school_a_14: -2166023203105771642
+      school_a_15: 6860650793691810386
+      school_a_16: 6434399364574106630
+      school_a_17: 6715284506691030768
+      school_a_18: 6584169946648364887
+      school_a_19: 7718953202917906762
+      school_a_2: -1967892198436371140
+      school_a_20: 4965701069596614539
+      school_a_21: -3049506912146106390
+      school_a_22: 2943680313942893251
+      school_a_23: -6927963318579344704
+      school_a_24: 3105140058255394978
+      school_a_25: -6028910493557191490
+      school_a_26: 6731162297517743327
+      school_a_27: 5407109496997993624
+      school_a_28: -6367838666465392920
+      school_a_29: 8832197169521535915
+      school_a_3: 4227985519870108171
+      school_a_30: 8848954365892639531
+      school_a_31: 710653037400355397
+      school_a_32: 2092029117518561823
+      school_a_33: -7809092771841267884
+      school_a_34: -3418432126174361059
+      school_a_35: 4377419970025286189
+      school_a_36: 2619762018975824714
+      school_a_37: 3622007080383629477
+      school_a_38: -6346314113067115674
+      school_a_39: -5807084745238522407
+      school_a_4: -2272278788426543733
+      school_a_40: 3449962956565632802
+      school_a_5: -836172116178417003
+      school_a_6: -2557976177172026924
+      school_a_7: 2729815014093677183
+      school_a_8: 4550132223612806981
+      school_a_9: -7610074775450358261
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

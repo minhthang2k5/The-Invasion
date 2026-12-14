@@ -27,6 +27,7 @@ namespace Invasion.Enemies
         {
             sound = GetComponent<AudioSource>();
             sound.spatialBlend = 0f;
+            gameObject.AddComponent<Invasion.Audio.AudioChannelVolume>(); // theo thanh Tiếng game
             base.Start();
             if (player != null) playerColliders = player.GetComponentsInChildren<Collider2D>();
         }
@@ -57,7 +58,7 @@ namespace Invasion.Enemies
                 case Mode.Charge:
                     timer = config.windupTime;
                     Play("Charge");
-                    if (config.attackSound != null) sound.PlayOneShot(config.attackSound, 0.7f);
+                    if (config.attackSound != null) sound.PlayOneShot(config.attackSound, 0.85f);
                     break;
                 case Mode.Fire: timer = config.recoverTime; Play("Fire"); break;
                 case Mode.Hurt: timer = config.hurtTime; Play("Hurt"); break;

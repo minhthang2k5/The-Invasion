@@ -202,7 +202,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Nh\u1EA1c"
+  m_text: "Nh\u1EA1c n\u1EC1n"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: aca17ccf477bc7948ac8d053413d1bee, type: 2}
   m_sharedMaterial: {fileID: -3101257015067277066, guid: aca17ccf477bc7948ac8d053413d1bee, type: 2}
@@ -7011,7 +7011,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Hi\u1EC7u \u1EE9ng"
+  m_text: "Ti\u1EBFng game"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: aca17ccf477bc7948ac8d053413d1bee, type: 2}
   m_sharedMaterial: {fileID: -3101257015067277066, guid: aca17ccf477bc7948ac8d053413d1bee, type: 2}

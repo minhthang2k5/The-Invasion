@@ -36,6 +36,7 @@ namespace Invasion.Enemies
         {
             base.Start();
             GetComponent<AudioSource>().spatialBlend = 0f;
+            gameObject.AddComponent<Invasion.Audio.AudioChannelVolume>(); // theo thanh Tiếng game
             if (player != null) playerColliders = player.GetComponentsInChildren<Collider2D>();
         }
 
@@ -55,7 +56,7 @@ namespace Invasion.Enemies
             float away = rb.position.x >= from ? 1f : -1f;
             push += away * (config.blockPush + amount * config.blockPushPerDamage) * PushDecay;
             SpriteBurst.Spawn(shieldFrames, hitPoint, 22f);
-            if (config.blockSound != null) GetComponent<AudioSource>().PlayOneShot(config.blockSound, 0.7f);
+            if (config.blockSound != null) GetComponent<AudioSource>().PlayOneShot(config.blockSound, 0.85f);
             if (mode == Mode.Attack) return; // đang ra đòn thì chỉ bị đẩy, không ngắt
             walk = 0f;                  // khựng lại ngay để lực đẩy thấy rõ
             bool alreadyGuarding = mode == Mode.Guard && !releasing;
@@ -86,7 +87,7 @@ namespace Invasion.Enemies
                     struck = false;
                     animator.speed = AttackSpeed;
                     Play("Attack");
-                    if (config.attackSound != null) GetComponent<AudioSource>().PlayOneShot(config.attackSound, 0.7f);
+                    if (config.attackSound != null) GetComponent<AudioSource>().PlayOneShot(config.attackSound, 0.85f);
                     break;
                 case Mode.Guard: timer = config.blockHoldTime; releasing = false; break;
                 case Mode.Hurt: timer = config.hurtTime; Play("Hurt"); break;
@@ -242,7 +243,7 @@ namespace Invasion.Enemies
                 struck = true;
                 if (player.IsInvulnerable) return; // dash lách qua được
                 player.TakeDamage(config.damage);
-                if (config.biteSound != null) GetComponent<AudioSource>().PlayOneShot(config.biteSound, 0.8f);
+                if (config.biteSound != null) GetComponent<AudioSource>().PlayOneShot(config.biteSound, 0.95f);
                 return;
             }
         }

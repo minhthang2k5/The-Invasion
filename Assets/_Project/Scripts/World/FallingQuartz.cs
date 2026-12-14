@@ -1,3 +1,4 @@
+using Invasion.Core;
 using Invasion.Data;
 using Invasion.Player;
 using UnityEngine;
@@ -130,7 +131,7 @@ namespace Invasion.World
             if (clip == null || view == null) return;
             float distance = Vector2.Distance(view.transform.position, transform.position);
             float near = 1f - Mathf.InverseLerp(5f, 13f, distance);
-            if (near > 0f) sound.PlayOneShot(clip, volume * near);
+            if (near > 0f) sound.PlayOneShot(clip, volume * near * Settings.Volume(AudioChannel.Sfx));
         }
 
         private void Spawn(Vector2 offset, Vector2 velocity, float life)

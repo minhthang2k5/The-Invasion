@@ -29,6 +29,7 @@
 | Tiếng súng cơ bản (B), tiếng dash (2), tiếng dao (1), tiếng trúng đòn (5), tiếng nạp đạn (2), tiếng đạn trúng (1), tiếng điện của sứa (1), tiếng cá đỏ cắn (1) | `Assets/_Project/Audio/SFX/` | Tổng hợp bằng script `Docs/gen_sfx.py` (Python + numpy), do AI Claude viết; không dùng mẫu âm ngoài | 2026-12-13 |
 | Khu 1: đá hang (10 mảnh, 80 px/unit), nước, tàu và cột lớp sau, rong, dây leo, san hô, bọt, tia nắng, cá, rương | `Assets/_Project/Art/Levels/Zone1/` | Dựng bằng `Docs/ArtPreview/zone1/export.py`, do AI Claude viết | 2026-12-14 |
 | Khu 2: đá hang, nước, 3 tượng bỏ hoang (nặn 3D), tảng đá nứt và mảnh vỡ, thạch anh phát sáng/rơi, bóng tối | `Assets/_Project/Art/Levels/Zone2/` | Dựng bằng `Docs/ArtPreview/zone2/export.py` (tượng: `statues.py`), do AI Claude viết | 2026-12-14 |
+| Nhạc nền menu và màn chơi (chủ đề "Tín hiệu cứu hộ" + tiếng cá voi, lặp 63 giây) | `Assets/_Project/Audio/Music/Resources/theme_cuu_ho.wav` | Nhạc tổng hợp bằng script (Python + numpy), do AI Claude viết; tiếng cá voi từ file tải ngoài `dragon-studio-haunting-whale-song-515260.mp3` (tên theo kiểu Pixabay – cần bổ sung link trang tải và giấy phép) | 2026-12-14 |
 
 ## Thêm súng / dao mới (không vẽ lại giáp)
 1. Vẽ 1 ảnh PNG vũ khí nằm ngang, quay sang phải, cùng tỉ lệ (PPU 180), chép vào `Assets/_Project/Art/Weapons/`.

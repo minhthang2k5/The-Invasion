@@ -12,9 +12,9 @@ namespace Invasion.Player
         [SerializeField] private AudioClip dashSound;
         [Tooltip("Bị đánh hoặc đâm gai. Cạn oxy trừ máu liên tục nên không phát.")]
         [SerializeField] private AudioClip hurtSound;
-        [SerializeField, Range(0f, 1f)] private float hurtVolume = 0.9f;
-        [SerializeField, Range(0f, 1f)] private float weaponVolume = 0.6f;
-        [SerializeField, Range(0f, 1f)] private float dashVolume = 0.85f;
+        [SerializeField, Range(0f, 1f)] private float hurtVolume = 1f;
+        [SerializeField, Range(0f, 1f)] private float weaponVolume = 0.75f;
+        [SerializeField, Range(0f, 1f)] private float dashVolume = 1f;
         [Tooltip("Đổi cao độ ngẫu nhiên để bắn liên tục không bị lặp đơn điệu.")]
         [SerializeField, Range(0f, 0.2f)] private float pitchJitter = 0.06f;
 

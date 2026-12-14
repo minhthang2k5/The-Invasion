@@ -352,8 +352,8 @@ namespace Invasion.EditorTools
             }
 
             var master = VolumeRow("Master", "Âm lượng tổng", 130f);
-            var music = VolumeRow("Music", "Nhạc", 215f);
-            var sfx = VolumeRow("Sfx", "Hiệu ứng", 300f);
+            var music = VolumeRow("Music", "Nhạc nền", 215f);
+            var sfx = VolumeRow("Sfx", "Tiếng game", 300f);
             var voice = VolumeRow("Voice", "Lồng tiếng", 385f);
 
             InventoryBuilder.Label(panel, "TextSizeLabel", font, "Cỡ chữ", new Vector2(56f, 480f), new Vector2(320f, 64f), 28f, Color.white);

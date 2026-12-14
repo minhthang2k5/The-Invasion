@@ -32,6 +32,7 @@ namespace Invasion.World
         {
             home = body.transform.localPosition;
             GetComponent<AudioSource>().spatialBlend = 0f;
+            gameObject.AddComponent<Invasion.Audio.AudioChannelVolume>(); // theo thanh Tiếng game
             if (GameProgress.HasFlag(id)) gameObject.SetActive(false);
         }
 
@@ -45,7 +46,7 @@ namespace Invasion.World
         {
             if (age >= 0f) return;
             jolt = 0.12f;
-            if (knockSound != null) GetComponent<AudioSource>().PlayOneShot(knockSound, 0.8f);
+            if (knockSound != null) GetComponent<AudioSource>().PlayOneShot(knockSound, 0.95f);
         }
 
         /// <summary>Kỹ năng cá mập: vỡ tung, mở đường.</summary>
@@ -57,7 +58,7 @@ namespace Invasion.World
             body.enabled = false;
             GameProgress.SetFlag(id);
             GameEvents.RaiseToast("Đường đã mở!");
-            if (breakSound != null) GetComponent<AudioSource>().PlayOneShot(breakSound, 0.95f);
+            if (breakSound != null) GetComponent<AudioSource>().PlayOneShot(breakSound, 1f);
 
             int count = pieces.Length + 30;
             debris = new SpriteRenderer[count];

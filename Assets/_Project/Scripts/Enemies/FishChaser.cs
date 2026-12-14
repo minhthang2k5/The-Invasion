@@ -130,7 +130,7 @@ namespace Invasion.Enemies
 
             player.TakeDamage(lunging ? config.damage : config.contactDamage);
             SpriteBurst.Spawn(biteEffect, point, 18f);
-            if (config.biteSound != null) GetComponent<AudioSource>().PlayOneShot(config.biteSound, 0.8f);
+            if (config.biteSound != null) GetComponent<AudioSource>().PlayOneShot(config.biteSound, 0.95f);
 
             Vector2 away = rb.position - (Vector2)player.transform.position;
             away = away.sqrMagnitude > 0.01f ? away.normalized : -lungeDirection;

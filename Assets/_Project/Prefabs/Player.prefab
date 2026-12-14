@@ -342,9 +342,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Invasion.Player.PlayerAudio
   dashSound: {fileID: 8300000, guid: cfee0a033abe36545ad58058dd8c5e4d, type: 3}
   hurtSound: {fileID: 8300000, guid: d633cc0cffa1f734caef6d60bf2b6ff0, type: 3}
-  hurtVolume: 0.9
-  weaponVolume: 0.6
-  dashVolume: 0.85
+  hurtVolume: 1
+  weaponVolume: 0.75
+  dashVolume: 1
   pitchJitter: 0.06
 --- !u!114 &3440104372282888058
 MonoBehaviour:

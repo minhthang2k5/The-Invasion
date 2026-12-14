@@ -74,7 +74,7 @@ namespace Invasion.World
 
         private void Play(AudioClip clip, float volume)
         {
-            if (clip != null && volume > 0f) sound.PlayOneShot(clip, volume * 0.8f);
+            if (clip != null && volume > 0f) sound.PlayOneShot(clip, volume * Settings.Volume(AudioChannel.Sfx));
         }
 
         // Trai mở lại: ở gần thì nghe rõ, xa dần thì nhỏ, ngoài màn hình xa thì im.

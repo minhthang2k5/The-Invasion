@@ -12,6 +12,8 @@ namespace Invasion.Data
         [Tooltip("Báo trước: miệng phun phồng lên, xì bọt.")]
         public float warnTime = 0.8f;
         public float fireTime = 1.2f;
+        [Tooltip("Phát lúc bắt đầu phun (có thể để trống).")]
+        public AudioClip fireSound;
 
         [Header("Trúng hơi nóng")]
         public float damage = 12f;

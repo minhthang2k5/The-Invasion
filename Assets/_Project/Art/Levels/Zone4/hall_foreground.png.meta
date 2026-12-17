@@ -1,0 +1,522 @@
+fileFormatVersion: 2
+guid: 4bfa5f24f413a534eb3fb2c8522c7ec0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3069704927359059556
+    second: hall_foreground_0
+  - first:
+      213: -271013568093984648
+    second: hall_foreground_1
+  - first:
+      213: -1140008751726363382
+    second: hall_foreground_2
+  - first:
+      213: -1420457925088996712
+    second: hall_foreground_3
+  - first:
+      213: 5778398574781078431
+    second: hall_foreground_4
+  - first:
+      213: -2210330919959486401
+    second: hall_foreground_5
+  - first:
+      213: -6929349328766192934
+    second: hall_foreground_6
+  - first:
+      213: -3568061622974927520
+    second: hall_foreground_7
+  - first:
+      213: 506572731654413843
+    second: hall_foreground_8
+  - first:
+      213: 570106972553315279
+    second: hall_foreground_9
+  - first:
+      213: 4249735532617772506
+    second: hall_foreground_10
+  - first:
+      213: 2080751948597547802
+    second: hall_foreground_11
+  - first:
+      213: 7811852649548301925
+    second: hall_foreground_12
+  - first:
+      213: 76731065445646961
+    second: hall_foreground_13
+  - first:
+      213: -4439055660323349709
+    second: hall_foreground_14
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.13170731}
+  spritePixelsToUnits: 90
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: hall_foreground_0
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 551
+        width: 56
+        height: 269
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c993f7fe1a73665d0800000000000000
+      internalID: -3069704927359059556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hall_foreground_1
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 0
+        width: 153
+        height: 820
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8786270889a2d3cf0800000000000000
+      internalID: -271013568093984648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hall_foreground_2
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 531
+        width: 57
+        height: 289
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0d73809410ed20f0800000000000000
+      internalID: -1140008751726363382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hall_foreground_3
+      rect:
+        serializedVersion: 2
+        x: 546
+        y: 383
+        width: 87
+        height: 437
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8929ea40b05894ce0800000000000000
+      internalID: -1420457925088996712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hall_foreground_4
+      rect:
+        serializedVersion: 2
+        x: 722
+        y: 470
+        width: 57
+        height: 350
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9b137473eef03050800000000000000
+      internalID: 5778398574781078431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hall_foreground_5
+      rect:
+        serializedVersion: 2
+        x: 887
+        y: 487
+        width: 56
+        height: 333
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f30a0c73db35351e0800000000000000
+      internalID: -2210330919959486401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hall_foreground_6
+      rect:
+        serializedVersion: 2
+        x: 973
+        y: 445
+        width: 55
+        height: 375
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad2bc4eaf7106df90800000000000000
+      internalID: -6929349328766192934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hall_foreground_7
+      rect:
+        serializedVersion: 2
+        x: 1100
+        y: 389
+        width: 63
+        height: 431
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06d20e9bbd2bb7ec0800000000000000
+      internalID: -3568061622974927520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hall_foreground_8
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 0
+        width: 121
+        height: 820
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31e192b2735b70700800000000000000
+      internalID: 506572731654413843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hall_foreground_9
+      rect:
+        serializedVersion: 2
+        x: 1648
+        y: 405
+        width: 75
+        height: 415
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc3830f554d69e700800000000000000
+      internalID: 570106972553315279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hall_foreground_10
+      rect:
+        serializedVersion: 2
+        x: 1723
+        y: 382
+        width: 86
+        height: 438
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adda90b63f71afa30800000000000000
+      internalID: 4249735532617772506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hall_foreground_11
+      rect:
+        serializedVersion: 2
+        x: 1824
+        y: 368
+        width: 56
+        height: 452
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a13dbd97fd050ec10800000000000000
+      internalID: 2080751948597547802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hall_foreground_12
+      rect:
+        serializedVersion: 2
+        x: 1945
+        y: 537
+        width: 53
+        height: 283
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56645068896496c60800000000000000
+      internalID: 7811852649548301925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hall_foreground_13
+      rect:
+        serializedVersion: 2
+        x: 2096
+        y: 474
+        width: 57
+        height: 346
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 172002b5f7a901100800000000000000
+      internalID: 76731065445646961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hall_foreground_14
+      rect:
+        serializedVersion: 2
+        x: 2156
+        y: 476
+        width: 89
+        height: 344
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33b5d34656e4562c0800000000000000
+      internalID: -4439055660323349709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      hall_foreground_0: -3069704927359059556
+      hall_foreground_1: -271013568093984648
+      hall_foreground_10: 4249735532617772506
+      hall_foreground_11: 2080751948597547802
+      hall_foreground_12: 7811852649548301925
+      hall_foreground_13: 76731065445646961
+      hall_foreground_14: -4439055660323349709
+      hall_foreground_2: -1140008751726363382
+      hall_foreground_3: -1420457925088996712
+      hall_foreground_4: 5778398574781078431
+      hall_foreground_5: -2210330919959486401
+      hall_foreground_6: -6929349328766192934
+      hall_foreground_7: -3568061622974927520
+      hall_foreground_8: 506572731654413843
+      hall_foreground_9: 570106972553315279
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

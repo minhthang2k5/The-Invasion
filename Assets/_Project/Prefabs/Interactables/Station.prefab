@@ -2720,6 +2720,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Invasion.World.StationDoor
   zone: {fileID: 8485550883565190652}
+  interiorPrefab: {fileID: 6528417965327861713, guid: b78981305ece74b47a4a26b9129df8c4, type: 3}
+  exitPoint: {fileID: 0}
+  stationName: "TR\u1EA0M AN TO\xC0N"
+  stationSubtitle: "C\u0103n c\u1EE9 nghi\xEAn c\u1EE9u d\u01B0\u1EDBi bi\u1EC3n"
 --- !u!1 &3861500483287692991
 GameObject:
   m_ObjectHideFlags: 0

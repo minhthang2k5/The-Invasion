@@ -316,6 +316,9 @@ namespace Invasion.Player
                 combat.Beams = gun != null ? gun.beams : 1;
                 combat.BeamSpread = gun != null ? gun.spreadAngle : 0f;
                 combat.BeamDamage = gun != null ? gun.damagePerBeam : 1f;
+                combat.ProjectileOverride = gun != null ? gun.projectileSprite : null;
+                combat.ImpactOverride = gun != null ? gun.impactSprite : null;
+                combat.MuzzleFlashOverride = gun != null ? gun.muzzleFlash : null;
             }
         }
 

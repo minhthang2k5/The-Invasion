@@ -45,8 +45,13 @@ namespace Invasion.Player
         }
 
         private PlayerGearLook gearLook;
+        private PlayerCombat combat;
 
-        private void Awake() => gearLook = GetComponent<PlayerGearLook>();
+        private void Awake()
+        {
+            gearLook = GetComponent<PlayerGearLook>();
+            combat = GetComponent<PlayerCombat>();
+        }
 
         private void LateUpdate() => Refresh();
 
@@ -81,7 +86,8 @@ namespace Invasion.Player
             MuzzlePosition = body.transform.TransformPoint(muzzle);
             if (pose.flash <= 0f) return;
             flash.enabled = true;
-            flash.sprite = poses.muzzleFlash;
+            // màu chớp theo bậc súng (PlayerEquipment -> PlayerCombat.MuzzleFlashOverride)
+            flash.sprite = combat != null && combat.MuzzleFlashOverride != null ? combat.MuzzleFlashOverride : poses.muzzleFlash;
             flash.flipX = left;
             flash.transform.localPosition = muzzle;
             flash.transform.localRotation = rotation;

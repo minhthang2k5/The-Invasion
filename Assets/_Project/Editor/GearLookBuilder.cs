@@ -9,7 +9,7 @@ namespace Invasion.EditorTools
 {
     /// <summary>
     /// MEC-08: ngoại hình theo trang bị. Import frame từng bộ giáp (Art/Characters/PlayerArmor/&lt;id&gt;/) và hình súng
-    /// từng bậc (Art/Weapons/weapon_gun_t2, _t3) – ảnh sinh bởi Docs/ArtPreview/gen_gear_looks.py – với đúng thiết lập
+    /// từng bậc (Art/Weapons/weapon_gun_t2, _t3 – vẽ trên súng cá mập trắng, cùng import với hình súng của GunBasic) – ảnh sinh bởi Docs/ArtPreview/gen_gear_looks.py – với đúng thiết lập
     /// import của frame gốc (cùng PPU, pivot), tạo bảng đổi sprite Data/Looks/Look_&lt;id&gt;.asset, gán vào EquipmentConfig
     /// và gắn PlayerGearLook vào Player.prefab. Chạy lại an toàn.
     /// </summary>
@@ -19,6 +19,10 @@ namespace Invasion.EditorTools
         private const string SwimArt = "Assets/_Project/Art/Characters/PlayerBasicSuit";
         private const string WalkArt = "Assets/_Project/Art/Characters/PlayerWalk";
         private const string WeaponArt = "Assets/_Project/Art/Weapons";
+        private const string IconArt = "Assets/_Project/Art/UI/Station";
+        private const string CombatArt = "Assets/_Project/Art/Combat";
+        private const string HudArt = "Assets/_Project/Art/UI";
+        private const string HudPrefabPath = "Assets/_Project/Prefabs/UI/StatusHUD.prefab";
         private const string LookDir = "Assets/_Project/Data/Looks";
         private const string EquipmentConfigPath = "Assets/_Project/Data/EquipmentConfig.asset";
         private const string PlayerPrefabPath = "Assets/_Project/Prefabs/Player.prefab";
@@ -62,13 +66,37 @@ namespace Invasion.EditorTools
                 string path = $"{WeaponArt}/weapon_gun_t{tier}.png";
                 if (File.Exists(path)) gunPaths[tier] = path;
             }
+            // Icon máy nâng cấp + đạn/tia nổ màu theo bậc (thiếu file thì bậc đó dùng hình mặc định).
+            var tierArt = new Dictionary<int, (string icon, string bullet, string impact, string flash)>();
+            for (int tier = 1; tier <= config.gunTiers.Length; tier++)
+            {
+                string Existing(string p) => File.Exists(p) ? p : null;
+                tierArt[tier] = (Existing($"{IconArt}/gun_icon_t{tier}.png"),
+                    tier > 1 ? Existing($"{CombatArt}/bullet_t{tier}.png") : null,
+                    tier > 1 ? Existing($"{CombatArt}/impact_t{tier}.png") : null,
+                    tier > 1 ? Existing($"{WeaponArt}/muzzle_flash_t{tier}.png") : null);
+            }
 
             AssetDatabase.StartAssetEditing();
             try
             {
                 foreach (var list in armorPairs.Values)
                     foreach (var (from, to) in list) CopyImport(from, to);
-                foreach (string path in gunPaths.Values) CopyImport($"{WeaponArt}/weapon_gun_basic.png", path);
+                // Súng bậc 2/3 vẽ chồng lên đúng hình súng cơ bản đang dùng (hiện là súng cá mập trắng) -> chép import của hình đó.
+                string baseGun = BaseGunPath();
+                foreach (string path in gunPaths.Values) CopyImport(baseGun, path);
+                foreach (var armor in config.armors)
+                {
+                    string p = HudHelmetPath(armor);
+                    if (p != null) CopyImport($"{HudArt}/hud_helmet.png", p);
+                }
+                foreach (var art in tierArt.Values)
+                {
+                    if (art.icon != null) CopyImport($"{IconArt}/gun_beams.png", art.icon);
+                    if (art.bullet != null) CopyImport($"{CombatArt}/bullet_basic.png", art.bullet);
+                    if (art.impact != null) CopyImport($"{CombatArt}/impact_basic.png", art.impact);
+                    if (art.flash != null) CopyImport($"{WeaponArt}/muzzle_flash.png", art.flash);
+                }
             }
             finally
             {
@@ -104,8 +132,23 @@ namespace Invasion.EditorTools
                 EditorUtility.SetDirty(set);
                 armor.look = set;
             }
+            foreach (var armor in config.armors)
+            {
+                if (armor == null) continue;
+                string p = HudHelmetPath(armor);
+                armor.hudPortrait = p != null ? AssetDatabase.LoadAssetAtPath<Sprite>(p) : null;
+            }
+            AddHudPortrait();
             for (int tier = 1; tier <= config.gunTiers.Length; tier++)
-                config.gunTiers[tier - 1].sprite = gunPaths.TryGetValue(tier, out string p) ? AssetDatabase.LoadAssetAtPath<Sprite>(p) : null;
+            {
+                var t = config.gunTiers[tier - 1];
+                t.sprite = gunPaths.TryGetValue(tier, out string p) ? AssetDatabase.LoadAssetAtPath<Sprite>(p) : null;
+                var art = tierArt[tier];
+                t.icon = art.icon != null ? AssetDatabase.LoadAssetAtPath<Sprite>(art.icon) : null;
+                t.projectileSprite = art.bullet != null ? AssetDatabase.LoadAssetAtPath<Sprite>(art.bullet) : null;
+                t.impactSprite = art.impact != null ? AssetDatabase.LoadAssetAtPath<Sprite>(art.impact) : null;
+                t.muzzleFlash = art.flash != null ? AssetDatabase.LoadAssetAtPath<Sprite>(art.flash) : null;
+            }
             EditorUtility.SetDirty(config);
 
             // 3. PlayerGearLook trên Player.prefab, dùng chung renderer với PlayerWeaponVisual.
@@ -140,6 +183,52 @@ namespace Invasion.EditorTools
             foreach (string path in new[] { $"{SwimArt}/player_basic_{rest}.png", $"{WalkArt}/player_{rest}.png" })
                 if (File.Exists(path)) return path;
             return null;
+        }
+
+        /// <summary>Đường dẫn hình súng cơ bản đang gán trong GunBasic (A đổi sang súng cá mập trắng); thiếu thì về súng cũ.</summary>
+        private static string BaseGunPath()
+        {
+            var gun = AssetDatabase.LoadAssetAtPath<WeaponConfig>("Assets/_Project/Data/Weapons/GunBasic.asset");
+            string path = gun != null && gun.sprite != null ? AssetDatabase.GetAssetPath(gun.sprite) : null;
+            return string.IsNullOrEmpty(path) ? $"{WeaponArt}/weapon_gun_basic.png" : path;
+        }
+
+        private static string HudHelmetPath(EquipmentConfig.Armor armor)
+        {
+            if (armor == null || string.IsNullOrEmpty(armor.id)) return null;
+            string p = $"{HudArt}/hud_helmet_{armor.id}.png";
+            return File.Exists(p) ? p : null;
+        }
+
+        /// <summary>Gắn HudArmorPortrait lên Image "Helmet" của StatusHUD.prefab (chỉ thêm component, không sửa gì khác).</summary>
+        private static void AddHudPortrait()
+        {
+            if (!File.Exists(HudPrefabPath))
+            {
+                Debug.LogWarning("[GearLookBuilder] Không thấy StatusHUD.prefab – mũ HUD sẽ không đổi theo giáp.");
+                return;
+            }
+            var root = PrefabUtility.LoadPrefabContents(HudPrefabPath);
+            try
+            {
+                Transform helmet = null;
+                foreach (var t in root.GetComponentsInChildren<Transform>(true))
+                    if (t.name == "Helmet") { helmet = t; break; }
+                if (helmet == null || helmet.GetComponent<UnityEngine.UI.Image>() == null)
+                {
+                    Debug.LogWarning("[GearLookBuilder] StatusHUD.prefab không có Image \"Helmet\".");
+                    return;
+                }
+                if (helmet.GetComponent<Invasion.UI.HudArmorPortrait>() == null)
+                {
+                    helmet.gameObject.AddComponent<Invasion.UI.HudArmorPortrait>();
+                    PrefabUtility.SaveAsPrefabAsset(root, HudPrefabPath);
+                }
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(root);
+            }
         }
 
         private static void CopyImport(string fromPath, string toPath)

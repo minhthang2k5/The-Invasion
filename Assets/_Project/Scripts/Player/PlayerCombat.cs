@@ -76,6 +76,12 @@ namespace Invasion.Player
         public float BeamSpread { get; set; } = 10f;
         /// <summary>Tỉ lệ sát thương mỗi tia khi bắn nhiều tia.</summary>
         public float BeamDamage { get; set; } = 1f;
+        /// <summary>Hình đạn theo bậc súng (null = hình của WeaponConfig).</summary>
+        public Sprite ProjectileOverride { get; set; }
+        /// <summary>Hình tia nổ theo bậc súng (null = hình của WeaponConfig).</summary>
+        public Sprite ImpactOverride { get; set; }
+        /// <summary>Hình chớp đầu nòng theo bậc súng (null = hình của HandPoseSet). PlayerWeaponVisual đọc.</summary>
+        public Sprite MuzzleFlashOverride { get; set; }
         /// <summary>Súng đang trang bị (kỹ năng thuộc về súng này).</summary>
         public WeaponConfig Gun => weapons.Gun;
         public bool HasSkill => weapons.Gun != null && weapons.Gun.skillCooldown > 0f;
@@ -225,7 +231,8 @@ namespace Invasion.Player
             for (int i = 0; i < beams; i++) // các tia xòe đều quanh hướng ngắm
             {
                 float angle = (i - (beams - 1) * 0.5f) * BeamSpread;
-                Bullet.Fire(gun, transform, muzzle, Quaternion.Euler(0f, 0f, angle) * direction, damage);
+                Bullet.Fire(gun, transform, muzzle, Quaternion.Euler(0f, 0f, angle) * direction, damage,
+                    ProjectileOverride, ImpactOverride);
             }
             lastShotFrame = Time.frameCount;
             LastWeapon = gun;

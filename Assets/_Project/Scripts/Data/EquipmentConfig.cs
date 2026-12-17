@@ -49,6 +49,8 @@ namespace Invasion.Data
             public Color accent = Color.white;
             [Tooltip("Ngoại hình khi mặc (frame bơi + đi bộ). Để trống = hình giáp cơ bản. Menu Invasion/B/8 tự gán.")]
             public SpriteSwapSet look;
+            [Tooltip("Mũ trong đồng hồ máu HUD khi mặc giáp này. Để trống = hud_helmet gốc. Menu Invasion/B/8 tự gán.")]
+            public Sprite hudPortrait;
             public ArmorTier[] tiers = new ArmorTier[0];
 
             public int MaxTier => tiers.Length;
@@ -62,6 +64,14 @@ namespace Invasion.Data
             public ItemCost[] cost = new ItemCost[0];
             [Tooltip("Hình súng ở bậc này (cùng pivot với súng gốc). Để trống = hình súng gốc. Menu Invasion/B/8 tự gán.")]
             public Sprite sprite;
+            [Tooltip("Icon ở máy nâng cấp khi súng đang ở bậc này. Để trống = gunIcon. Menu Invasion/B/8 tự gán.")]
+            public Sprite icon;
+            [Tooltip("Hình viên đạn ở bậc này (màu theo đèn súng). Để trống = projectileSprite của WeaponConfig.")]
+            public Sprite projectileSprite;
+            [Tooltip("Hình tia nổ khi trúng ở bậc này. Để trống = impactSprite của WeaponConfig.")]
+            public Sprite impactSprite;
+            [Tooltip("Hình chớp đầu nòng ở bậc này. Để trống = muzzleFlash của HandPoseSet.")]
+            public Sprite muzzleFlash;
             [Min(1)] public int beams = 1;
             [Tooltip("Góc giữa hai tia cạnh nhau (độ).")]
             public float spreadAngle = 10f;

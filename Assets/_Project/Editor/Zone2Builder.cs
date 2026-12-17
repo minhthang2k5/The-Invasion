@@ -22,6 +22,7 @@ namespace Invasion.EditorTools
     {
         private const string Dir = "Assets/_Project/Art/Levels/Zone2";
         private const string Zone1Dir = "Assets/_Project/Art/Levels/Zone1";
+        private const string Zone3Dir = "Assets/_Project/Art/Levels/Zone3";
         private const string ScenePath = "Assets/_Project/Scenes/Base1.unity";
         private const string Prefabs = "Assets/_Project/Prefabs";
         private const string UnlitMaterial = "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Unlit-Default.mat";
@@ -77,6 +78,7 @@ namespace Invasion.EditorTools
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
             Debug.Log("[Zone2Builder] Xong. Mở Base1 và bấm Play.");
+            if (File.Exists(Zone3Dir + "/zone3.json")) Zone3Builder.Build(); // Khu 3 nối sau Khu 2
         }
 
         private static void Terrain(Transform zone, Transform khu1, Layout layout)
@@ -259,7 +261,7 @@ namespace Invasion.EditorTools
             Hint(zone, p.hintRock, new Vector2(1.5f, 6f), "Đá chặn lối! Súng không phá được. Bấm Q");
             Hint(zone, p.hintDark, new Vector2(4f, 2f), "Phía dưới tối đen, bám theo ánh thạch anh");
             Hint(zone, p.hintChest, new Vector2(2f, 4f), "Coi chừng thạch anh rơi trên đầu");
-            Hint(zone, p.exit, new Vector2(1.5f, 7f), "Hết Khu 2. Khu 3 đang được dựng");
+            Hint(zone, p.exit, new Vector2(1.5f, 7f), "Lối ra bên phải dẫn xuống lâu đài người cá");
         }
 
         private static void QuartzCave(Transform zone, Layout layout)

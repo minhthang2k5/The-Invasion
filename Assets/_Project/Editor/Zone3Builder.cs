@@ -33,7 +33,8 @@ namespace Invasion.EditorTools
         [Serializable] private class Decor { public string kind, sprite; public float x, y, ppu, px, py; public int order; public bool flip; }
         [Serializable] private class Glow { public string sprite, halo; public float x, y, radius, r, g, b; }
         [Serializable] private class Bounds2 { public float x0, y0, x1, y1; }
-        [Serializable] private class Placed { public string sprite; public float x, y, ppu, px, py, h; public int order; public bool flip; }
+        [Serializable] private class GateBars { public float dx, dy, w, h; }
+        [Serializable] private class Placed { public string sprite; public float x, y, ppu, px, py, h; public int order; public bool flip; public GateBars bars; }
         [Serializable] private class Lamp { public float x, y; }
         [Serializable] private class Room { public float x, y, w, h; }
         [Serializable] private class Anemone { public int variant; public float x, y, scale, phase; public bool flip; }
@@ -94,6 +95,8 @@ namespace Invasion.EditorTools
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
             Debug.Log("[Zone3Builder] Xong. Mở Base1 và bấm Play.");
+            // Khu 4 (trong lâu đài) nối sau Khu 3.
+            if (File.Exists("Assets/_Project/Art/Levels/Zone4/zone4.json")) Zone4Builder.Build();
         }
 
         private static void Terrain(Transform zone, Layout layout)
@@ -124,6 +127,17 @@ namespace Invasion.EditorTools
             Placed c = layout.castle;
             var castle = Sprite(castleGroup, "CastleBody", Import(Dir + "/castle", c.ppu, new Vector2(c.px, c.py), 8192, true), new Vector2(c.x, c.y), c.order);
             castle.color = new Color(0.8f, 0.9f, 0.93f);
+            // Song sắt cổng: sprite riêng, cắt trong vòm cổng bằng SpriteMask để kéo lên khuất vào tường (script CastleGate).
+            if (c.bars != null && File.Exists(Dir + "/gate_bars.png"))
+            {
+                Vector2 at = new Vector2(c.x + c.bars.dx, c.y + c.bars.dy);
+                var maskObject = new GameObject("GateMask");
+                maskObject.transform.SetParent(castleGroup, false);
+                maskObject.transform.position = at;
+                maskObject.AddComponent<SpriteMask>().sprite = Import(Dir + "/gate_mask", c.ppu, Center, 4096);
+                var gateBars = Sprite(castleGroup, "GateBars", Import(Dir + "/gate_bars", c.ppu, Center, 4096), at, c.order + 2);
+                gateBars.maskInteraction = SpriteMaskInteraction.VisibleInsideMask;
+            }
             var lights = Group(castleGroup, "Lights");
             foreach (CastleGlow g in layout.castleGlows)
             {
@@ -304,7 +318,7 @@ namespace Invasion.EditorTools
             Hint(zone, p.hintCave, new Vector2(4f, 4f), "Hang uốn lượn xuống sâu, bám theo ánh tinh thể");
             Hint(zone, p.hintShelf, new Vector2(6f, 3f), "Bơi xuống theo các bậc đá ven vách");
             Hint(zone, p.hintPlaza, new Vector2(3f, 6f), "Đại lộ tượng dẫn tới lâu đài người cá");
-            Hint(zone, p.hintDoor, new Vector2(5f, 6f), "Cổng lâu đài người cá đóng kín. Khu 4 đang được dựng");
+            Hint(zone, p.hintDoor, new Vector2(5f, 6f), "Bước vào cổng để vào bên trong lâu đài người cá");
         }
 
         private static void Camera(Layout layout)

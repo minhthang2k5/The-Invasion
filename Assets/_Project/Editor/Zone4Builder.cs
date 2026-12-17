@@ -18,7 +18,7 @@ namespace Invasion.EditorTools
     /// rồi hai người cá lính canh trước cửa đại sảnh boss (đại sảnh làm sau). Ảnh do Docs/ArtPreview/zone4/export.py xuất.
     /// Nằm ngang ở x 300..420 (cách xa Khu 3). Vào bằng cổng lâu đài ở Khu 3, ra bằng mép trái. Chạy lại an toàn.
     /// </summary>
-    public static class Zone4Builder
+    public static partial class Zone4Builder
     {
         private const string Dir = "Assets/_Project/Art/Levels/Zone4";
         private const string Zone1Dir = "Assets/_Project/Art/Levels/Zone1";
@@ -61,17 +61,22 @@ namespace Invasion.EditorTools
             }
             var z3 = JsonUtility.FromJson<Zone3Info>(File.ReadAllText(Zone3Dir + "/zone3.json"));
             foreach (var root in scene.GetRootGameObjects())
-                if (root.name == "Khu4") Object.DestroyImmediate(root);
-            var old = khu3.transform.Find("Transition_Khu3_Khu4");
-            if (old != null) Object.DestroyImmediate(old.gameObject);
+                if (root.name == "Khu4" || root.name == "Khu4_Boss") Object.DestroyImmediate(root);
+            foreach (string stale in new[] { "Transition_Khu3_Khu4", "CastleGate" })
+            {
+                Transform old;
+                while ((old = khu3.transform.Find(stale)) != null) Object.DestroyImmediate(old.gameObject);
+            }
             var zone = new GameObject("Khu4").transform;
 
             Walls(zone);
             Background(zone);
+            LimitBackground(zone, X0 - 30f, X0 + Length + 20f);
             Traps(zone);
             Creatures(zone);
             PlacePoints(zone, khu3.transform, z3);
             Camera(z3);
+            BossHall(z3);
 
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
@@ -87,6 +92,17 @@ namespace Invasion.EditorTools
             Box(walls, new Vector2(X0 + Length * 0.5f, CeilY + 1.5f), new Vector2(Length + 16f, 3f));
             Box(walls, new Vector2(X0 - 4f, FloorY + Height * 0.5f), new Vector2(2f, Height + 8f));      // mặt trong x = X0 - 3
             Box(walls, new Vector2(X0 + Length + 1f, FloorY + Height * 0.5f), new Vector2(2f, Height + 8f)); // mặt trong x = X0 + Length
+        }
+
+        // Nền chỉ hiện khi camera ở trong khu này (nền parallax bám camera nên sẽ lộ ra khu khác).
+        private static void LimitBackground(Transform zone, float minX, float maxX)
+        {
+            var limit = zone.gameObject.AddComponent<BackgroundZone>();
+            var so = new SerializedObject(limit);
+            so.FindProperty("background").objectReferenceValue = zone.Find("Background");
+            so.FindProperty("minX").floatValue = minX;
+            so.FindProperty("maxX").floatValue = maxX;
+            so.ApplyModifiedPropertiesWithoutUndo();
         }
 
         private static void Box(GameObject go, Vector2 center, Vector2 size)
@@ -337,7 +353,7 @@ namespace Invasion.EditorTools
             Hint(zone, new Vector2(X0 + 38f, FloorY + 4f), new Vector2(3f, 8f), "Lỗ thông hơi dưới sàn: hơi nóng sắp phun lên tận trần");
             Hint(zone, new Vector2(X0 + 60f, FloorY + 4f), new Vector2(3f, 8f), "Xích đèn chùm đang rung: tránh khỏi vòng đỏ dưới sàn");
             Hint(zone, new Vector2(X0 + 86f, FloorY + 4f), new Vector2(3f, 8f), "Người cá lính canh phía trước, chúng đuổi rất nhanh");
-            Hint(zone, new Vector2(X0 + 112f, FloorY + 4f), new Vector2(3f, 8f), "Cửa đại sảnh đóng kín. Đại sảnh boss đang được dựng");
+            Hint(zone, new Vector2(X0 + 112f, FloorY + 4f), new Vector2(3f, 8f), "Cửa đại sảnh boss: bước vào để gặp Vua người cá");
         }
 
         // Nhấn E gần cổng: song sắt kéo lên, cổng mở rồi mới bơi vào được (lối sang Khu 4 bật sau khi mở).

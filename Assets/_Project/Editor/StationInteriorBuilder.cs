@@ -797,11 +797,11 @@ namespace Invasion.EditorTools
             var row = InventoryBuilder.Place(new GameObject("RowTemplate", typeof(RectTransform)), parent, Vector2.zero, new Vector2(1384f, 142f));
             InventoryBuilder.Sliced(row.gameObject.AddComponent<Image>(), Ui("inv_slot"));
 
-            var glow = InventoryBuilder.Place(new GameObject("Glow", typeof(RectTransform)), row, new Vector2(14f, 6f), new Vector2(130f, 130f))
+            var glow = InventoryBuilder.Place(new GameObject("Glow", typeof(RectTransform)), row, new Vector2(4f, 1f), new Vector2(140f, 140f))
                 .gameObject.AddComponent<Image>();
             glow.sprite = Ui("inv_glow");
             glow.raycastTarget = false;
-            var icon = InventoryBuilder.Place(new GameObject("Icon", typeof(RectTransform)), row, new Vector2(26f, 18f), new Vector2(106f, 106f))
+            var icon = InventoryBuilder.Place(new GameObject("Icon", typeof(RectTransform)), row, new Vector2(8f, 5f), new Vector2(132f, 132f))
                 .gameObject.AddComponent<Image>();
             icon.preserveAspect = true;
             icon.raycastTarget = false;
@@ -811,10 +811,14 @@ namespace Invasion.EditorTools
             badge.richText = true;
             var level = InventoryBuilder.Label(row, "Level", font, "", new Vector2(160f, 54f), new Vector2(130f, 30f), 21f, Accent);
             var levelFill = InventoryBuilder.Bar(row, "LevelBar", new Vector2(292f, 63f), new Vector2(240f, 12f), Gold);
-            var effect = InventoryBuilder.Label(row, "Effect", font, "", new Vector2(160f, 92f), new Vector2(530f, 36f), 21f, Gold);
+            // Hiệu ứng "hiện tại" và "» kế tiếp" nằm 2 dòng, co chữ và cắt "…" để không bao giờ tràn sang ô chi phí.
+            var effect = InventoryBuilder.Label(row, "Effect", font, "", new Vector2(160f, 84f), new Vector2(530f, 54f), 21f, Gold,
+                TextAlignmentOptions.Left);
             effect.enableAutoSizing = true;
-            effect.fontSizeMin = 15f;
-            effect.fontSizeMax = 21f;
+            effect.fontSizeMin = 13f;
+            effect.fontSizeMax = 20f;
+            effect.textWrappingMode = TextWrappingModes.Normal;
+            effect.overflowMode = TextOverflowModes.Ellipsis;
             var desc = InventoryBuilder.Label(row, "Description", font, "", new Vector2(706f, 10f), new Vector2(440f, 76f), 18f,
                 new Color(0.86f, 0.9f, 0.95f), TextAlignmentOptions.TopLeft);
             desc.fontStyle = FontStyles.Normal;

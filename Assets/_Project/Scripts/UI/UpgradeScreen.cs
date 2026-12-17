@@ -247,13 +247,16 @@ namespace Invasion.UI
 
             string effect = tier == 0 ? $"Bậc 1: {ArmorEffect(armor.Tier(1))}"
                 : max ? ArmorEffect(armor.Tier(tier))
-                : $"{ArmorEffect(armor.Tier(tier))}  »  {ArmorEffect(armor.Tier(tier + 1))}";
+                : $"{ArmorEffect(armor.Tier(tier))}{Next}{ArmorEffect(armor.Tier(tier + 1))}";
             var costs = max ? null : Costs(armor.tiers[tier].cost);
             row.ShowBody(effect, armor.description, costs);
             bool ready = !max && Affordable(costs);
             row.ShowButtons(max ? "Tối đa" : tier == 0 ? "Chế tạo" : "Nâng cấp", ready,
                 tier == 0 ? null : worn ? "Đang mặc" : "Mặc", tier > 0 && !worn);
         }
+
+        // hiệu ứng bậc kế tiếp xuống dòng riêng để dòng không dài tràn sang ô chi phí
+        private const string Next = "\n» ";
 
         private static string ArmorEffect(EquipmentConfig.ArmorTier t)
         {
@@ -277,8 +280,10 @@ namespace Invasion.UI
             int maxTier = config.gunTiers.Length;
             bool max = tier >= maxTier;
             row.Bind(() => Upgraded(equipment.TryUpgradeGun()), null);
-            row.ShowHeader(config.gunIcon, new Color(0.45f, 0.85f, 1f), config.gunDisplayName, "", "Bậc", tier, maxTier);
-            string effect = max ? GunEffect(config.GetGunTier(tier)) : $"{GunEffect(config.GetGunTier(tier))}  »  {GunEffect(config.GetGunTier(tier + 1))}";
+            var current = config.GetGunTier(tier);
+            var icon = current != null && current.icon != null ? current.icon : config.gunIcon; // hình súng đúng bậc đang có
+            row.ShowHeader(icon, new Color(0.45f, 0.85f, 1f), config.gunDisplayName, "", "Bậc", tier, maxTier);
+            string effect = max ? GunEffect(config.GetGunTier(tier)) : $"{GunEffect(config.GetGunTier(tier))}{Next}{GunEffect(config.GetGunTier(tier + 1))}";
             var costs = max ? null : Costs(config.gunTiers[tier].cost);
             row.ShowBody(effect, config.gunDescription, costs);
             row.ShowButtons(max ? "Tối đa" : "Nâng cấp", !max && Affordable(costs), null, false);
@@ -299,7 +304,7 @@ namespace Invasion.UI
                 gem.displayName, "", "Cấp", level, gem.MaxLevel);
             string effect = max ? gem.Effect(level)
                 : level == 0 ? $"Cấp 1: {gem.Effect(1)}"
-                : $"{gem.Effect(level)}  »  {gem.Effect(level + 1)}";
+                : $"{gem.Effect(level)}{Next}{gem.Effect(level + 1)}";
             var costs = max ? null : Costs(equipment.GemCost(gem, level + 1));
             row.ShowBody(effect, gem.description, costs);
             row.ShowButtons(max ? "Tối đa" : "Gắn đá", !max && Affordable(costs), null, false);

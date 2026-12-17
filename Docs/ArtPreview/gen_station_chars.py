@@ -707,18 +707,18 @@ def save(im, folder, name):
 
 
 # ---------------------------------------------------------------- icon máy nâng cấp
-def icon_from(im, glow, size=256):
+def icon_from(im, glow, size=256, fill=0.96):
     box = im.getbbox()
     crop = im.crop(box)
-    s = (size*0.84)/max(crop.size)
+    s = (size*fill)/max(crop.size)
     crop = crop.resize((max(1, int(crop.width*s)), max(1, int(crop.height*s))), Image.LANCZOS)
     out = Image.new('RGBA', (size, size), (0, 0, 0, 0))
     # quầng sáng nền
     from PIL import ImageDraw, ImageFilter
     halo = Image.new('L', (size, size), 0)
-    ImageDraw.Draw(halo).ellipse([size*.16, size*.16, size*.84, size*.84], fill=110)
+    ImageDraw.Draw(halo).ellipse([size*.2, size*.2, size*.8, size*.8], fill=80)
     layer = Image.new('RGBA', (size, size), glow + (0,))
-    layer.putalpha(halo.filter(ImageFilter.GaussianBlur(size*.09)))
+    layer.putalpha(halo.filter(ImageFilter.GaussianBlur(size*.1)))
     out.alpha_composite(layer)
     out.alpha_composite(crop, ((size - crop.width)//2, (size - crop.height)//2))
     return out
@@ -726,21 +726,28 @@ def icon_from(im, glow, size=256):
 ARMOR_ICONS = {'armor_basic': 'player', 'armor_oxygen': 'scientist', 'armor_dash': 'engineer'}
 
 def armor_icons():
+    import gear_details                      # chi tiết riêng từng giáp (bình khí / động cơ đẩy...)
     for name, pal in ARMOR_ICONS.items():
         pp = PALETTES.get(pal) or ICON_PALETTES[pal]
         use(pp)
-        im = render(stand_pose(0))
-        save(icon_from(im, pp['BLUE']), OUT_UI, name)
+        with gear_details.Gear(name):
+            _armor_icon(name, pp)
+    _gun_icon()
+
+
+def _armor_icon(name, pp):
+    # nhìn ngang (giống nhân vật trong game), cắt nửa thân trên cho to, rõ
+    im = render(stand_pose(0))
+    l, t, r, b = im.getbbox()
+    im = im.crop((l, t, r, t + int((b - t)*0.72)))   # tới ngang đùi: đủ mũ, vây, tay, bình khí
+    save(icon_from(im, pp['BLUE']), OUT_UI, name)
+
+
+def _gun_icon():
     use(BASE)
-    # súng nhiều tia: chính khẩu súng của nhân vật + 3 tia sáng
-    gs.img = gs.blank()
-    for a in (-9, 0, 9):
-        end = gs.pt((1500, 570), a, 330)
-        gs.halo([(1500, 570), end], 60, 150)
-        gs.stroke([(1500, 570), end], gs.BLUE, 16)
-        gs.stroke([(1500, 570), end], gs.BLUE_L, 6)
-    gs.rifle()
-    save(icon_from(gs.done(), gs.BLUE), OUT_UI, 'gun_beams')
+    # icon chung của dòng súng (khi chưa có bậc): súng cá mập trắng bậc 1 – đúng súng đang dùng trong game
+    import shark_tiers
+    save(shark_tiers.icon(1), OUT_UI, 'gun_beams')
 
 
 def main():

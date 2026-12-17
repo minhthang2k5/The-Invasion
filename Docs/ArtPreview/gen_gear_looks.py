@@ -4,7 +4,12 @@ Giáp cơ bản dùng luôn frame gốc (PlayerBasicSuit, PlayerWalk) nên khôn
 
 Chạy:  python Docs/ArtPreview/gen_gear_looks.py            (cần Pillow; ~5-8 phút)
 Ra:    Assets/_Project/Art/Characters/PlayerArmor/<id giáp>/<id giáp>_<tên frame>.png
-       Assets/_Project/Art/Weapons/weapon_gun_t2.png, weapon_gun_t3.png (cùng khung cắt với weapon_gun_basic -> cùng pivot)
+       Assets/_Project/Art/Weapons/weapon_gun_t2.png, weapon_gun_t3.png (súng cá mập bậc 2/3, cùng khung với weapon_gun_shark -> cùng pivot)
+       Assets/_Project/Art/UI/Station/gun_icon_t1..t3.png (icon máy nâng cấp theo bậc)
+       Assets/_Project/Art/Combat/bullet_t2/t3, impact_t2/t3.png (đạn màu theo bậc)
+       Assets/_Project/Art/Weapons/muzzle_flash_t2/t3.png (chớp đầu nòng màu theo bậc)
+       Assets/_Project/Art/UI/hud_helmet_<id giáp>.png (mũ ở đồng hồ máu HUD)
+       Chỉ súng:  python Docs/ArtPreview/gen_gear_looks.py guns   ·   chỉ mũ HUD:  ... hud
 Sau đó trong Unity chạy menu Invasion/B/8. Ngoại hình giáp & súng."""
 import os, sys
 from PIL import Image
@@ -14,6 +19,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gen_suit as gs
 FIN_LEG = gs.leg                       # chân vịt khi bơi (gen_station_chars đổi gs.leg thành giày khi import)
 import gen_station_chars as sc
+import gear_details
 BOOT_LEG = gs.leg
 
 ART = sc.ART
@@ -38,6 +44,11 @@ def save(im, folder, name):
 
 
 def armor_frames(armor_id, pal):
+    with gear_details.Gear(armor_id):          # chi tiết riêng của giáp (bình khí / động cơ đẩy...), không chỉ đổi màu
+        return _armor_frames(armor_id, pal)
+
+
+def _armor_frames(armor_id, pal):
     out = os.path.join(OUT_ARMOR, armor_id)
     use(pal)
     shown = []
@@ -75,42 +86,65 @@ def armor_frames(armor_id, pal):
 
 
 # ---------------------------------------------------------------- súng theo bậc
-GUN_GLOW = {2: ((60, 240, 190), (210, 255, 240)), 3: ((190, 110, 255), (240, 222, 255))}
-
-
-def rifle_tier(t):
-    """Bậc 2: thêm 1 nòng phụ dưới nòng chính, đèn xanh ngọc. Bậc 3: 2 nòng phụ + khối tụ năng lượng, đèn tím."""
-    def draw():
-        glow, glow_l = GUN_GLOW[t]
-        gs.BLUE, gs.BLUE_L = glow, glow_l
-        gs.halo.__defaults__ = (glow,)
-        for k in range(t - 1):
-            y, x0, x1 = 598 + k*32, 1240 + k*30, 1486 - k*12
-            gs.shape([(x0, y), (x1, y), (x1 + 14, y + 14), (x1, y + 28), (x0, y + 28)], gs.STEEL, shade=12)
-            gs.shape([(x1 - 40, y - 2), (x1 + 2, y - 2), (x1 + 14, y + 14), (x1 + 2, y + 30), (x1 - 40, y + 30)], gs.DARK, shade=8)
-            gs.glow_line([(x0 + 30, y + 14), (x1 - 52, y + 14)], 8)
-            gs.shape([(x0 + 60, y - 6), (x0 + 92, y - 6), (x0 + 92, y + 34), (x0 + 60, y + 34)], gs.DARK, line=7, shade=6)
-        gs.rifle()
-        if t >= 3:
-            gs.shape([(1252, 510), (1340, 510), (1356, 532), (1246, 532)], gs.DARK, line=7, shade=8)
-            gs.glow_line([(1266, 521), (1334, 521)], 9)
-    return draw
+# Súng cơ bản trong game là súng cá mập trắng (weapon_gun_shark.png, GunBasic.sprite) -> bậc 2/3 vẽ chồng lên chính hình đó
+# (shark_tiers.py), cùng khung nên cùng pivot tay cầm và đầu nòng.
+import shark_tiers
 
 
 def guns():
-    basic, _ = gs.weapon_image(gs.rifle, gs.GRIP)
-    gs.img = gs.blank(); gs.rifle(); full = gs.done()
-    l, t, r, b = full.getbbox()
-    box = (l - 3, t - 3, r + 3, b + 3)                       # đúng khung cắt của weapon_image -> cùng pivot
-    out = [basic]
+    out = [shark_tiers.tier_image(1)]
     for tier in (2, 3):
+        out.append(save(shark_tiers.tier_image(tier), OUT_WEAPON, f'weapon_gun_t{tier}'))
+    return out
+
+
+OUT_COMBAT = os.path.join(ART, 'Combat')
+OUT_UI = sc.OUT_UI
+BULLET_HUE = {2: 163, 3: 273}            # độ màu của đạn/tia theo bậc: 2 xanh ngọc, 3 tím (khớp đèn trên súng)
+
+
+def recolor(im, hue):
+    """Đổi sắc (giữ độ sáng, độ bão hòa, alpha) – đạn/tia nổ gốc màu xanh dương -> màu của bậc súng."""
+    im = im.convert('RGBA')
+    a = im.getchannel('A')
+    h, s_, v = im.convert('RGB').convert('HSV').split()
+    h = h.point(lambda _: int(hue / 360 * 255))
+    out = Image.merge('HSV', (h, s_, v)).convert('RGB').convert('RGBA')
+    out.putalpha(a)
+    return out
+
+
+def gun_icon(tier):
+    """Icon máy nâng cấp cho từng bậc: súng cá mập bậc đó + số tia = số tia bậc đó, cùng màu đèn."""
+    return save(shark_tiers.icon(tier), OUT_UI, f'gun_icon_t{tier}')
+
+
+def tier_extras():
+    """Icon súng 3 bậc + đạn/tia nổ màu theo bậc (bullet_t2/t3, impact_t2/t3 – cùng khung với bản gốc)."""
+    out = [gun_icon(t) for t in (1, 2, 3)]
+    for tier, hue in BULLET_HUE.items():
+        for kind in ('bullet', 'impact'):
+            src = Image.open(os.path.join(OUT_COMBAT, f'{kind}_basic.png'))
+            out.append(save(recolor(src, hue), OUT_COMBAT, f'{kind}_t{tier}'))
+        # chớp lửa đầu nòng: cùng khung với muzzle_flash -> cùng pivot
+        src = Image.open(os.path.join(OUT_WEAPON, 'muzzle_flash.png'))
+        out.append(save(recolor(src, hue), OUT_WEAPON, f'muzzle_flash_t{tier}'))
+    return out
+
+
+OUT_HUD = os.path.join(ART, 'UI')
+
+
+def hud_helmets():
+    """Mũ ở đồng hồ máu HUD (góc trái) cho từng giáp – cùng cách vẽ hud_helmet.png của gen_hud.py, đổi bảng màu."""
+    out = []
+    for armor_id, pal in ARMORS.items():
+        use(pal)
         gs.img = gs.blank()
-        rifle_tier(tier)()
-        full = gs.done()
-        fb = full.getbbox()
-        if fb[0] < box[0] or fb[1] < box[1] or fb[2] > box[2] or fb[3] > box[3]:
-            print(f'CANH BAO: sung bac {tier} tran khung cat {fb} > {box}')
-        out.append(save(full.crop(box), OUT_WEAPON, f'weapon_gun_t{tier}'))
+        with gear_details.Gear(armor_id):
+            gs.head()
+        h = gs.img.crop(gs.img.getbbox())
+        out.append(save(h.resize((180, round(180*h.height/h.width)), Image.LANCZOS), OUT_HUD, f'hud_helmet_{armor_id}'))
     use(sc.BASE)
     return out
 
@@ -133,10 +167,12 @@ def main():
     only = sys.argv[1:]
     rows = []
     if not only or 'guns' in only:
-        gun_imgs = guns()
+        gun_imgs = guns() + tier_extras()
         print('guns', flush=True)
     else:
         gun_imgs = []
+    if not only or 'hud' in only:
+        gun_imgs += hud_helmets()
     use(sc.BASE)
     gs.leg = FIN_LEG
     rows.append([gs.idle(0)])
@@ -144,7 +180,8 @@ def main():
         if only and armor_id not in only:
             continue
         rows.append(armor_frames(armor_id, pal))
-    preview(rows, gun_imgs)
+    if not only:                       # chạy một phần thì không ghi đè ảnh xem trước đầy đủ
+        preview(rows, gun_imgs)
 
     print('Xong: Art/Characters/PlayerArmor, Art/Weapons/weapon_gun_t2/t3')
 

@@ -15,6 +15,8 @@ namespace Invasion.Player
 
         /// <summary>Hướng bơi, độ dài tối đa 1.</summary>
         public Vector2 Move { get; private set; }
+        /// <summary>Cắt cảnh (vd bơi vào cổng lâu đài): khác null thì dùng làm hướng bơi thay cho phím.</summary>
+        public Vector2? ForcedMove { get; set; }
         /// <summary>Vị trí con trỏ chuột trong world space.</summary>
         public Vector2 AimWorld { get; private set; }
 
@@ -64,6 +66,7 @@ namespace Invasion.Player
         private void Update()
         {
             Move = Vector2.ClampMagnitude(move.ReadValue<Vector2>(), 1f);
+            if (ForcedMove.HasValue) Move = Vector2.ClampMagnitude(ForcedMove.Value, 1f);
 
             if (cam == null) cam = Camera.main;
             if (cam != null && Mouse.current != null)

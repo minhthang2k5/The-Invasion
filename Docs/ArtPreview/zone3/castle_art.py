@@ -596,20 +596,34 @@ gate = AP(gx, FL, 92, FL - 80, FL - 148)
 c.fill(gate, (8, 36, 40), edge=0, col2=(18, 78, 76))                 # cổng đóng: bên trong tối, chỉ le lói ánh sáng
 dg(gx, FL - 70, 150, GLOW, .3, 'pulse')
 gm = np.asarray(gate)
-doors = ML(); d = ImageDraw.Draw(doors)                                  # hai cánh cửa: khe giữa và đai sắt ngang
-d.line([(gx * K, (FL - 150) * K), (gx * K, FL * K)], fill=255, width=int(2 * K))
-for yy in (FL - 118, FL - 78, FL - 38):
-    d.line([((gx - 46) * K, yy * K), ((gx + 46) * K, yy * K)], fill=255, width=int(1.6 * K))
-c.fill(Image.fromarray(np.minimum(np.asarray(doors), gm)), (20, 30, 32), edge=0, blur=.4)
-lit = ML(); ImageDraw.Draw(lit).line([(gx * K, (FL - 140) * K), (gx * K, (FL - 4) * K)], fill=255, width=int(1.2 * K))
-c.add(Image.fromarray(np.minimum(np.asarray(lit), gm)), (90, 230, 210), .9, 2)           # khe sáng giữa hai cánh
+OPEN = os.environ.get('GATE_OPEN') == '1'      # GATE_OPEN=1: cổng mở (không vẽ song sắt vào lâu đài), song sắt xuất riêng thành gate_bars.png để game kéo lên
+if not OPEN:
+    doors = ML(); d = ImageDraw.Draw(doors)                                  # hai cánh cửa: khe giữa và đai sắt ngang
+    d.line([(gx * K, (FL - 150) * K), (gx * K, FL * K)], fill=255, width=int(2 * K))
+    for yy in (FL - 118, FL - 78, FL - 38):
+        d.line([((gx - 46) * K, yy * K), ((gx + 46) * K, yy * K)], fill=255, width=int(1.6 * K))
+    c.fill(Image.fromarray(np.minimum(np.asarray(doors), gm)), (20, 30, 32), edge=0, blur=.4)
+    lit = ML(); ImageDraw.Draw(lit).line([(gx * K, (FL - 140) * K), (gx * K, (FL - 4) * K)], fill=255, width=int(1.2 * K))
+    c.add(Image.fromarray(np.minimum(np.asarray(lit), gm)), (90, 230, 210), .9, 2)           # khe sáng giữa hai cánh
 bars = ML(); d = ImageDraw.Draw(bars)                                    # song sắt hạ kín tới sàn, cắt gọn trong vòm
 for xx in range(int(gx - 40), int(gx + 44), 9):
     d.line([(xx * K, (FL - 150) * K), (xx * K, (FL - 2) * K)], fill=255, width=int(2.2 * K))
     d.polygon([(xx * K, (FL - 2) * K), ((xx - 3.5) * K, (FL - 14) * K), ((xx + 3.5) * K, (FL - 14) * K)], fill=255)
 for yy in (FL - 104, FL - 62, FL - 22):
     d.line([((gx - 46) * K, yy * K), ((gx + 46) * K, yy * K)], fill=255, width=int(2 * K))
-c.fill(Image.fromarray(np.minimum(np.asarray(bars), gm)), (12, 20, 22), edge=0, blur=.4)
+bars_a = np.minimum(np.asarray(bars), gm)
+if not OPEN:
+    c.fill(Image.fromarray(bars_a), (12, 20, 22), edge=0, blur=.4)
+else:
+    ys, xs = np.nonzero(np.asarray(gm) > 8); GB = (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)
+    ba = bars_a[GB[1]:GB[3], GB[0]:GB[2]].astype(np.float32)
+    ov = np.zeros(ba.shape + (4,), np.uint8); ov[..., :3] = (14, 22, 26)
+    edge = np.clip(ba - np.roll(ba, 3, axis=1), 0, 255)                     # viền sáng mảnh ở mép trái từng song sắt: sắt đen có ánh kim
+    ov[..., :3] = np.clip(ov[..., :3] + (edge[..., None] / 255.0 * np.array([60, 84, 88])), 0, 255).astype(np.uint8)
+    ov[..., 3] = np.clip(ba*1.0, 0, 255).astype(np.uint8)
+    Image.fromarray(ov, 'RGBA').save(os.path.join(OUT, 'gate_bars.png'))
+    mk = np.zeros(ba.shape + (4,), np.uint8); mk[..., :3] = 255; mk[..., 3] = np.asarray(gm)[GB[1]:GB[3], GB[0]:GB[2]]
+    Image.fromarray(mk, 'RGBA').save(os.path.join(OUT, 'gate_mask.png'))
 c.fill(R(gx - 3, FL - 190, gx + 3, FL - 176), (130, 240, 220), edge=0)   # trident glyph
 c.add(R(gx - 3, FL - 190, gx + 3, FL - 176), (80, 220, 200), .7, 6)
 # steps with side walls
@@ -650,4 +664,5 @@ ppu = CK * 1280 / 90.0 * 1.0   # dùng cùng tỉ lệ với bản xem thử: t�
 meta = dict(k=CK, size=[w, h], gate=[(CX * CK - bb[0]) / w, 1 - (FL * CK - bb[1]) / h],
             glows=[dict(x=round(x - bb[0]), y=round(y - bb[1]), r=round(r), k=round(k, 3), kind=kind, ph=round(ph, 3)) for (x, y, r, col, k, kind, ph) in DYN if bb[0] <= x <= bb[2] and bb[1] <= y <= bb[3]])
 json.dump(meta, open(os.path.join(OUT, 'castle.json'), 'w'))
+if os.environ.get('GATE_OPEN') == '1': meta['bars'] = [int(GB[0] - bb[0]), int(GB[1] - bb[1]), int(GB[2] - GB[0]), int(GB[3] - GB[1])]; json.dump(meta, open(os.path.join(OUT, 'castle.json'), 'w'))
 print('castle', w, h, len(meta['glows']))

@@ -145,6 +145,9 @@ CASTLE_SCALE = .5                          # thu nhỏ lâu đài cho vừa tầ
 cppu = K_ * 14.3 / CASTLE_SCALE
 data['castle'] = dict(sprite='castle', ppu=round(cppu, 2), px=meta['gate'][0], py=meta['gate'][1], order=-30, **uni(CASTLE_X, CASTLE_FLOOR))
 gate_px = (meta['gate'][0] * cw, (1 - meta['gate'][1]) * ch_)
+if 'bars' in meta:        # song sắt cổng (gate_bars.png) đặt đúng chỗ trên lâu đài: độ lệch tâm so với gốc cổng, tính bằng unit
+    bx, by, bw, bh = meta['bars']
+    data['castle']['bars'] = dict(dx=round((bx + bw/2 - gate_px[0]) / cppu, 4), dy=round((gate_px[1] - (by + bh/2)) / cppu, 4), w=round(bw / cppu, 3), h=round(bh / cppu, 3))
 # y đúng: y_unity = y_gốc_cổng + (gate_px_y - y_ảnh)/ppu
 data['castleGlows'] = []
 for g in meta['glows']:

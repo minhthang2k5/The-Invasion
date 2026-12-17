@@ -346,7 +346,7 @@ namespace Invasion.EditorTools
         }
 
         // Trang Kỹ năng (B4, MEC-08): khung cấp/XP/điểm ở trên, 3 dòng kỹ năng bên dưới (SkillPanel sinh từ mẫu).
-        private static RectTransform BuildSkillsPage(Transform panel, TMP_FontAsset font, Sprite panelSprite, Sprite slotSprite,
+        internal static RectTransform BuildSkillsPage(Transform panel, TMP_FontAsset font, Sprite panelSprite, Sprite slotSprite,
             Sprite slotSelected, Color accent, Color muted)
         {
             var gold = new Color(1f, 0.85f, 0.35f);
@@ -434,7 +434,7 @@ namespace Invasion.EditorTools
             return fill;
         }
 
-        private static InventorySlotView BuildSlotTemplate(Transform grid, TMP_FontAsset font, Sprite slotSprite, Sprite glowSprite, Sprite badgeSprite)
+        internal static InventorySlotView BuildSlotTemplate(Transform grid, TMP_FontAsset font, Sprite slotSprite, Sprite glowSprite, Sprite badgeSprite)
         {
             var go = new GameObject("SlotTemplate", typeof(RectTransform));
             go.transform.SetParent(grid, false);
@@ -489,7 +489,7 @@ namespace Invasion.EditorTools
             return rect;
         }
 
-        private static Button TabButton(Transform parent, string name, TMP_FontAsset font, string text, Vector2 position, Sprite sprite)
+        internal static Button TabButton(Transform parent, string name, TMP_FontAsset font, string text, Vector2 position, Sprite sprite)
         {
             var rect = Place(new GameObject(name, typeof(RectTransform)), parent, position, new Vector2(210f, 60f));
             var image = rect.gameObject.AddComponent<Image>();
@@ -501,7 +501,7 @@ namespace Invasion.EditorTools
             return button;
         }
 
-        private static RectTransform Stretch(GameObject go, Transform parent)
+        internal static RectTransform Stretch(GameObject go, Transform parent)
         {
             var rect = go.GetComponent<RectTransform>();
             rect.SetParent(parent, false);

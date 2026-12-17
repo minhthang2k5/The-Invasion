@@ -18,7 +18,7 @@ namespace Invasion.UI
     /// bấm chuột trong màn này không bắn vì PlayerCombat bỏ qua input khi timeScale = 0.
     /// Ba trang: Vật phẩm (lưới 100 ô + chi tiết), Kỹ năng (SkillPanel, nâng ở trạm) và Mục tiêu.
     /// </summary>
-    public class InventoryScreen : MonoBehaviour
+    public class InventoryScreen : MonoBehaviour, ISlotGridOwner
     {
         [SerializeField] private GameObject root;
 
@@ -177,6 +177,8 @@ namespace Invasion.UI
             RefreshSlot(selected);
             RefreshDetail();
         }
+
+        public void ClickSlot(int index, PointerEventData eventData) => Select(index);
 
         private void Navigate()
         {

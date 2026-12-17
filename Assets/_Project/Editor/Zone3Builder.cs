@@ -56,7 +56,7 @@ namespace Invasion.EditorTools
             public Lamp[] lamps;
             public Room[] rooms;
             public Anemone[] anemones;
-            public Decor[] decor; public Vector2[] vents, fish, jelly, clams, rays;
+            public Decor[] decor; public Vector2[] vents, fish, jelly, clams, rays, mermen;
             public Glow[] glows; public Points points;
         }
         [Serializable] private class AnglerMeta { public float ppu; public Vector2[] lure; }
@@ -260,6 +260,10 @@ namespace Invasion.EditorTools
             var group = Group(zone, "Enemies");
             foreach (Vector2 at in layout.fish) Spawn(group, Prefabs + "/Enemies/FishRed.prefab", "FishRed", at);
             foreach (Vector2 at in layout.jelly) Spawn(group, Prefabs + "/Enemies/JellyPurple.prefab", "JellyPurple", at);
+            // Người cá thương thủ canh hai bên cổng lâu đài (cần prefab từ MermanBuilder).
+            const string mermanPrefab = Prefabs + "/Enemies/MermanLancer.prefab";
+            if (layout.mermen != null && AssetDatabase.LoadAssetAtPath<GameObject>(mermanPrefab) != null)
+                for (int i = 0; i < layout.mermen.Length; i++) Spawn(group, mermanPrefab, "MermanLancer_Gate" + (i + 1), layout.mermen[i]);
             foreach (Vector2 at in layout.clams) Spawn(zone, Prefabs + "/Interactables/OxygenPoint.prefab", "OxygenPoint_Z3", at + Vector2.up * 0.8f);
         }
 

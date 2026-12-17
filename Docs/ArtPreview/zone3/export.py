@@ -160,13 +160,9 @@ def faded(im, fog, k, blur):
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), 'RGBA').filter(ImageFilter.GaussianBlur(blur))
 
 
-for name, k in (('vua', .14),):            # đầu vua đổ; vua/hoàng hậu người cá do statues_mer.py xuất
-    s = Image.open(Z2DOC + name + '.png'); s = s.crop(s.getbbox())
-    s = s.resize((int(s.width * .5), int(s.height * .5)), Image.LANCZOS)
-    save(faded(s, (30, 80, 104), k, .5), 'z3_' + name)
-    data.setdefault('statueSize', {})[name] = [s.width, s.height]
+# tượng vua/hoàng hậu người cá do statues_mer.py xuất (z3_vuamer, z3_hau)
 # (tên, x, ngang hay lật, cao unit)
-for (n, x, flip, h) in (('vuamer', 147, False, 8.4), ('hau', 119, False, 7.65), ('vuamer', 92, False, 8.4), ('hau', 63, False, 7.65), ('vua', 24, False, 3.6)):
+for (n, x, flip, h) in (('vuamer', 147, False, 8.4), ('hau', 119, False, 7.65), ('vuamer', 92, False, 8.4), ('hau', 63, False, 7.65)):
     fy = L.floor_at(M, UG, x, 93)
     data['statues'].append(dict(sprite='z3_' + n, flip=flip, h=h, order=-20, **uni(x, fy + .12)))
 for x in (144, 132.5, 114, 106, 88, 80, 68):
@@ -315,6 +311,14 @@ data['points'] = dict(
     plazaCheckpoint=uni(54, L.floor_at(M, UG, 54, 93) - 1.4), chest=uni(92.5, L.floor_at(M, UG, 92.5, 93) + .1),
     hintCave=uni(118, 14), hintShelf=uni(143, 50), hintPlaza=uni(100, 90), hintDoor=uni(42, 90),
     door=uni(42, CASTLE_FLOOR - 1.0))
+# hai người cá thương thủ canh hai bên cổng lâu đài (lơ lửng cách đáy ~2,4 unit, nước thoáng)
+guards = []
+for gx in (35.5, 48.5):
+    gy = L.floor_at(M, UG, gx, 93) - 2.4
+    while not _clear(gx, gy, 1.3) and gy > 60: gy -= .5
+    guards.append((gx, gy))
+data['mermen'] = [uni(x, y) for x, y in guards]
+print('nguoi ca', [(round(a, 1), round(b, 1)) for a, b in guards])
 data['rays'] = [dict(**uni(x, 44.6)) for x in (12, 32, 54, 76, 98, 120)]
 # hai khung máy quay chồng nhau: hang (mép trái = chỗ chạm màn hình để về Khu 2) và bể nước phía dưới
 ya, yb = 60.0, 30.0

@@ -44,11 +44,16 @@ namespace Invasion.Player
             else knife = config;
         }
 
+        private PlayerGearLook gearLook;
+
+        private void Awake() => gearLook = GetComponent<PlayerGearLook>();
+
         private void LateUpdate() => Refresh();
 
         public void Refresh()
         {
-            HandPoseSet.Pose pose = Find(body.sprite);
+            // Thân có thể đang hiện frame của giáp khác (PlayerGearLook): tra tư thế theo frame gốc.
+            HandPoseSet.Pose pose = Find(gearLook != null ? gearLook.BaseOf(body.sprite) : body.sprite);
             WeaponConfig config = pose == null ? null : pose.kind == WeaponKind.Gun ? gun : knife;
             weapon.enabled = config != null;
             arm.enabled = pose != null;

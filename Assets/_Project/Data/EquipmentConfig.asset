@@ -1,0 +1,193 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd12c05f42d1e314fa9f0d9f836abca0, type: 3}
+  m_Name: EquipmentConfig
+  m_EditorClassIdentifier: Assembly-CSharp::Invasion.Data.EquipmentConfig
+  armors:
+  - id: armor_basic
+    displayName: "Gi\xE1p c\u01A1 b\u1EA3n"
+    description: "B\u1ED9 gi\xE1p l\u1EB7n ti\xEAu chu\u1EA9n c\u1EE7a \u0111\u1ED9i c\u1EE9u h\u1ED9. C\xE2n b\u1EB1ng, gia c\u1ED1 b\u1EB1ng kim lo\u1EA1i \u0111\u1EC3 th\xEAm oxy v\xE0 m\xE1u."
+    icon: {fileID: 21300000, guid: 238abe441c1206542862fbaa4f9c4d7d, type: 3}
+    accent: {r: 0.4, g: 0.75, b: 1, a: 1}
+    look: {fileID: 0}
+    tiers:
+    - cost: []
+      bonusOxygen: 0
+      bonusHealth: 0
+      dashCooldownMultiplier: 1
+      speedMultiplier: 1
+    - cost:
+      - item: {fileID: 11400000, guid: 022d524a9777a1d49860c543e1543a9a, type: 2}
+        count: 6
+      bonusOxygen: 10
+      bonusHealth: 15
+      dashCooldownMultiplier: 1
+      speedMultiplier: 1
+    - cost:
+      - item: {fileID: 11400000, guid: 022d524a9777a1d49860c543e1543a9a, type: 2}
+        count: 6
+      - item: {fileID: 11400000, guid: 2cd202a6fa20c2242ae0f87f2b6b5964, type: 2}
+        count: 2
+      bonusOxygen: 20
+      bonusHealth: 30
+      dashCooldownMultiplier: 1
+      speedMultiplier: 1
+    - cost:
+      - item: {fileID: 11400000, guid: 2cd202a6fa20c2242ae0f87f2b6b5964, type: 2}
+        count: 4
+      - item: {fileID: 11400000, guid: deb28a63f89ddfd40b8a9b6e86bd08a0, type: 2}
+        count: 1
+      bonusOxygen: 30
+      bonusHealth: 50
+      dashCooldownMultiplier: 1
+      speedMultiplier: 1
+  - id: armor_oxygen
+    displayName: "Gi\xE1p thi\xEAn oxy"
+    description: "Th\xEAm hai b\xECnh kh\xED ph\u1EE5: \u1EDF ngo\xE0i n\u01B0\u1EDBc l\xE2u h\u01A1n h\u1EB3n, \u0111\u1ED5i l\u1EA1i gi\xE1p m\u1ECFng h\u01A1n."
+    icon: {fileID: 21300000, guid: 97a76a9242a3d0d468030c5bed71d697, type: 3}
+    accent: {r: 0.3, g: 0.85, b: 1, a: 1}
+    look: {fileID: 11400000, guid: 654f8a4a30a8bc447aec2e4fd193b4cd, type: 2}
+    tiers:
+    - cost:
+      - item: {fileID: 11400000, guid: 022d524a9777a1d49860c543e1543a9a, type: 2}
+        count: 8
+      - item: {fileID: 11400000, guid: 2cd202a6fa20c2242ae0f87f2b6b5964, type: 2}
+        count: 2
+      bonusOxygen: 40
+      bonusHealth: 0
+      dashCooldownMultiplier: 1
+      speedMultiplier: 1
+    - cost:
+      - item: {fileID: 11400000, guid: 2cd202a6fa20c2242ae0f87f2b6b5964, type: 2}
+        count: 3
+      - item: {fileID: 11400000, guid: 69f8383b056a8b84db4b80d640637134, type: 2}
+        count: 2
+      bonusOxygen: 60
+      bonusHealth: 10
+      dashCooldownMultiplier: 1
+      speedMultiplier: 1
+    - cost:
+      - item: {fileID: 11400000, guid: 2cd202a6fa20c2242ae0f87f2b6b5964, type: 2}
+        count: 4
+      - item: {fileID: 11400000, guid: deb28a63f89ddfd40b8a9b6e86bd08a0, type: 2}
+        count: 1
+      bonusOxygen: 80
+      bonusHealth: 20
+      dashCooldownMultiplier: 1
+      speedMultiplier: 1
+  - id: armor_dash
+    displayName: "Gi\xE1p thi\xEAn dash"
+    description: "\u0110\u1ED9ng c\u01A1 \u0111\u1EA9y \u1EDF l\u01B0ng: dash h\u1ED3i nhanh v\xE0 b\u01A1i nhanh h\u01A1n, h\u1EE3p l\u1ED1i ch\u01A1i n\xE9 \u0111\xF2n."
+    icon: {fileID: 21300000, guid: 49d8e69fbc613b34dbd966f48da428b2, type: 3}
+    accent: {r: 0.4, g: 1, b: 0.55, a: 1}
+    look: {fileID: 11400000, guid: a7d1db64b481dcb44a08e3aaa408d92e, type: 2}
+    tiers:
+    - cost:
+      - item: {fileID: 11400000, guid: 022d524a9777a1d49860c543e1543a9a, type: 2}
+        count: 8
+      - item: {fileID: 11400000, guid: 2cd202a6fa20c2242ae0f87f2b6b5964, type: 2}
+        count: 2
+      bonusOxygen: 0
+      bonusHealth: 0
+      dashCooldownMultiplier: 0.8
+      speedMultiplier: 1.05
+    - cost:
+      - item: {fileID: 11400000, guid: 2cd202a6fa20c2242ae0f87f2b6b5964, type: 2}
+        count: 3
+      - item: {fileID: 11400000, guid: 029d6063dc2126847bbc12d199505b5f, type: 2}
+        count: 2
+      bonusOxygen: 0
+      bonusHealth: 10
+      dashCooldownMultiplier: 0.7
+      speedMultiplier: 1.08
+    - cost:
+      - item: {fileID: 11400000, guid: 2cd202a6fa20c2242ae0f87f2b6b5964, type: 2}
+        count: 4
+      - item: {fileID: 11400000, guid: deb28a63f89ddfd40b8a9b6e86bd08a0, type: 2}
+        count: 1
+      bonusOxygen: 10
+      bonusHealth: 20
+      dashCooldownMultiplier: 0.6
+      speedMultiplier: 1.12
+  startingArmor: armor_basic
+  gunDisplayName: "S\xFAng tia"
+  gunDescription: "L\u1EAFp th\xEAm n\xF2ng ph\u1EE5 \u0111\u1EC3 b\u1EAFn x\xF2e nhi\u1EC1u tia m\u1ED9t l\xFAc. N\xF2ng th\u1EE9 ba c\u1EA7n r\u0103ng boss c\xE1 m\u1EADp."
+  gunIcon: {fileID: 21300000, guid: e746b4e34159e1445885e0c641299bac, type: 3}
+  gunTiers:
+  - cost: []
+    sprite: {fileID: 0}
+    beams: 1
+    spreadAngle: 0
+    damagePerBeam: 1
+  - cost:
+    - item: {fileID: 11400000, guid: 022d524a9777a1d49860c543e1543a9a, type: 2}
+      count: 6
+    - item: {fileID: 11400000, guid: 2cd202a6fa20c2242ae0f87f2b6b5964, type: 2}
+      count: 3
+    sprite: {fileID: 21300000, guid: aac7091943918224f8d721790801176c, type: 3}
+    beams: 2
+    spreadAngle: 8
+    damagePerBeam: 0.75
+  - cost:
+    - item: {fileID: 11400000, guid: 2cd202a6fa20c2242ae0f87f2b6b5964, type: 2}
+      count: 5
+    - item: {fileID: 11400000, guid: deb28a63f89ddfd40b8a9b6e86bd08a0, type: 2}
+      count: 1
+    - item: {fileID: 11400000, guid: 2dc3675326749bb44ae70db3fc4ba7f9, type: 2}
+      count: 1
+    sprite: {fileID: 21300000, guid: 59adb34fc74bd4d4589afe138b6909de, type: 3}
+    beams: 3
+    spreadAngle: 10
+    damagePerBeam: 0.7
+  gems:
+  - stat: 0
+    displayName: "\u0110\xE1 xanh d\u01B0\u01A1ng \u2013 Oxy"
+    description: "G\u1EAFn v\xE0o b\xECnh kh\xED: t\u0103ng oxy t\u1ED1i \u0111a."
+    item: {fileID: 11400000, guid: 69f8383b056a8b84db4b80d640637134, type: 2}
+    costPerLevel: 0100000002000000030000000400000005000000i
+    perLevel: 8
+    effectFormat: "+{0:0} oxy t\u1ED1i \u0111a"
+    extraCost:
+    - item: {fileID: 11400000, guid: 022d524a9777a1d49860c543e1543a9a, type: 2}
+      count: 1
+  - stat: 1
+    displayName: "\u0110\xE1 xanh l\xE1 \u2013 B\u1EE9t t\u1ED1c"
+    description: "G\u1EAFn v\xE0o \u0111\u1ED9ng c\u01A1: dash h\u1ED3i nhanh h\u01A1n."
+    item: {fileID: 11400000, guid: 029d6063dc2126847bbc12d199505b5f, type: 2}
+    costPerLevel: 0100000002000000030000000400000005000000i
+    perLevel: 0.05
+    effectFormat: "\u2212{0:P0} th\u1EDDi gian h\u1ED3i dash"
+    extraCost:
+    - item: {fileID: 11400000, guid: 022d524a9777a1d49860c543e1543a9a, type: 2}
+      count: 1
+  - stat: 2
+    displayName: "\u0110\xE1 \u0111\u1ECF \u2013 S\xE1t th\u01B0\u01A1ng"
+    description: "G\u1EAFn v\xE0o n\xF2ng s\xFAng: \u0111\u1EA1n th\u01B0\u1EDDng g\xE2y \u0111au h\u01A1n."
+    item: {fileID: 11400000, guid: 8f2035b6b9058a247980491e2e7cdfc4, type: 2}
+    costPerLevel: 0100000002000000030000000400000005000000i
+    perLevel: 0.1
+    effectFormat: "+{0:P0} s\xE1t th\u01B0\u01A1ng s\xFAng"
+    extraCost:
+    - item: {fileID: 11400000, guid: 022d524a9777a1d49860c543e1543a9a, type: 2}
+      count: 1
+  - stat: 3
+    displayName: "\u0110\xE1 v\xE0ng \u2013 T\u1ED1c b\u1EAFn"
+    description: "G\u1EAFn v\xE0o c\u01A1 c\u1EA5u n\u1EA1p: b\u1EAFn nhanh h\u01A1n."
+    item: {fileID: 11400000, guid: 95d4a87ce114f4440b96f16e5cb8e77d, type: 2}
+    costPerLevel: 0100000002000000030000000400000005000000i
+    perLevel: 0.08
+    effectFormat: "+{0:P0} t\u1ED1c \u0111\u1ED9 b\u1EAFn"
+    extraCost:
+    - item: {fileID: 11400000, guid: 022d524a9777a1d49860c543e1543a9a, type: 2}
+      count: 1
+  minDashCooldownMultiplier: 0.35
+  minFireCooldownMultiplier: 0.4

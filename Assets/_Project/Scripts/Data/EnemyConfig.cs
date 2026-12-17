@@ -59,6 +59,36 @@ namespace Invasion.Data
         [Tooltip("Giây nghỉ sau một đòn.")]
         public float strikeCooldown;
 
+        [Header("Giáo (người cá): đâm thường + chiêu Lao Thương")]
+        [Tooltip("Người chơi gần hơn mức này thì đâm thường.")]
+        public float stabRange;
+        [Tooltip("Từ lúc bắt đầu đòn tới khung trúng đòn (giây).")]
+        public float stabWindup;
+        [Tooltip("Cửa sổ gây sát thương (giây), sau khung trúng đòn.")]
+        public float stabActive;
+        public float stabRecover;
+        public float stabDamage;
+        [Tooltip("Mũi giáo vươn xa bao nhiêu so với tâm quái.")]
+        public float stabReach;
+        public float stabWidth;
+        public float stabCooldown;
+        [Space]
+        [Tooltip("Lao Thương chỉ dùng khi người chơi cách trong khoảng [chargeMinRange, chargeMaxRange].")]
+        public float chargeMinRange;
+        public float chargeMaxRange;
+        public float chargeCooldown;
+        [Tooltip("Đoạn nhắm (telegraph) tính tới lúc bật tốc (giây).")]
+        public float chargeTelegraph;
+        [Tooltip("Hướng khoá lại tại thời điểm này của đoạn nhắm, để người chơi kịp né.")]
+        public float chargeLockTime;
+        [Tooltip("Đoạn lao + đâm (giây).")]
+        public float chargeDash;
+        public float chargeRecover;
+        public float chargeSpeed;
+        public float chargeDamage;
+        public float chargeReach;
+        public float chargeWidth;
+
         [Header("Giáp đỡ đạn")]
         [Tooltip("Trúng đạn bất kỳ thì bị đẩy lùi chừng này unit...")]
         public float blockPush;
@@ -82,6 +112,8 @@ namespace Invasion.Data
         public AudioClip biteSound;
         [Tooltip("Tiếng chiêu (tụ + phóng). Đoạn tụ nên dài bằng windupTime.")]
         public AudioClip attackSound;
+        [Tooltip("Tiếng vung giáo khi đâm/chém thường (người cá).")]
+        public AudioClip stabSound;
 
         [Header("Trúng đòn")]
         [Tooltip("Khựng lại khi bị đánh lúc đang bơi/đuổi. Không ngắt được lúc đang lao.")]

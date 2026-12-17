@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7ef0a0a9cbbba141875a11f6be1f5cb, type: 3}
+  m_Name: MermanLancer
+  m_EditorClassIdentifier: Assembly-CSharp::Invasion.Data.EnemyConfig
+  id: merman_lancer
+  displayName: "Ng\u01B0\u1EDDi c\xE1 th\u01B0\u01A1ng th\u1EE7"
+  maxHealth: 160
+  patrolSpeed: 2
+  patrolRadius: 3
+  chaseSpeed: 7.5
+  acceleration: 22
+  detectRange: 15
+  loseRange: 45
+  attackRange: 0
+  alertTime: 0
+  windupTime: 0
+  lungeTime: 0
+  recoverTime: 0
+  lungeSpeed: 3.5
+  damage: 0
+  biteRadius: 0
+  biteReach: 0
+  keepMin: 0
+  keepMax: 0
+  fireCooldown: 0
+  boltCount: 0
+  boltSpread: 0
+  boltSpeed: 0
+  boltRange: 0
+  boltRadius: 0
+  stunDuration: 0
+  strikeRange: 0
+  strikeCenter: {x: 0, y: 0}
+  strikeSize: {x: 0, y: 0}
+  strikeCooldown: 0
+  stabRange: 2.4
+  stabWindup: 0.66
+  stabActive: 0.29
+  stabRecover: 0.49
+  stabDamage: 20
+  stabReach: 1.9
+  stabWidth: 0.7
+  stabCooldown: 1.2
+  chargeMinRange: 3
+  chargeMaxRange: 14
+  chargeCooldown: 2.5
+  chargeTelegraph: 0.83
+  chargeLockTime: 0.55
+  chargeDash: 0.45
+  chargeRecover: 0.52
+  chargeSpeed: 14
+  chargeDamage: 30
+  chargeReach: 2.6
+  chargeWidth: 0.8
+  blockPush: 0
+  blockPushPerDamage: 0
+  blockHoldTime: 0
+  blockSound: {fileID: 0}
+  contactDamage: 8
+  knockbackSpeed: 0
+  knockbackTime: 0
+  biteSound: {fileID: 8300000, guid: a044e13c3cdba09449a03b165af44315, type: 3}
+  attackSound: {fileID: 8300000, guid: 7d92bb791ff60f949ab75cd5c09044cc, type: 3}
+  stabSound: {fileID: 8300000, guid: 513f4a235c0f3d0438cd0e016f18a08b, type: 3}
+  hurtTime: 0.2

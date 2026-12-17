@@ -16,8 +16,10 @@ namespace Invasion.Player
         private Transform owner;
         private Vector2 direction;
         private float travelled;
+        private float damage;
 
-        public static void Fire(WeaponConfig config, Transform owner, Vector2 position, Vector2 direction)
+        /// <param name="damage">Sát thương viên này; âm = lấy WeaponConfig.damage (đã nhân nâng cấp thì truyền vào).</param>
+        public static void Fire(WeaponConfig config, Transform owner, Vector2 position, Vector2 direction, float damage = -1f)
         {
             Bullet bullet = null;
             while (Pool.Count > 0 && bullet == null) bullet = Pool.Pop(); // bỏ viên đã bị hủy khi đổi scene
@@ -32,6 +34,7 @@ namespace Invasion.Player
             bullet.owner = owner;
             bullet.direction = direction.normalized;
             bullet.travelled = 0f;
+            bullet.damage = damage >= 0f ? damage : config.damage;
             bullet.sr.sprite = config.projectileSprite;
             bullet.transform.SetPositionAndRotation(position,
                 Quaternion.Euler(0f, 0f, Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg));
@@ -61,7 +64,7 @@ namespace Invasion.Player
                 Vector2 point = Hits[i].distance > 0f ? Hits[i].point : start;
                 if (target != null)
                 {
-                    target.TakeDamage(config.damage, point);
+                    target.TakeDamage(damage, point);
                     // Trúng giáp thì quái tự kêu tiếng đỡ, không phát tiếng trúng thịt của súng.
                     if (!(target is IMeleeTarget) && owner.TryGetComponent(out PlayerCombat combat)) combat.NotifyHit(config);
                 }

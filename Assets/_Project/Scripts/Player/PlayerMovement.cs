@@ -31,7 +31,13 @@ namespace Invasion.Player
         public float SpeedMultiplier { get; set; } = 1f;
         /// <summary>Hệ số thời gian hồi dash từ kỹ năng (PlayerProgression). 1 = gốc, nhỏ hơn = hồi nhanh hơn.</summary>
         public float DashCooldownMultiplier { get; set; } = 1f;
-        public float DashCooldown => config.dashCooldown * DashCooldownMultiplier;
+        /// <summary>Hệ số tốc bơi từ giáp (PlayerEquipment). 1 = gốc.</summary>
+        public float GearSpeedMultiplier { get; set; } = 1f;
+        /// <summary>Hệ số hồi dash từ giáp + đá xanh lá (PlayerEquipment). 1 = gốc.</summary>
+        public float GearDashCooldownMultiplier { get; set; } = 1f;
+        /// <summary>Sàn của tổng hệ số hồi dash (kỹ năng × trang bị), đặt bởi PlayerEquipment.</summary>
+        public float MinDashCooldownMultiplier { get; set; }
+        public float DashCooldown => config.dashCooldown * Mathf.Max(MinDashCooldownMultiplier, DashCooldownMultiplier * GearDashCooldownMultiplier);
         public bool IsDashing => dashTimer > 0f;
         /// <summary>0 = vừa dash, 1 = sẵn sàng. Dùng cho icon dash trên HUD.</summary>
         public float DashReady01 => DashCooldown <= 0f ? 1f : 1f - Mathf.Clamp01(dashCooldownTimer / DashCooldown);
@@ -111,7 +117,7 @@ namespace Invasion.Player
 
             // Lực kéo về tốc độ mục tiêu + bù lực cản để tốc độ ổn định đúng bằng moveSpeed.
             // Dùng AddForce (không gán velocity) để dòng chảy (CurrentZone) vẫn đẩy được người chơi.
-            Vector2 target = input.Move * (config.moveSpeed * SpeedMultiplier);
+            Vector2 target = input.Move * (config.moveSpeed * SpeedMultiplier * GearSpeedMultiplier);
             Vector2 force = (target - rb.linearVelocity) * config.acceleration + target * config.waterDrag;
             rb.AddForce(force * rb.mass);
         }

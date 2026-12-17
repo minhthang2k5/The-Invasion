@@ -66,6 +66,16 @@ namespace Invasion.Player
         public WeaponConfig LastWeapon { get; private set; }
         /// <summary>Còn bắn được, hoặc vừa bắn viên cuối trong frame này (để vẫn phát hình bắn).</summary>
         public bool CanShoot => !IsReloading || lastShotFrame == Time.frameCount;
+        /// <summary>Hệ số sát thương đạn thường từ đá đỏ (PlayerEquipment). 1 = gốc.</summary>
+        public float DamageMultiplier { get; set; } = 1f;
+        /// <summary>Hệ số thời gian giữa hai phát bắn từ đá vàng (PlayerEquipment). Nhỏ hơn 1 = bắn nhanh hơn.</summary>
+        public float FireCooldownMultiplier { get; set; } = 1f;
+        /// <summary>Số tia mỗi phát (nâng cấp súng 1/2/3 tia). Một phát vẫn chỉ tốn 1 viên.</summary>
+        public int Beams { get; set; } = 1;
+        /// <summary>Góc giữa hai tia cạnh nhau (độ).</summary>
+        public float BeamSpread { get; set; } = 10f;
+        /// <summary>Tỉ lệ sát thương mỗi tia khi bắn nhiều tia.</summary>
+        public float BeamDamage { get; set; } = 1f;
         /// <summary>Súng đang trang bị (kỹ năng thuộc về súng này).</summary>
         public WeaponConfig Gun => weapons.Gun;
         public bool HasSkill => weapons.Gun != null && weapons.Gun.skillCooldown > 0f;
@@ -208,8 +218,15 @@ namespace Invasion.Player
                 Reload();
                 return false;
             }
-            fireTimer = gun.cooldown;
-            Bullet.Fire(gun, transform, weapons.MuzzleFor(direction), direction);
+            fireTimer = gun.cooldown * FireCooldownMultiplier;
+            Vector2 muzzle = weapons.MuzzleFor(direction);
+            int beams = Mathf.Max(1, Beams);
+            float damage = gun.damage * DamageMultiplier * (beams > 1 ? BeamDamage : 1f);
+            for (int i = 0; i < beams; i++) // các tia xòe đều quanh hướng ngắm
+            {
+                float angle = (i - (beams - 1) * 0.5f) * BeamSpread;
+                Bullet.Fire(gun, transform, muzzle, Quaternion.Euler(0f, 0f, angle) * direction, damage);
+            }
             lastShotFrame = Time.frameCount;
             LastWeapon = gun;
             Used?.Invoke(gun);

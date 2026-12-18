@@ -35,10 +35,10 @@ namespace Invasion.UI
         [Header("Trang")]
         [SerializeField] private GameObject skillsPage;
         [SerializeField] private GameObject equipmentPage;
-        [SerializeField] private TMP_Text pageTitle;
-        [SerializeField] private TMP_Text pageNote;
         [SerializeField] private RectTransform rowContainer;
         [SerializeField] private UpgradeRowView rowTemplate;
+        [Tooltip("Bảng tổng chỉ số nhân vật bên phải (dùng chung với tab Nhân vật ở Hành trang). Rê chuột lên nút để xem trước.")]
+        [SerializeField] private CharacterStatsPanel statsPanel;
 
         [Header("Nguyên liệu")]
         [SerializeField] private RectTransform materialContainer;
@@ -168,26 +168,21 @@ namespace Invasion.UI
         private void Refresh()
         {
             if (!IsOpen || equipment == null) return;
+            ClearPreview(); // vừa nâng/mặc xong: bỏ bản xem trước cũ, bảng hiện chỉ số mới
             RefreshMaterials();
             if (page == Page.Skills) return; // SkillPanel tự vẽ
             var config = equipment.Config;
             switch (page)
             {
                 case Page.Armor:
-                    pageTitle.text = "GIÁP LẶN";
-                    pageNote.text = "Kim loại bạc / vàng / kim cương dùng để chế và nâng giáp. Chỉ mặc được một bộ.";
                     EnsureRows(config.armors.Length);
                     for (int i = 0; i < config.armors.Length; i++) ShowArmor(rows[i], config.armors[i]);
                     break;
                 case Page.Gun:
-                    pageTitle.text = "SÚNG";
-                    pageNote.text = "Nâng súng để bắn nhiều tia cùng lúc. Mỗi phát vẫn chỉ tốn một viên đạn.";
                     EnsureRows(1);
                     ShowGun(rows[0], config);
                     break;
                 case Page.Gems:
-                    pageTitle.text = "ĐÁ ĐỘT BIẾN";
-                    pageNote.text = "Gắn đá cùng màu để tăng chỉ số. Vật phẩm lấy từ túi trước, thiếu thì lấy trong hòm đồ trạm.";
                     EnsureRows(config.gems.Length);
                     for (int i = 0; i < config.gems.Length; i++) ShowGem(rows[i], config.gems[i]);
                     break;
@@ -241,6 +236,10 @@ namespace Invasion.UI
             bool worn = armor.id == equipment.EquippedArmorId;
             bool max = tier >= armor.MaxTier;
             row.Bind(() => Upgraded(equipment.TryUpgradeArmor(armor)), () => equipment.Equip(armor));
+            row.SetHover(
+                max ? null : Preview(new GearPreview { title = $"{armor.displayName} bậc {tier + 1}", armor = armor, armorTier = tier + 1 }),
+                tier == 0 || worn ? null : Preview(new GearPreview { title = $"Mặc {armor.displayName}", armor = armor, armorTier = tier }),
+                ClearPreview);
             row.ShowHeader(armor.icon, armor.accent, armor.displayName,
                 worn ? "<color=#7CF29A>ĐANG MẶC</color>" : tier == 0 ? "<color=#A0AAB8>CHƯA CHẾ</color>" : "",
                 "Bậc", tier, armor.MaxTier);
@@ -250,9 +249,111 @@ namespace Invasion.UI
                 : $"{ArmorEffect(armor.Tier(tier))}{Next}{ArmorEffect(armor.Tier(tier + 1))}";
             var costs = max ? null : Costs(armor.tiers[tier].cost);
             row.ShowBody(effect, armor.description, costs);
+            row.ShowStats(ArmorStats(armor, tier, max));
             bool ready = !max && Affordable(costs);
             row.ShowButtons(max ? "Tối đa" : tier == 0 ? "Chế tạo" : "Nâng cấp", ready,
                 tier == 0 ? null : worn ? "Đang mặc" : "Mặc", tier > 0 && !worn);
+        }
+
+        // ---------------------------------------------------------------- xem trước chỉ số (bảng bên phải)
+        private System.Action Preview(GearPreview p) => () =>
+        {
+            if (statsPanel != null) statsPanel.ShowPreview(p);
+        };
+
+        private void ClearPreview()
+        {
+            if (statsPanel != null) statsPanel.ShowPreview(null);
+        }
+
+        // ---------------------------------------------------------------- thanh chỉ số (MEC-08)
+        private static readonly List<StatLine> Stats = new List<StatLine>();
+        private const string GainColor = "#7CF29A";
+
+        /// <summary>Chữ cạnh thanh: "30" hoặc "30 » 40" (phần kế tiếp màu xanh như phần tăng trên thanh).</summary>
+        private static string Value(float current, float next, string format, bool showNext)
+        {
+            string cur = string.Format(format, current);
+            return showNext && !Mathf.Approximately(current, next)
+                ? $"{cur} <color={GainColor}>» {string.Format(format, next)}</color>" : cur;
+        }
+
+        private static void AddStat(string label, float current, float next, float max, string format, bool showNext)
+        {
+            Stats.Add(new StatLine { label = label, current = current, next = next, max = max, value = Value(current, next, format, showNext) });
+        }
+
+        /// <summary>4 chỉ số giáp, cùng thang cho mọi bộ (mức cao nhất của mọi giáp) để so sánh giữa các giáp.</summary>
+        private List<StatLine> ArmorStats(EquipmentConfig.Armor armor, int tier, bool max)
+        {
+            Stats.Clear();
+            var config = equipment.Config;
+            float maxOxy = 0f, maxHp = 0f, maxDash = 0f, maxSpeed = 0f;
+            foreach (var a in config.armors)
+            {
+                if (a == null) continue;
+                foreach (var t in a.tiers)
+                {
+                    maxOxy = Mathf.Max(maxOxy, t.bonusOxygen);
+                    maxHp = Mathf.Max(maxHp, t.bonusHealth);
+                    maxDash = Mathf.Max(maxDash, 1f - t.dashCooldownMultiplier);
+                    maxSpeed = Mathf.Max(maxSpeed, t.speedMultiplier - 1f);
+                }
+            }
+            var cur = armor.Tier(tier);
+            var next = max ? cur : armor.Tier(tier + 1);
+            float Oxy(EquipmentConfig.ArmorTier t) => t != null ? t.bonusOxygen : 0f;
+            float Hp(EquipmentConfig.ArmorTier t) => t != null ? t.bonusHealth : 0f;
+            float Dash(EquipmentConfig.ArmorTier t) => t != null ? 1f - t.dashCooldownMultiplier : 0f;
+            float Speed(EquipmentConfig.ArmorTier t) => t != null ? t.speedMultiplier - 1f : 0f;
+            AddStat("Oxy", Oxy(cur), Oxy(next), maxOxy, "+{0:0}", !max);
+            AddStat("Máu", Hp(cur), Hp(next), maxHp, "+{0:0}", !max);
+            AddStat("Hồi dash", Dash(cur), Dash(next), maxDash, "−{0:0%}", !max);
+            AddStat("Tốc bơi", Speed(cur), Speed(next), maxSpeed, "+{0:0%}", !max);
+            return Stats;
+        }
+
+        /// <summary>
+        /// Súng: số tia, sát thương thật mỗi tia và tổng sát thương một phát (nếu mọi tia cùng trúng) – tính đúng như PlayerCombat.Fire:
+        /// sát thương súng × hệ số đá đỏ × (nhiều tia ? sát thương mỗi tia : 1).
+        /// </summary>
+        private List<StatLine> GunStats(EquipmentConfig config, int tier, bool max)
+        {
+            Stats.Clear();
+            float baseDamage = equipment.GunBaseDamage * equipment.GunDamageMultiplier;
+            float Beams(EquipmentConfig.GunTier t) => t != null ? t.beams : 1f;
+            float PerBeam(EquipmentConfig.GunTier t) => baseDamage * (t != null && t.beams > 1 ? t.damagePerBeam : 1f);
+            float Total(EquipmentConfig.GunTier t) => Beams(t) * PerBeam(t);
+            float maxBeams = 1f, maxPerBeam = baseDamage, maxTotal = baseDamage;
+            foreach (var t in config.gunTiers)
+            {
+                maxBeams = Mathf.Max(maxBeams, Beams(t));
+                maxPerBeam = Mathf.Max(maxPerBeam, PerBeam(t));
+                maxTotal = Mathf.Max(maxTotal, Total(t));
+            }
+            var cur = config.GetGunTier(tier);
+            var next = max ? cur : config.GetGunTier(tier + 1);
+            AddStat("Số tia", Beams(cur), Beams(next), maxBeams, "{0:0}", !max);
+            AddStat("ST mỗi tia", PerBeam(cur), PerBeam(next), maxPerBeam, "{0:0.#}", !max);
+            AddStat("Tổng sát thương", Total(cur), Total(next), maxTotal, "{0:0.#}", !max);
+            return Stats;
+        }
+
+        private static List<StatLine> GemStats(EquipmentConfig.Gem gem, int level, bool max)
+        {
+            Stats.Clear();
+            string label = gem.stat switch
+            {
+                GemStat.Oxygen => "Oxy tối đa",
+                GemStat.Dash => "Hồi dash",
+                GemStat.Damage => "Sát thương",
+                _ => "Tốc bắn",
+            };
+            string format = gem.stat == GemStat.Oxygen ? "+{0:0}" : gem.stat == GemStat.Dash ? "−{0:0%}" : "+{0:0%}";
+            float cur = gem.perLevel*level;
+            float next = max ? cur : gem.perLevel*(level + 1);
+            AddStat(label, cur, next, gem.perLevel*gem.MaxLevel, format, !max);
+            return Stats;
         }
 
         // hiệu ứng bậc kế tiếp xuống dòng riêng để dòng không dài tràn sang ô chi phí
@@ -280,12 +381,15 @@ namespace Invasion.UI
             int maxTier = config.gunTiers.Length;
             bool max = tier >= maxTier;
             row.Bind(() => Upgraded(equipment.TryUpgradeGun()), null);
+            row.SetHover(max ? null : Preview(new GearPreview { title = $"{config.gunDisplayName} bậc {tier + 1}", gunTier = tier + 1 }),
+                null, ClearPreview);
             var current = config.GetGunTier(tier);
             var icon = current != null && current.icon != null ? current.icon : config.gunIcon; // hình súng đúng bậc đang có
             row.ShowHeader(icon, new Color(0.45f, 0.85f, 1f), config.gunDisplayName, "", "Bậc", tier, maxTier);
             string effect = max ? GunEffect(config.GetGunTier(tier)) : $"{GunEffect(config.GetGunTier(tier))}{Next}{GunEffect(config.GetGunTier(tier + 1))}";
             var costs = max ? null : Costs(config.gunTiers[tier].cost);
             row.ShowBody(effect, config.gunDescription, costs);
+            row.ShowStats(GunStats(config, tier, max));
             row.ShowButtons(max ? "Tối đa" : "Nâng cấp", !max && Affordable(costs), null, false);
         }
 
@@ -300,6 +404,10 @@ namespace Invasion.UI
             int level = equipment.GemLevel(gem.stat);
             bool max = level >= gem.MaxLevel;
             row.Bind(() => Upgraded(equipment.TryUpgradeGem(gem.stat)), null);
+            row.SetHover(max ? null : Preview(new GearPreview
+                {
+                    title = $"{gem.displayName} cấp {level + 1}", hasGem = true, gem = gem.stat, gemLevel = level + 1,
+                }), null, ClearPreview);
             row.ShowHeader(gem.item != null ? gem.item.icon : null, gem.item != null ? gem.item.accentColor : Color.white,
                 gem.displayName, "", "Cấp", level, gem.MaxLevel);
             string effect = max ? gem.Effect(level)
@@ -307,6 +415,7 @@ namespace Invasion.UI
                 : $"{gem.Effect(level)}{Next}{gem.Effect(level + 1)}";
             var costs = max ? null : Costs(equipment.GemCost(gem, level + 1));
             row.ShowBody(effect, gem.description, costs);
+            row.ShowStats(GemStats(gem, level, max));
             row.ShowButtons(max ? "Tối đa" : "Gắn đá", !max && Affordable(costs), null, false);
         }
     }

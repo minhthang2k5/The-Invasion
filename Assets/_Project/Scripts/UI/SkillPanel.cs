@@ -85,11 +85,14 @@ namespace Invasion.UI
             pointsText.text = $"Điểm kỹ năng: <color=#FFD95A>{points}</color>";
 
             bool safe = progression.InStation;
-            statusText.text = safe
-                ? "Đang ở trong trạm – có thể nâng cấp"
-                : "Chỉ nâng cấp được bên trong trạm";
+            // Trong trạm thì nâng được, không cần nhắc; chỉ báo khi đang ở ngoài.
+            statusText.text = safe ? "" : "Chỉ nâng cấp được bên trong trạm";
             statusText.color = safe ? safeColor : awayColor;
-            if (statusIcon != null) statusIcon.color = safe ? safeColor : awayColor;
+            if (statusIcon != null)
+            {
+                statusIcon.enabled = !safe;
+                statusIcon.color = safe ? safeColor : awayColor;
+            }
 
             foreach (var row in rows)
             {

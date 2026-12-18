@@ -152,7 +152,7 @@ namespace Invasion.EditorTools
             };
 
             c.gunDisplayName = "Súng tia";
-            c.gunDescription = "Lắp thêm nòng phụ để bắn xòe nhiều tia một lúc. Nòng thứ ba cần răng boss cá mập.";
+            c.gunDescription = ""; // chi phí từng bậc đã hiện ở ô "Cần:", không cần mô tả
             c.gunTiers = new[]
             {
                 new EquipmentConfig.GunTier { cost = Cost(), beams = 1, spreadAngle = 0f, damagePerBeam = 1f },
@@ -715,7 +715,7 @@ namespace Invasion.EditorTools
         private static UpgradeScreen BuildUpgradeScreen(Transform parent, TMP_FontAsset font, StationInterior interior)
         {
             var panel = ScreenCanvas(parent, "UpgradeScreen", 52, out var canvasGo, out var root);
-            panel.sizeDelta = new Vector2(1480f, 960f);
+            panel.sizeDelta = new Vector2(1880f, 960f); // 1480 cho các dòng + cột chỉ số nhân vật bên phải
             var screen = canvasGo.AddComponent<UpgradeScreen>();
             var slot = Ui("inv_slot");
             var slotSelected = Ui("inv_slot_selected");
@@ -732,10 +732,8 @@ namespace Invasion.EditorTools
 
             // Trang trang bị (giáp / súng / đá dùng chung khung, nội dung do UpgradeScreen đổ vào).
             var equipPage = InventoryBuilder.Stretch(new GameObject("EquipmentPage", typeof(RectTransform)), panel);
-            var pageTitle = InventoryBuilder.Label(equipPage, "PageTitle", font, "", new Vector2(48f, 124f), new Vector2(700f, 44f), 32f, Gold);
-            var pageNote = InventoryBuilder.Label(equipPage, "PageNote", font, "", new Vector2(48f, 170f), new Vector2(1384f, 30f), 21f, Muted);
-            pageNote.fontStyle = FontStyles.Normal;
-            var rows = InventoryBuilder.Place(new GameObject("Rows", typeof(RectTransform)), equipPage, new Vector2(48f, 212f), new Vector2(1384f, 610f));
+            // Không có tiêu đề/ghi chú trang: tab đang chọn đã cho biết trang nào.
+            var rows = InventoryBuilder.Place(new GameObject("Rows", typeof(RectTransform)), equipPage, new Vector2(48f, 124f), new Vector2(1384f, 700f));
             var column = rows.gameObject.AddComponent<VerticalLayoutGroup>();
             column.spacing = 10f;
             column.childControlWidth = true;
@@ -744,6 +742,10 @@ namespace Invasion.EditorTools
             column.childForceExpandHeight = false;
             var rowTemplate = BuildRowTemplate(rows, font);
             equipPage.gameObject.SetActive(false);
+
+            // Cột phải: tổng chỉ số nhân vật (cùng bảng với tab Nhân vật ở Hành trang), rê chuột lên nút để xem trước.
+            var statsPanel = InventoryBuilder.BuildCharacterStats(panel, font, panelSprite, new Vector2(1452f, 124f), new Vector2(392f, 700f), true,
+                Accent, Muted);
 
             // Dải nguyên liệu.
             InventoryBuilder.Label(panel, "MaterialsLabel", font, "NGUYÊN LIỆU (túi + hòm):", new Vector2(48f, 846f), new Vector2(330f, 40f), 21f, Muted);
@@ -764,9 +766,7 @@ namespace Invasion.EditorTools
             matIcon.raycastTarget = false;
             InventoryBuilder.Label(mat, "Count", font, "0", new Vector2(52f, 8f), new Vector2(48f, 40f), 24f, Color.white, TextAlignmentOptions.Center);
 
-            var close = TextButton(panel, "Close", font, "Đóng (Esc)", new Vector2(1252f, 900f), new Vector2(180f, 46f), 21f);
-            InventoryBuilder.Label(panel, "Hint", font, "Thiếu nguyên liệu vẫn bấm được để xem còn thiếu gì · Esc: đóng", new Vector2(48f, 906f),
-                new Vector2(1180f, 30f), 19f, Muted);
+            var close = TextButton(panel, "Close", font, "Đóng (Esc)", new Vector2(1664f, 900f), new Vector2(180f, 46f), 21f);
 
             var so = new SerializedObject(screen);
             void S(string f, Object v) => so.FindProperty(f).objectReferenceValue = v;
@@ -781,10 +781,9 @@ namespace Invasion.EditorTools
             S("closeButton", close);
             S("skillsPage", skillsPage.gameObject);
             S("equipmentPage", equipPage.gameObject);
-            S("pageTitle", pageTitle);
-            S("pageNote", pageNote);
             S("rowContainer", rows);
             S("rowTemplate", rowTemplate);
+            S("statsPanel", statsPanel);
             S("materialContainer", mats);
             S("materialTemplate", mat.gameObject);
             so.ApplyModifiedPropertiesWithoutUndo();
@@ -819,6 +818,41 @@ namespace Invasion.EditorTools
             effect.fontSizeMax = 20f;
             effect.textWrappingMode = TextWrappingModes.Normal;
             effect.overflowMode = TextOverflowModes.Ellipsis;
+            // Thanh chỉ số (thay dòng chữ hiệu ứng): lưới 2 x 2, mỗi ô = tên · thanh (vàng = đang có, xanh = tăng ở bậc kế) · giá trị.
+            var statBars = new StatBarView[4];
+            for (int i = 0; i < statBars.Length; i++)
+            {
+                // vị trí/bề rộng ô do UpgradeRowView xếp lúc chạy (1 cột khi ít chỉ số, 2 cột khi nhiều)
+                var cell = InventoryBuilder.Place(new GameObject($"Stat{i}", typeof(RectTransform)), row,
+                    new Vector2(160f + (i % 2)*280f, 84f + (i / 2)*27f), new Vector2(266f, 26f));
+                var statLabel = InventoryBuilder.Label(cell, "Label", font, "", Vector2.zero, new Vector2(84f, 26f), 17f, new Color(0.86f, 0.9f, 0.95f));
+                statLabel.enableAutoSizing = true;
+                statLabel.fontSizeMin = 11f;
+                statLabel.fontSizeMax = 17f;
+                var statFill = InventoryBuilder.Bar(cell, "Bar", new Vector2(86f, 8f), new Vector2(92f, 11f), Gold);
+                statFill.parent.GetComponent<Image>().color = new Color(0.22f, 0.29f, 0.4f, 0.95f);
+                var statGain = new GameObject("Gain", typeof(RectTransform)).GetComponent<RectTransform>();
+                statGain.SetParent(statFill.parent, false);
+                statGain.anchorMin = Vector2.zero;
+                statGain.anchorMax = new Vector2(0f, 1f);
+                statGain.offsetMin = statGain.offsetMax = Vector2.zero;
+                var gainImage = statGain.gameObject.AddComponent<Image>();
+                gainImage.color = new Color(0.49f, 0.95f, 0.6f);
+                gainImage.raycastTarget = false;
+                var statValue = InventoryBuilder.Label(cell, "Value", font, "", new Vector2(182f, 0f), new Vector2(86f, 26f), 16f, Gold);
+                statValue.richText = true;
+                statValue.enableAutoSizing = true;
+                statValue.fontSizeMin = 10f;
+                statValue.fontSizeMax = 16f;
+                statValue.textWrappingMode = TextWrappingModes.NoWrap;
+                statBars[i] = cell.gameObject.AddComponent<StatBarView>();
+                var statSo = new SerializedObject(statBars[i]);
+                statSo.FindProperty("label").objectReferenceValue = statLabel;
+                statSo.FindProperty("fill").objectReferenceValue = statFill;
+                statSo.FindProperty("gain").objectReferenceValue = statGain;
+                statSo.FindProperty("value").objectReferenceValue = statValue;
+                statSo.ApplyModifiedPropertiesWithoutUndo();
+            }
             var desc = InventoryBuilder.Label(row, "Description", font, "", new Vector2(706f, 10f), new Vector2(440f, 76f), 18f,
                 new Color(0.86f, 0.9f, 0.95f), TextAlignmentOptions.TopLeft);
             desc.fontStyle = FontStyles.Normal;
@@ -864,6 +898,7 @@ namespace Invasion.EditorTools
             S("levelText", level);
             S("levelFill", levelFill);
             S("effectText", effect);
+            SetArray(so.FindProperty("statBars"), statBars);
             S("descriptionText", desc);
             S("costLabel", costLabel);
             SetArray(so.FindProperty("costIcons"), icons);

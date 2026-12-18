@@ -123,7 +123,7 @@ MonoBehaviour:
       speedMultiplier: 1.12
   startingArmor: armor_basic
   gunDisplayName: "S\xFAng tia"
-  gunDescription: "L\u1EAFp th\xEAm n\xF2ng ph\u1EE5 \u0111\u1EC3 b\u1EAFn x\xF2e nhi\u1EC1u tia m\u1ED9t l\xFAc. N\xF2ng th\u1EE9 ba c\u1EA7n r\u0103ng boss c\xE1 m\u1EADp."
+  gunDescription: 
   gunIcon: {fileID: 21300000, guid: e746b4e34159e1445885e0c641299bac, type: 3}
   gunTiers:
   - cost: []

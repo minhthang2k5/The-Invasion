@@ -26,6 +26,18 @@ namespace Invasion.UI
         [SerializeField] private TMP_Text levelText;
         [SerializeField] private RectTransform levelFill;
         [SerializeField] private TMP_Text effectText;
+        [Tooltip("Thanh chỉ số thay cho dòng chữ hiệu ứng (giáp/súng/đá). Không có thanh nào = dùng effectText.")]
+        [SerializeField] private StatBarView[] statBars;
+        [Header("Xếp thanh chỉ số (tọa độ trong dòng, y hướng xuống)")]
+        [SerializeField] private Vector2 statOrigin = new Vector2(160f, 84f);
+        [SerializeField] private float statAreaWidth = 540f;
+        [SerializeField] private float statRowHeight = 26f;
+        [SerializeField] private float statRowGap = 2f;
+        [SerializeField] private float statColumnGap = 22f;
+        [Tooltip("Cỡ chữ chung của tên và giá trị mọi thanh (không tự co, để các thanh cùng cỡ).")]
+        [SerializeField] private float statFontSize = 17f;
+        [Tooltip("Khoảng hở giữa tên, thanh và giá trị.")]
+        [SerializeField] private float statInnerGap = 12f;
         [SerializeField] private TMP_Text descriptionText;
         [SerializeField] private TMP_Text costLabel;
         [SerializeField] private Image[] costIcons;
@@ -40,6 +52,20 @@ namespace Invasion.UI
         [SerializeField] private Color lockedColor = new Color(0.5f, 0.55f, 0.62f);
         [SerializeField] private Color enoughColor = new Color(0.55f, 0.95f, 0.6f);
         [SerializeField] private Color missingColor = new Color(1f, 0.45f, 0.4f);
+
+        /// <summary>Rê chuột lên nút chính / nút phụ -> gọi onPrimary / onSecondary (vd xem trước chỉ số); rời nút -> onExit.</summary>
+        public void SetHover(Action onPrimary, Action onSecondary, Action onExit)
+        {
+            Hook(primaryButton, onPrimary, onExit);
+            if (secondaryButton != null) Hook(secondaryButton, onSecondary, onExit);
+        }
+
+        private static void Hook(Button button, Action enter, Action exit)
+        {
+            if (!button.TryGetComponent(out PointerHover hover)) hover = button.gameObject.AddComponent<PointerHover>();
+            hover.Entered = enter;
+            hover.Exited = exit;
+        }
 
         public void Bind(Action onPrimary, Action onSecondary)
         {
@@ -82,6 +108,31 @@ namespace Invasion.UI
                 costIcons[i].enabled = line.item.icon != null;
                 costTexts[i].text = $"{line.have}/{line.need}";
                 costTexts[i].color = line.have >= line.need ? enoughColor : missingColor;
+            }
+        }
+
+        /// <summary>Vẽ chỉ số thành thanh (hiện tại + phần tăng ở bậc kế tiếp). stats rỗng = hiện chữ hiệu ứng như cũ.</summary>
+        public void ShowStats(IList<StatLine> stats)
+        {
+            int n = statBars != null && stats != null ? Mathf.Min(stats.Count, statBars.Length) : 0;
+            effectText.gameObject.SetActive(n == 0);
+            if (statBars == null) return;
+            int columns = n <= 2 ? 1 : 2;                       // ít chỉ số -> 1 cột rộng, thanh dài dễ nhìn
+            float width = (statAreaWidth - (columns - 1)*statColumnGap)/columns;
+            // bề rộng tên/giá trị = chữ dài nhất trong dòng -> các thanh thẳng hàng, chữ không bị co nhỏ
+            Vector2 lv = Vector2.zero;
+            for (int i = 0; i < n; i++) lv = Vector2.Max(lv, statBars[i].Measure(stats[i], statFontSize));
+            lv += new Vector2(2f, 2f);
+            for (int i = 0; i < statBars.Length; i++)
+            {
+                if (i >= n)
+                {
+                    statBars[i].Hide();
+                    continue;
+                }
+                var at = statOrigin + new Vector2((i % columns)*(width + statColumnGap), (i / columns)*(statRowHeight + statRowGap));
+                statBars[i].Layout(at, width, statRowHeight, lv.x, lv.y, statInnerGap);
+                statBars[i].Show(stats[i]);
             }
         }
 

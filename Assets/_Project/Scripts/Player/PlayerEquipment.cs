@@ -28,6 +28,10 @@ namespace Invasion.Player
         public event Action Changed;
 
         public EquipmentConfig Config => config;
+        /// <summary>Sát thương một viên của súng đang cầm (WeaponConfig.damage), chưa nhân nâng cấp. 0 = chưa có súng.</summary>
+        public float GunBaseDamage => combat != null && combat.Gun != null ? combat.Gun.damage : 0f;
+        /// <summary>Hệ số sát thương từ đá đỏ (1 = không gắn).</summary>
+        public float GunDamageMultiplier => 1f + GemTotal(GemStat.Damage);
         /// <summary>true khi đang đứng bên trong trạm (StationInterior bật/tắt).</summary>
         public bool InStation { get; set; }
         /// <summary>Kho trạm đang mở (để trả chi phí từ kho). Null khi ở ngoài.</summary>

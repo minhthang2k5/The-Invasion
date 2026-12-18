@@ -180,7 +180,9 @@ def main():
     g0, _ = grate(False); g1, _ = grate(True); save(g0, 'grate_off'); save(g1, 'grate_on')
     lamp, (lw, lh, lcy) = chandelier_lamp(); save(lamp, 'crystal_lamp'); save(chain_tile(), 'chain')
     for i, s in enumerate(shards()): save(s, f'shard_{i}')
-    save(warn_ring(), 'warn_ring'); save(boss_door(), 'boss_door')
+    save(warn_ring(), 'warn_ring')
+    import door_layers   # cửa đại sảnh boss tách lớp: nền, hai cánh, huy hiệu (CastleGate-style mở cửa bằng E)
+    db, dl, dr, dm = door_layers.make_layers(); save(db, 'boss_door'); save(dl, 'boss_door_leaf_l'); save(dr, 'boss_door_leaf_r'); save(dm, 'boss_door_medal')
     meta = dict(layer_ppu=90, pad=PAD, wall=[480, 820], colonnade=[320, 820], pillars=[1280, 820], foreground=[2400, 820], floor=[256, 108],
                 trap_ppu=89.5, jaw=dict(w=jw, h=jh, base=jb), lamp=dict(w=lw, h=lh, cy=lcy))
     json.dump(meta, open(os.path.join(OUT, 'zone4.json'), 'w'), indent=1); print('xong', meta)

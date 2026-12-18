@@ -79,7 +79,7 @@ namespace Invasion.EditorTools
             var khu4 = GameObject.Find("Khu4").transform;
             Gate(khu4, "Transition_Khu4_Boss", new Vector2(X0 + 116f, FloorY + 3.1f), new Vector2(1.6f, 6.2f),
                 new Vector2(BX0 + 4.5f, FloorY + 2.5f), entry, "ĐẠI SẢNH", "Ngai của Vua người cá", bubble);
-            Gate(zone, "Transition_Boss_Khu4", new Vector2(BX0, FloorY + Height * 0.5f), new Vector2(0.5f, Height),
+            Gate(zone, "Transition_Boss_Khu4", new Vector2(BX0 + 3.2f, FloorY + 3.1f), new Vector2(1.6f, 6.2f),   // ngay trước cửa ra (BossDoorBuilder), khoá tới khi cửa mở
                 new Vector2(X0 + 112.5f, FloorY + 2.5f), guards, "KHU 4", "Tiền sảnh lâu đài", bubble);
             foreach (float u in new[] { 9f, 31f })
                 Spawn(zone, Prefabs + "/Interactables/OxygenPoint.prefab", "OxygenPoint_Hall", new Vector2(BX0 + u, FloorY + 0.8f));

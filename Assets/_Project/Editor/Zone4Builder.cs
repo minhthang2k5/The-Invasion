@@ -77,6 +77,7 @@ namespace Invasion.EditorTools
             PlacePoints(zone, khu3.transform, z3);
             Camera(z3);
             BossHall(z3);
+            BossDoorBuilder.Apply();   // cửa đại sảnh boss mở bằng E (huy hiệu đinh ba xoay, hai cánh mở)
 
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
@@ -353,7 +354,7 @@ namespace Invasion.EditorTools
             Hint(zone, new Vector2(X0 + 38f, FloorY + 4f), new Vector2(3f, 8f), "Lỗ thông hơi dưới sàn: hơi nóng sắp phun lên tận trần");
             Hint(zone, new Vector2(X0 + 60f, FloorY + 4f), new Vector2(3f, 8f), "Xích đèn chùm đang rung: tránh khỏi vòng đỏ dưới sàn");
             Hint(zone, new Vector2(X0 + 86f, FloorY + 4f), new Vector2(3f, 8f), "Người cá lính canh phía trước, chúng đuổi rất nhanh");
-            Hint(zone, new Vector2(X0 + 112f, FloorY + 4f), new Vector2(3f, 8f), "Cửa đại sảnh boss: bước vào để gặp Vua người cá");
+            Hint(zone, new Vector2(X0 + 112f, FloorY + 4f), new Vector2(3f, 8f), "Cửa đại sảnh boss: nhấn E để mở cửa gặp Vua người cá");
         }
 
         // Nhấn E gần cổng: song sắt kéo lên, cổng mở rồi mới bơi vào được (lối sang Khu 4 bật sau khi mở).

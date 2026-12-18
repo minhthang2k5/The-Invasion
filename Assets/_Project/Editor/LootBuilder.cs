@@ -24,6 +24,8 @@ namespace Invasion.EditorTools
         public const string FishRedTable = LootDir + "/Loot_FishRed.asset";
         public const string ChestCommonTable = LootDir + "/Loot_ChestCommon.asset";
         public const string ChestBranchTable = LootDir + "/Loot_ChestBranch.asset";
+        public const string JellyPurpleTable = LootDir + "/Loot_JellyPurple.asset";
+        public const string CrabOrangeTable = LootDir + "/Loot_CrabOrange.asset";
 
         [MenuItem("Invasion/B/4. Dựng bảng rơi đồ + cá thử (đặt vào _Sandbox_B)")]
         public static void BuildFromMenu()
@@ -39,7 +41,17 @@ namespace Invasion.EditorTools
             var scene = EditorSceneManager.OpenScene(SandboxPath);
             InventoryBuilder.PopulateSandbox(); // đặt lại rương (gọi PopulateSandbox bên dưới)
             EditorSceneManager.SaveScene(scene);
-            Debug.Log("[LootBuilder] Xong. Mở _Sandbox_B, bắn cá đỏ để xem rơi đồ; rương A/B có thêm món ngẫu nhiên.");
+            Debug.Log("[LootBuilder] Xong. Bảng rơi đồ: cá đỏ, sứa tím, cua cam, 2 loại rương. Mở _Sandbox_B, bắn cá đỏ để xem rơi đồ.");
+        }
+
+        /// <summary>Chỉ tạo bảng rơi đồ còn thiếu và đăng ký vào LootRegistry; không đụng prefab hay scene.</summary>
+        [MenuItem("Invasion/B/4b. Cập nhật bảng rơi đồ (sứa, cua...)")]
+        public static void BuildTablesFromMenu()
+        {
+            Build();
+            var registry = AssetDatabase.LoadAssetAtPath<LootRegistry>(RegistryPath);
+            Debug.Log($"[LootBuilder] LootRegistry có {registry.enemies.Count} loại quái: " +
+                      string.Join(", ", registry.enemies.ConvertAll(e => $"{e.enemyId} ({(e.table != null ? e.table.xp : 0)} XP)")));
         }
 
         public static void Build()
@@ -51,6 +63,24 @@ namespace Invasion.EditorTools
                 Add(t.random, "gem_blue", 1, 1, 0.25f);
                 Add(t.random, "gem_green", 1, 1, 0.1f);
                 t.maxRandomDrops = 2;
+            });
+            // Sứa tím (50 máu, bắn điện từ xa): rơi đá nhiều hơn kim loại.
+            var jelly = Table(JellyPurpleTable, t =>
+            {
+                Add(t.random, "gem_blue", 1, 1, 0.4f);
+                Add(t.random, "metal_silver", 1, 2, 0.35f);
+                Add(t.random, "gem_yellow", 1, 1, 0.12f);
+                t.maxRandomDrops = 2;
+                t.xp = 15;
+            });
+            // Cua cam (100 máu, đỡ đòn): khó hạ hơn nên rơi nhiều và quý hơn.
+            var crab = Table(CrabOrangeTable, t =>
+            {
+                Add(t.random, "metal_silver", 1, 3, 0.65f);
+                Add(t.random, "metal_gold", 1, 1, 0.3f);
+                Add(t.random, "gem_red", 1, 1, 0.15f);
+                t.maxRandomDrops = 2;
+                t.xp = 25;
             });
             Table(ChestCommonTable, t =>
             {
@@ -73,10 +103,18 @@ namespace Invasion.EditorTools
                 registry = ScriptableObject.CreateInstance<LootRegistry>();
                 AssetDatabase.CreateAsset(registry, RegistryPath);
             }
-            if (registry.Get("fish_red") == null)
-                registry.enemies.Add(new LootRegistry.Entry { enemyId = "fish_red", table = fish });
+            Register(registry, "fish_red", fish);
+            Register(registry, "jelly_purple", jelly);
+            Register(registry, "crab_orange", crab);
             EditorUtility.SetDirty(registry);
             AssetDatabase.SaveAssets();
+        }
+
+        /// <summary>Thêm dòng id quái → bảng nếu registry chưa có id đó (không đè dòng nhóm đã chỉnh).</summary>
+        private static void Register(LootRegistry registry, string enemyId, LootTable table)
+        {
+            if (table != null && registry.Get(enemyId) == null)
+                registry.enemies.Add(new LootRegistry.Entry { enemyId = enemyId, table = table });
         }
 
         private static LootTable Table(string path, System.Action<LootTable> fill)

@@ -23,6 +23,7 @@ namespace Invasion.UI
         private bool hasStatusHud; // StatusHUD (uGUI) đã vẽ máu/oxy/dash
         private bool hasNoticeHud; // PromptToastHUD (uGUI) đã vẽ gợi ý tương tác và thông báo
         private bool hasPauseMenu; // PauseMenu (uGUI) đã vẽ màn tạm dừng
+        private bool hasObjectiveHud; // ObjectiveHUD (uGUI) đã vẽ mục tiêu và "Vùng an toàn"
         private bool hasXpHud;     // ProgressHUD (uGUI) đang chiếm góc trên trái
         private GUIStyle label, center, big;
         private Texture2D white;
@@ -33,6 +34,7 @@ namespace Invasion.UI
             hasStatusHud = FindAnyObjectByType<StatusHUD>() != null;
             hasNoticeHud = FindAnyObjectByType<PromptToastHUD>() != null;
             hasPauseMenu = FindAnyObjectByType<PauseMenu>() != null;
+            hasObjectiveHud = FindAnyObjectByType<ObjectiveHUD>() != null;
             hasXpHud = FindAnyObjectByType<XpBarHUD>() != null;
             var player = FindAnyObjectByType<PlayerHealth>();
             if (health == null) health = player;
@@ -93,8 +95,11 @@ namespace Invasion.UI
                 top = Mathf.Max(top, 152f * scale);
             }
 
-            GUI.Label(new Rect(left, top, 600, 26), $"Mục tiêu: {Objectives.Main ?? objective}", label);
-            if (oxygen.InSafeZone) GUI.Label(new Rect(left, top + 26, 300, 26), "● Vùng an toàn", label);
+            if (!hasObjectiveHud)
+            {
+                GUI.Label(new Rect(left, top, 600, 26), $"Mục tiêu: {Objectives.Main ?? objective}", label);
+                if (oxygen.InSafeZone) GUI.Label(new Rect(left, top + 26, 300, 26), "● Vùng an toàn", label);
+            }
             DrawOverlays();
         }
 

@@ -49,6 +49,7 @@ namespace Invasion.EditorTools
             Sprite trident = ImportSingle("water_trident.png", TridentPpu, new Vector2(0.5f, 1f)); // pivot ở đầu ba nhánh
 
             BossConfig config = LoadOrCreateConfig();
+            AssignSounds(config);
 
             var root = new GameObject("MermaidBossP1");
             var rb = root.AddComponent<Rigidbody2D>();
@@ -58,6 +59,12 @@ namespace Invasion.EditorTools
             col.direction = CapsuleDirection2D.Vertical;
             col.offset = new Vector2(0f, 2.4f);
             col.size = new Vector2(1.8f, 4.2f);
+
+            // Âm thanh: AudioSource 2D + kênh âm lượng "Hiệu ứng" (Cài đặt) như quái khác.
+            var audio = root.AddComponent<AudioSource>();
+            audio.playOnAwake = false;
+            audio.spatialBlend = 0f;
+            root.AddComponent<Invasion.Audio.AudioChannelVolume>();
 
             var bodyGo = new GameObject("Body");
             bodyGo.transform.SetParent(root.transform, false);
@@ -200,6 +207,22 @@ namespace Invasion.EditorTools
             SerializedProperty arr = clip.FindPropertyRelative("frames");
             arr.arraySize = frames.Length;
             for (int i = 0; i < frames.Length; i++) arr.GetArrayElementAtIndex(i).objectReferenceValue = frames[i];
+        }
+
+        private const string SfxDir = "Assets/_Project/Audio/SFX/Boss";
+
+        private static void AssignSounds(BossConfig config)
+        {
+            AudioClip Clip(string name) => AssetDatabase.LoadAssetAtPath<AudioClip>($"{SfxDir}/boss_{name}.mp3");
+            config.thrustSound = Clip("thrust");
+            config.slashSound = Clip("slash");
+            config.castSound = Clip("cast");
+            config.rainImpactSound = Clip("rain");
+            config.dashSound = Clip("dash");
+            config.hurtSound = Clip("hurt");
+            config.defeatSound = Clip("defeat");
+            EditorUtility.SetDirty(config);
+            AssetDatabase.SaveAssets();
         }
 
         private static BossConfig LoadOrCreateConfig()

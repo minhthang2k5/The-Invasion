@@ -12,7 +12,7 @@ namespace Invasion.Boss
     //   Slash   - chém xuống, sinh lưỡi liềm năng lượng bay về phía người chơi (hướng khoá trước khi chém)
     //   Rain    - giơ đinh ba, báo trước, rồi nhiều cây đinh ba nước rơi so le
     // Ảnh gốc của boss quay sang TRÁI. Mọi số cân bằng nằm trong BossConfig.
-    [RequireComponent(typeof(Rigidbody2D), typeof(Collider2D))]
+    [RequireComponent(typeof(Rigidbody2D), typeof(Collider2D), typeof(AudioSource))]
     public class MermaidBossP1 : MonoBehaviour, IDamageable
     {
         [System.Serializable]
@@ -47,6 +47,8 @@ namespace Invasion.Boss
         private Collider2D hitbox;
         private PlayerHealth player;
         private SpriteRenderer barBack, barFill;
+        private AudioSource sound;
+        private float hurtSoundTimer;
 
         private State state = State.Dormant;
         private Attack attack, lastAttack = (Attack)(-1);
@@ -76,6 +78,7 @@ namespace Invasion.Boss
         {
             rb = GetComponent<Rigidbody2D>();
             hitbox = GetComponent<Collider2D>();
+            sound = GetComponent<AudioSource>();
             rb.bodyType = RigidbodyType2D.Kinematic;
             home = transform.position;
             bodyHome = body.transform.localPosition;
@@ -128,6 +131,11 @@ namespace Invasion.Boss
             if (state == State.Defeated || amount <= 0f) return;
             if (state == State.Dormant) Engage();   // bị bắn từ xa cũng đánh thức boss
             health = Mathf.Max(0f, health - amount);
+            if (health > 0f && hurtSoundTimer <= 0f)
+            {
+                PlaySfx(config.hurtSound, 0.7f);
+                hurtSoundTimer = 0.4f;   // đạn bắn dồn dập: không phát tiếng đau mỗi viên
+            }
             flashTimer = 0.09f;
             barTimer = 3f;
             if (health <= 0f) Defeat();
@@ -145,6 +153,7 @@ namespace Invasion.Boss
             state = State.Defeated;
             hitbox.enabled = false;
             fadeTimer = 1.6f;
+            PlaySfx(config.defeatSound);
             rainRemaining = 0;
             ClearHazards();
             if (persistDefeat) GameProgress.SetFlag(DefeatFlag);
@@ -159,6 +168,7 @@ namespace Invasion.Boss
             if (dt <= 0f || config == null) return;
 
             UpdateVisuals(dt);
+            if (hurtSoundTimer > 0f) hurtSoundTimer -= dt;
             if (state != State.Defeated && PlayerInReach) UpdateRain(dt);
 
             switch (state)
@@ -260,7 +270,15 @@ namespace Invasion.Boss
             float a = Mathf.Clamp01(fadeTimer / 1.6f);
             body.color = new Color(1f, 1f, 1f, a);
             SetBarVisible(false);
-            if (fadeTimer <= 0f) gameObject.SetActive(false);
+            if (fadeTimer > 0f) return;
+            // Mờ hẳn: ẩn hình, nhưng chờ tiếng gục phát xong mới tắt object (tắt sớm sẽ cắt tiếng).
+            body.enabled = false;
+            if (sound == null || !sound.isPlaying) gameObject.SetActive(false);
+        }
+
+        private void PlaySfx(AudioClip clip, float volume = 1f)
+        {
+            if (clip != null && sound != null) sound.PlayOneShot(clip, volume * config.sfxVolume);
         }
 
         // ---------------------------------------------------------------- chọn và chạy đòn
@@ -314,14 +332,20 @@ namespace Invasion.Boss
         {
             switch (attack)
             {
+                case Attack.Thrust:
+                    if (frame == config.thrustSoundFrame) PlaySfx(config.thrustSound);
+                    break;
                 case Attack.Slash:
+                    if (frame == config.slashSoundFrame) PlaySfx(config.slashSound);
                     if (frame == config.slashLockFrame) LockAim();
                     if (frame == config.slashFireFrame) FireWave();
                     break;
                 case Attack.Rain:
+                    if (frame == config.castSoundFrame) PlaySfx(config.castSound);
                     if (frame == config.rainCastFrame) SummonRain();
                     break;
                 case Attack.Dash:
+                    if (frame == config.dashSoundFrame) PlaySfx(config.dashSound);
                     if (frame == config.dashLockFrame) LockDash();
                     break;
             }
@@ -386,7 +410,8 @@ namespace Invasion.Boss
             float x = player != null ? player.transform.position.x : (arenaLeft + arenaRight) * 0.5f;
             x = Mathf.Clamp(x, arenaLeft, arenaRight);
             TridentStrike.Fire(tridentSprite, x, floorY, config.rainWarn, config.rainFall,
-                config.rainSpawnHeight, config.rainWidth, config.rainHeight, config.rainDamage, config.rainLinger);
+                config.rainSpawnHeight, config.rainWidth, config.rainHeight, config.rainDamage, config.rainLinger,
+                sound, config.rainImpactSound, config.sfxVolume);
             rainRemaining--;
             rainTimer = config.rainInterval;
         }

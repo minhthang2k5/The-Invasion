@@ -9,11 +9,14 @@ namespace Invasion.Boss
 
         private SpriteRenderer trident, warn;
         private Phase phase;
-        private float x, floorY, spawnHeight, width, height, damage, warnTime, fallTime, linger, t;
+        private float x, floorY, spawnHeight, width, height, damage, warnTime, fallTime, linger, t, volume;
+        private AudioSource source;
+        private AudioClip impactSound;
 
         /// <param name="warnTime">Tổng thời gian cảnh báo trước khi cây này bắt đầu rơi (đã gồm độ so le).</param>
         public static void Fire(Sprite tridentSprite, float x, float floorY, float warnTime, float fallTime,
-            float spawnHeight, float width, float height, float damage, float linger)
+            float spawnHeight, float width, float height, float damage, float linger,
+            AudioSource source = null, AudioClip impactSound = null, float volume = 1f)
         {
             var go = new GameObject("TridentStrike");
             var strike = go.AddComponent<TridentStrike>();
@@ -26,6 +29,9 @@ namespace Invasion.Boss
             strike.height = height;
             strike.damage = damage;
             strike.linger = linger;
+            strike.source = source;
+            strike.impactSound = impactSound;
+            strike.volume = volume;
 
             // Vòng cảnh báo trên sàn.
             var w = new GameObject("Warning");
@@ -79,6 +85,11 @@ namespace Invasion.Boss
                         t = 0f;
                         // Khoảnh khắc cắm xuống: cột sát thương từ sàn lên.
                         BossFx.HitPlayerInBox(new Vector2(x, floorY + height * 0.5f), new Vector2(width, height), damage);
+                        if (source != null && impactSound != null)
+                        {
+                            source.pitch = 1f;
+                            source.PlayOneShot(impactSound, volume);
+                        }
                     }
                     break;
                 }

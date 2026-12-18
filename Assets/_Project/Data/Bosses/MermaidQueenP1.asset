@@ -46,6 +46,36 @@ MonoBehaviour:
   rainHeight: 7
   rainDamage: 30
   rainLinger: 0.9
+  dashMinRange: 3
+  dashMaxRange: 10
+  dashWeight: 1.1
+  dashLockFrame: 12
+  dashMoveFrom: 16
+  dashMoveTo: 50
+  dashHitFrom: 18
+  dashHitTo: 50
+  dashRecoverFrame: 53
+  dashSpeed: 9
+  dashHitSize: {x: 4.5, y: 1.8}
+  dashDamage: 30
+  dashAimYOffset: 0.4
+  dashMaxLift: 2.5
+  chaseSpeed: 3.5
+  chaseDistance: 3.5
+  verticalSpeed: 2
+  chaseAimYOffset: 1
+  thrustSound: {fileID: 8300000, guid: 58a88a313cb8b824da446c14558fcd76, type: 3}
+  slashSound: {fileID: 8300000, guid: 25d8f64f0c350484ea3f4a4904d1707a, type: 3}
+  castSound: {fileID: 8300000, guid: 390ac5d67ac3f564391a113ce1e9e1e1, type: 3}
+  rainImpactSound: {fileID: 8300000, guid: 1f21a860e09402746adc50c7f1f712f4, type: 3}
+  dashSound: {fileID: 8300000, guid: da2b3a27bf95db84788958c8f4996738, type: 3}
+  hurtSound: {fileID: 8300000, guid: f422059b55d6f2e42aee968f20b76214, type: 3}
+  defeatSound: {fileID: 8300000, guid: a40c2ff41f2a3884d8a9f5b76246ab2c, type: 3}
+  sfxVolume: 0.9
+  thrustSoundFrame: 25
+  slashSoundFrame: 24
+  castSoundFrame: 8
+  dashSoundFrame: 14
   bobAmplitude: 0.15
   bobSpeed: 1.4
   barWidth: 3.2

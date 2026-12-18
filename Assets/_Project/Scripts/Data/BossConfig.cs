@@ -95,6 +95,21 @@ namespace Invasion.Data
         [Tooltip("Nhích thân boss lên so với tầm người chơi khi bơi áp sát.")]
         public float chaseAimYOffset = 1.0f;
 
+        [Header("Âm thanh (gán bằng menu Invasion/Boss/Nữ vương P1/1)")]
+        public AudioClip thrustSound;
+        public AudioClip slashSound;
+        public AudioClip castSound;
+        public AudioClip rainImpactSound;
+        public AudioClip dashSound;
+        public AudioClip hurtSound;
+        public AudioClip defeatSound;
+        [Range(0f, 1f)] public float sfxVolume = 0.9f;
+        [Tooltip("Frame của từng clip mà tại đó tiếng đòn bắt đầu phát (tiếng vút phải đi trước cú trúng).")]
+        public int thrustSoundFrame = 25;
+        public int slashSoundFrame = 24;
+        public int castSoundFrame = 8;
+        public int dashSoundFrame = 14;
+
         [Header("Hiển thị")]
         public float bobAmplitude = 0.15f;
         public float bobSpeed = 1.4f;

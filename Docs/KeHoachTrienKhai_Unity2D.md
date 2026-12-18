@@ -91,7 +91,7 @@ Mỗi ngày merge vào `main` ít nhất một lần khi game vẫn chạy đư�
 |---|---|---|
 | 8 | **Boss cá mập** phase 1: lao ngang có vệt báo hướng | Dựng **Khu 3**: dòng chảy, gai, công tắc/cửa, nhánh trên (sứa) / dưới (cá mập) |
 | 9 | Boss cá mập phase 2: **quét đuôi**, thanh máu boss, rơi vật phẩm đặc biệt | Dựng **Khu 4**: arena, 2 điểm oxy, trạm B mở sau boss |
-| 10 | **Hệ nâng cấp đầy đủ**: 3 giáp, kim loại bạc/vàng/kim cương, 4 loại đá | **UI nâng cấp ở trạm** (UI-BASE-01), màn kết quả chiếm căn cứ (UI-RESULT-01) |
+| 10 | **Khu 3** (đổi việc với B) | **Bên trong trạm** (UI-BASE-01): đi bộ, NPC, hòm đồ chung, máy nâng cấp; **hệ nâng cấp đầy đủ**: 3 giáp, kim loại bạc/vàng/kim cương, 4 loại đá, súng 1/2/3 tia; màn kết quả chiếm căn cứ (UI-RESULT-01) |
 | 11 | **Súng 2/3 tia**, nâng sát thương/tốc bắn | **Âm thanh**: 7 trạng thái nhạc + chuyển mờ, SFX đầy đủ, AudioMixer |
 | 12 | **Save/Load đầy đủ**: túi đồ, giáp, nâng cấp, khu đã mở, xử lý file hỏng | **Bộ đàm + cắt cảnh** mở đầu và sau boss cá mập (Timeline), phụ đề, nhật ký |
 | 13 | **Đổi phím** (rebinding, cảnh báo trùng phím) + **tay cầm** | **Lồng tiếng** TTS, chế độ **tương phản cao** |

@@ -15,7 +15,9 @@ namespace Invasion.Player
         public OxygenConfig Config => config;
         /// <summary>Oxy cộng thêm từ nâng cấp (MEC-08).</summary>
         public float BonusMaxOxygen { get; set; }
-        public float Max => config.baseMaxOxygen + BonusMaxOxygen;
+        /// <summary>Oxy cộng thêm từ giáp + đá xanh dương (PlayerEquipment).</summary>
+        public float GearBonusOxygen { get; set; }
+        public float Max => config.baseMaxOxygen + BonusMaxOxygen + GearBonusOxygen;
         public float Current { get; private set; }
         public float Normalized => Max > 0f ? Current / Max : 0f;
         public bool IsFull => Current >= Max - 0.01f;

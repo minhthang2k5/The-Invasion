@@ -6,7 +6,7 @@ using UnityEngine;
 namespace Invasion.Player
 {
     /// <summary>
-    /// MEC-07 (XP) + MEC-08 (điểm kỹ năng): cộng XP, lên cấp → +1 điểm kỹ năng, nâng kỹ năng chỉ ở trạm an toàn.
+    /// MEC-07 (XP) + MEC-08 (điểm kỹ năng): cộng XP, lên cấp → +1 điểm kỹ năng, nâng kỹ năng chỉ khi ở bên trong trạm.
     /// Chỉ lưu tổng XP và cấp từng kỹ năng (GameProgress.Data); cấp người chơi và điểm còn lại luôn tính lại từ đó,
     /// nên chỉnh bảng XP trong ProgressionConfig không làm hỏng bản lưu.
     /// Chống farm: nguồn XP có khóa (vd chỗ spawn của quái) chỉ cho XP lần đầu, đánh dấu bằng flag "xp:{khóa}".
@@ -30,7 +30,8 @@ namespace Invasion.Player
         public bool IsMaxLevel => XpForNextLevel == 0;
         public float LevelProgress01 => IsMaxLevel ? 1f : (float)XpIntoLevel / XpForNextLevel;
         public int SkillPoints => Mathf.Max(0, (Level - 1) - SpentPoints);
-        public bool InSafeZone => oxygen == null || oxygen.InSafeZone;
+        /// <summary>true khi người chơi đang ở bên trong trạm (StationInterior bật/tắt). Chỉ khi đó mới nâng được kỹ năng.</summary>
+        public bool InStation { get; set; }
 
         private int SpentPoints
         {
@@ -101,8 +102,8 @@ namespace Invasion.Player
             {
                 int gained = Level - before;
                 GameEvents.RaiseToast(gained > 1
-                        ? $"Lên cấp {Level}! +{gained} điểm kỹ năng – nâng ở trạm (Tab, trang Kỹ năng)"
-                        : $"Lên cấp {Level}! +1 điểm kỹ năng – nâng ở trạm (Tab, trang Kỹ năng)",
+                        ? $"Lên cấp {Level}! +{gained} điểm kỹ năng – nâng bên trong trạm"
+                        : $"Lên cấp {Level}! +1 điểm kỹ năng – nâng bên trong trạm",
                     ToastKind.Success);
                 GameEvents.RaiseLeveledUp(Level);
             }
@@ -119,7 +120,7 @@ namespace Invasion.Player
             string reason =
                 level >= skill.maxLevel ? $"{skill.displayName} đã đạt cấp tối đa" :
                 SkillPoints <= 0 ? "Chưa có điểm kỹ năng – hạ quái, mở rương để lên cấp" :
-                !InSafeZone ? "Chỉ nâng cấp được ở trạm an toàn" :
+                !InStation ? "Chỉ nâng cấp được bên trong trạm – bấm E ở cửa trạm" :
                 null;
             if (reason != null)
             {

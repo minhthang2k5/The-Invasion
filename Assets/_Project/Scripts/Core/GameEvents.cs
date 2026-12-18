@@ -30,6 +30,7 @@ namespace Invasion.Core
         public static event Action<string, int> ItemPicked;   // id vật phẩm, số lượng (HUD nhặt đồ, SFX-LOOT-01)
         public static event Action<int, Vector2> XpGained;    // lượng XP, vị trí nguồn
         public static event Action<int> LeveledUp;            // cấp mới
+        public static event Action<bool> StationChanged;      // true = vừa vào bên trong trạm (UI-BASE-01)
 
         public static void RaisePlayerHit() => PlayerHit?.Invoke();
         public static void RaisePlayerDied() => PlayerDied?.Invoke();
@@ -50,6 +51,7 @@ namespace Invasion.Core
         public static void RaiseItemPicked(string id, int count) => ItemPicked?.Invoke(id, count);
         public static void RaiseXpGained(int amount, Vector2 position) => XpGained?.Invoke(amount, position);
         public static void RaiseLeveledUp(int level) => LeveledUp?.Invoke(level);
+        public static void RaiseStationChanged(bool inside) => StationChanged?.Invoke(inside);
 
         // Xóa listener cũ khi tắt "Domain Reload" trong Enter Play Mode Options.
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -62,6 +64,7 @@ namespace Invasion.Core
             EnemyKilledAt = null;
             XpGained = null;
             LeveledUp = null;
+            StationChanged = null;
             SafeZoneChanged = null;
             CheckpointReached = null;
             Toast = null;

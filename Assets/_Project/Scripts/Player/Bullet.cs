@@ -16,8 +16,14 @@ namespace Invasion.Player
         private Transform owner;
         private Vector2 direction;
         private float travelled;
+        private float damage;
+        private Sprite impact;
 
-        public static void Fire(WeaponConfig config, Transform owner, Vector2 position, Vector2 direction)
+        /// <param name="damage">Sát thương viên này; âm = lấy WeaponConfig.damage (đã nhân nâng cấp thì truyền vào).</param>
+        /// <param name="projectile">Hình đạn thay cho WeaponConfig.projectileSprite (vd màu theo bậc súng); null = mặc định.</param>
+        /// <param name="impactOverride">Hình tia nổ thay cho WeaponConfig.impactSprite; null = mặc định.</param>
+        public static void Fire(WeaponConfig config, Transform owner, Vector2 position, Vector2 direction, float damage = -1f,
+            Sprite projectile = null, Sprite impactOverride = null)
         {
             Bullet bullet = null;
             while (Pool.Count > 0 && bullet == null) bullet = Pool.Pop(); // bỏ viên đã bị hủy khi đổi scene
@@ -32,7 +38,9 @@ namespace Invasion.Player
             bullet.owner = owner;
             bullet.direction = direction.normalized;
             bullet.travelled = 0f;
-            bullet.sr.sprite = config.projectileSprite;
+            bullet.damage = damage >= 0f ? damage : config.damage;
+            bullet.sr.sprite = projectile != null ? projectile : config.projectileSprite;
+            bullet.impact = impactOverride != null ? impactOverride : config.impactSprite;
             bullet.transform.SetPositionAndRotation(position,
                 Quaternion.Euler(0f, 0f, Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg));
             bullet.gameObject.SetActive(true);
@@ -61,11 +69,11 @@ namespace Invasion.Player
                 Vector2 point = Hits[i].distance > 0f ? Hits[i].point : start;
                 if (target != null)
                 {
-                    target.TakeDamage(config.damage, point);
+                    target.TakeDamage(damage, point);
                     // Trúng giáp thì quái tự kêu tiếng đỡ, không phát tiếng trúng thịt của súng.
                     if (!(target is IMeleeTarget) && owner.TryGetComponent(out PlayerCombat combat)) combat.NotifyHit(config);
                 }
-                HitEffect.Spawn(config.impactSprite, point, target != null ? 1f : 0.6f);
+                HitEffect.Spawn(impact, point, target != null ? 1f : 0.6f);
                 Release();
                 return;
             }
@@ -73,7 +81,7 @@ namespace Invasion.Player
             transform.position += (Vector3)(direction * step);
             travelled += step;
             if (travelled < config.range) return;
-            HitEffect.Spawn(config.impactSprite, transform.position, 0.35f, 0.5f); // hết tầm
+            HitEffect.Spawn(impact, transform.position, 0.35f, 0.5f); // hết tầm
             Release();
         }
 

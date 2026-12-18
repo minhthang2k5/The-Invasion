@@ -469,7 +469,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 8736616906307760294}
+  - {fileID: 7097152694972336319}
   - {fileID: 3193288382813185061}
   - {fileID: 5594002487976435144}
   m_Father: {fileID: 6558918774442269199}
@@ -706,7 +706,7 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!1 &3410138195309896131
+--- !u!1 &6442559914704211316
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -714,10 +714,10 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 8736616906307760294}
-  - component: {fileID: 1275658969284434142}
-  - component: {fileID: 7645166282516851615}
-  - component: {fileID: 6329992715860672347}
+  - component: {fileID: 6532216679632355754}
+  - component: {fileID: 2034487734723787534}
+  - component: {fileID: 3071295327051917627}
+  - component: {fileID: 1934829026591767841}
   m_Layer: 0
   m_Name: Border
   m_TagString: Untagged
@@ -725,32 +725,32 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!224 &8736616906307760294
+--- !u!224 &6532216679632355754
 RectTransform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3410138195309896131}
+  m_GameObject: {fileID: 6442559914704211316}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 8296508815230120579}
+  m_Father: {fileID: 7582040649697426093}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1275658969284434142
+--- !u!114 &2034487734723787534
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3410138195309896131}
+  m_GameObject: {fileID: 6442559914704211316}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 306cc8c2b49d7114eaa3623786fc2126, type: 3}
@@ -766,21 +766,21 @@ MonoBehaviour:
   m_LayoutPriority: 1
   m_MaxWidth: -1
   m_MaxHeight: -1
---- !u!222 &7645166282516851615
+--- !u!222 &3071295327051917627
 CanvasRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3410138195309896131}
+  m_GameObject: {fileID: 6442559914704211316}
   m_CullTransparentMesh: 1
---- !u!114 &6329992715860672347
+--- !u!114 &1934829026591767841
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3410138195309896131}
+  m_GameObject: {fileID: 6442559914704211316}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
@@ -974,7 +974,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 7097152694972336319}
+  - {fileID: 6532216679632355754}
   - {fileID: 2520188033677686537}
   - {fileID: 7106615810879626425}
   m_Father: {fileID: 4606180169665969482}
@@ -1073,7 +1073,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Invasion.UI.ToastView
   group: {fileID: 2903373093283512969}
-  border: {fileID: 4102830853295249129}
+  border: {fileID: 1934829026591767841}
   iconBack: {fileID: 2761121990596392494}
   iconText: {fileID: 1200503993655344490}
   message: {fileID: 6111082105754808504}
@@ -1182,7 +1182,7 @@ MonoBehaviour:
   promptGroup: {fileID: 4199586798842550069}
   promptKey: {fileID: 1629759746933664972}
   promptText: {fileID: 1856616048603847256}
-  promptBorder: {fileID: 6329992715860672347}
+  promptBorder: {fileID: 4102830853295249129}
   promptGap: 0.25
   promptColor: {r: 0.55, g: 0.86, b: 0.95, a: 1}
   promptDisabledColor: {r: 0.5, g: 0.55, b: 0.62, a: 1}
@@ -1239,7 +1239,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 7582040649697426093}
+  m_Father: {fileID: 8296508815230120579}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}

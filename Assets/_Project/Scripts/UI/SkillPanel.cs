@@ -10,7 +10,7 @@ namespace Invasion.UI
 {
     /// <summary>
     /// MEC-08 / UI-BASE-01 (GDD 9.2): trang "Kỹ năng" trong màn hành trang (Tab).
-    /// Xem được ở mọi nơi; chỉ nâng được khi đứng trong trạm an toàn. Bấm nâng khi chưa đủ điều kiện → toast lý do,
+    /// Xem được ở mọi nơi; chỉ nâng được khi ở bên trong trạm (StationInterior). Máy nâng cấp trong trạm dùng lại panel này. Bấm nâng khi chưa đủ điều kiện → toast lý do,
     /// không tiêu điểm (PlayerProgression.TryUpgrade).
     /// </summary>
     public class SkillPanel : MonoBehaviour
@@ -35,14 +35,14 @@ namespace Invasion.UI
         {
             if (progression == null) Init();
             if (progression != null) progression.Changed += Refresh;
-            GameEvents.SafeZoneChanged += OnSafeZone;
+            GameEvents.StationChanged += OnStation;
             Refresh();
         }
 
         private void OnDisable()
         {
             if (progression != null) progression.Changed -= Refresh;
-            GameEvents.SafeZoneChanged -= OnSafeZone;
+            GameEvents.StationChanged -= OnStation;
         }
 
         private void Init()
@@ -60,7 +60,7 @@ namespace Invasion.UI
             }
         }
 
-        private void OnSafeZone(bool inside) => Refresh();
+        private void OnStation(bool inside) => Refresh();
 
         private void OnUpgrade(SkillKind kind)
         {
@@ -84,12 +84,15 @@ namespace Invasion.UI
             int points = progression.SkillPoints;
             pointsText.text = $"Điểm kỹ năng: <color=#FFD95A>{points}</color>";
 
-            bool safe = progression.InSafeZone;
-            statusText.text = safe
-                ? "Đang ở trạm an toàn – có thể nâng cấp"
-                : "Chỉ nâng cấp được ở trạm an toàn";
+            bool safe = progression.InStation;
+            // Trong trạm thì nâng được, không cần nhắc; chỉ báo khi đang ở ngoài.
+            statusText.text = safe ? "" : "Chỉ nâng cấp được bên trong trạm";
             statusText.color = safe ? safeColor : awayColor;
-            if (statusIcon != null) statusIcon.color = safe ? safeColor : awayColor;
+            if (statusIcon != null)
+            {
+                statusIcon.enabled = !safe;
+                statusIcon.color = safe ? safeColor : awayColor;
+            }
 
             foreach (var row in rows)
             {

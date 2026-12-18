@@ -21,6 +21,10 @@ namespace Invasion.CameraSystem
 
         private Vector3 velocity;
         private Rigidbody2D targetBody;
+        private Rect? overrideRoom;
+
+        /// <summary>Khóa máy quay trong một khung riêng (vd bên trong trạm); null = trở lại khung của màn.</summary>
+        public void SetOverrideRoom(Rect? room) => overrideRoom = room;
 
         public void SetTarget(Transform t)
         {
@@ -36,7 +40,8 @@ namespace Invasion.CameraSystem
             Vector2 ahead = targetBody != null ? Vector2.ClampMagnitude(targetBody.linearVelocity * lookAhead, maxLookAhead) : Vector2.zero;
             Vector3 goal = new Vector3(target.position.x + ahead.x, target.position.y + ahead.y, transform.position.z);
             Vector3 next = Vector3.SmoothDamp(transform.position, goal, ref velocity, smoothTime);
-            if (rooms != null && rooms.Length > 0 && TryGetComponent(out Camera lens)) next = ClampToRooms(next, lens);
+            if (overrideRoom.HasValue && TryGetComponent(out Camera inside)) next = Clamp(next, overrideRoom.Value, inside);
+            else if (rooms != null && rooms.Length > 0 && TryGetComponent(out Camera lens)) next = ClampToRooms(next, lens);
             else if (bounds.width > 0f && TryGetComponent(out Camera view))
             {
                 float halfHeight = view.orthographicSize, halfWidth = halfHeight * view.aspect;
@@ -69,10 +74,17 @@ namespace Invasion.CameraSystem
             return ClampInto(next, best, halfWidth, halfHeight);
         }
 
+        private static Vector3 Clamp(Vector3 next, Rect room, Camera lens)
+        {
+            float halfHeight = lens.orthographicSize, halfWidth = halfHeight * lens.aspect;
+            return ClampInto(next, room, halfWidth, halfHeight);
+        }
+
+        // Khung nhỏ hơn màn hình theo chiều nào thì canh giữa theo chiều đó.
         private static Vector3 ClampInto(Vector3 position, Rect room, float halfWidth, float halfHeight)
         {
-            position.x = Mathf.Clamp(position.x, room.xMin + halfWidth, room.xMax - halfWidth);
-            position.y = Mathf.Clamp(position.y, room.yMin + halfHeight, room.yMax - halfHeight);
+            position.x = room.width <= halfWidth * 2f ? room.center.x : Mathf.Clamp(position.x, room.xMin + halfWidth, room.xMax - halfWidth);
+            position.y = room.height <= halfHeight * 2f ? room.center.y : Mathf.Clamp(position.y, room.yMin + halfHeight, room.yMax - halfHeight);
             return position;
         }
 
@@ -82,7 +94,8 @@ namespace Invasion.CameraSystem
             if (target == null) return;
             velocity = Vector3.zero;
             var goal = new Vector3(target.position.x, target.position.y, transform.position.z);
-            if (rooms != null && rooms.Length > 0 && TryGetComponent(out Camera lens)) goal = ClampToRooms(goal, lens);
+            if (overrideRoom.HasValue && TryGetComponent(out Camera inside)) goal = Clamp(goal, overrideRoom.Value, inside);
+            else if (rooms != null && rooms.Length > 0 && TryGetComponent(out Camera lens)) goal = ClampToRooms(goal, lens);
             transform.position = goal;
         }
     }

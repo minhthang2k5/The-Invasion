@@ -15,6 +15,7 @@ namespace Invasion.Core
         private PlayerOxygen oxygen;
         private Inventory inventory;
         private PlayerProgression progression;
+        private PlayerEquipment equipment;
 
         private void Update()
         {
@@ -28,8 +29,9 @@ namespace Invasion.Core
             if (oxygen == null && health != null) oxygen = health.GetComponent<PlayerOxygen>();
             if (inventory == null && health != null) inventory = health.GetComponent<Inventory>();
             if (progression == null && health != null) progression = health.GetComponent<PlayerProgression>();
+            if (equipment == null && health != null) equipment = health.GetComponent<PlayerEquipment>();
 
-            GUILayout.BeginArea(new Rect(Screen.width - 260, 20, 240, 560), "DEBUG (F1)", GUI.skin.window);
+            GUILayout.BeginArea(new Rect(Screen.width - 260, 20, 240, 640), "DEBUG (F1)", GUI.skin.window);
             if (oxygen != null)
             {
                 if (GUILayout.Button("Đầy oxy")) oxygen.Refill();
@@ -58,11 +60,22 @@ namespace Invasion.Core
                 if (GUILayout.Button("Kỹ năng: trả lại điểm")) progression.DebugResetSkills();
                 if (GUILayout.Button("XP: về 0 (quái cho XP lại)")) progression.DebugResetAll();
             }
+            if (equipment != null && equipment.Config != null && inventory != null && inventory.Database != null)
+            {
+                GUILayout.Space(8);
+                if (GUILayout.Button("Túi: +20 kim loại & đá (test nâng cấp)"))
+                    foreach (var item in inventory.Database.items)
+                        if (item != null && (item.kind == Invasion.Data.ItemKind.Metal || item.kind == Invasion.Data.ItemKind.Gem
+                                             || item.kind == Invasion.Data.ItemKind.BossItem))
+                            inventory.TryAdd(item, Mathf.Min(20, item.maxStack));
+                if (GUILayout.Button("Trang bị: về mặc định")) equipment.DebugReset();
+            }
             GUILayout.Space(8);
             if (GUILayout.Button("Xóa bản lưu"))
             {
                 GameProgress.NewGame();
                 if (progression != null) progression.Refresh();
+                if (equipment != null) equipment.Refresh();
             }
             GUILayout.Label($"Save: {SaveSystem.SavePath}");
             GUILayout.EndArea();

@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 namespace Invasion.UI
 {
-    // UI-BASE-01: một ô trong lưới hành trang. Rê chuột hoặc bấm để chọn, InventoryScreen hiện chi tiết.
+    // UI-BASE-01: một ô trong lưới hành trang / kho trạm. Rê chuột hoặc bấm để chọn; màn chủ (ISlotGridOwner) xử lý.
     public class InventorySlotView : MonoBehaviour, IPointerEnterHandler, IPointerClickHandler
     {
         [SerializeField] private Image frame;
@@ -15,10 +15,10 @@ namespace Invasion.UI
         [SerializeField] private GameObject countBadge;
         [SerializeField] private TMP_Text countText;
 
-        private InventoryScreen owner;
+        private ISlotGridOwner owner;
         private int index;
 
-        public void Bind(InventoryScreen screen, int slotIndex)
+        public void Bind(ISlotGridOwner screen, int slotIndex)
         {
             owner = screen;
             index = slotIndex;
@@ -52,7 +52,7 @@ namespace Invasion.UI
 
         public void OnPointerClick(PointerEventData eventData)
         {
-            if (owner != null) owner.Select(index);
+            if (owner != null) owner.ClickSlot(index, eventData);
         }
     }
 }

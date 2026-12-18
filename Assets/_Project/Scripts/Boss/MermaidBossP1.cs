@@ -37,6 +37,8 @@ namespace Invasion.Boss
         [SerializeField] private float floorY = -146f;
 
         [Header("Khác")]
+        [Tooltip("Thanh máu nhỏ trên đầu boss. Mặc định tắt vì đã có thanh máu trên màn hình (BossHealthHUD).")]
+        [SerializeField] private bool showWorldBar;
         [Tooltip("Bật: thua pha 1 thì lưu cờ, vào lại boss không hồi. Tắt khi đang thử nghiệm.")]
         [SerializeField] private bool persistDefeat;
         [SerializeField] private UnityEvent phase1Defeated;
@@ -64,6 +66,10 @@ namespace Invasion.Boss
         public float Health => health;
         public float MaxHealth => config.maxHealth;
         public bool IsDefeated => state == State.Defeated;
+        /// <summary>Boss đã bị đánh thức và đang giao chiến (HUD máu hiện lên theo cờ này).</summary>
+        public bool IsEngaged => state == State.Resting || state == State.Attacking;
+        public string DisplayName => config != null ? config.displayName : "";
+        public int Phase => 1;
         private string DefeatFlag => config.id + "_p1_defeated";
 
         private void Awake()
@@ -457,6 +463,7 @@ namespace Invasion.Boss
 
         private void SetBarVisible(bool visible)
         {
+            visible &= showWorldBar;
             if (barBack != null) barBack.enabled = visible;
             if (barFill != null) barFill.enabled = visible;
         }

@@ -1,0 +1,478 @@
+using Invasion.Core;
+using Invasion.Data;
+using Invasion.Player;
+using Invasion.World;
+using UnityEngine;
+using UnityEngine.Events;
+
+namespace Invasion.Boss
+{
+    // BOSS-01: Nữ vương Hải Triều, pha 1. Đứng lơ lửng trong đại sảnh và lần lượt dùng 3 đòn:
+    //   Thrust  - đâm đinh ba (cận chiến, tầm ngắn)
+    //   Slash   - chém xuống, sinh lưỡi liềm năng lượng bay về phía người chơi (hướng khoá trước khi chém)
+    //   Rain    - giơ đinh ba, báo trước, rồi nhiều cây đinh ba nước rơi so le
+    // Ảnh gốc của boss quay sang TRÁI. Mọi số cân bằng nằm trong BossConfig.
+    [RequireComponent(typeof(Rigidbody2D), typeof(Collider2D))]
+    public class MermaidBossP1 : MonoBehaviour, IDamageable
+    {
+        [System.Serializable]
+        public class Clip
+        {
+            public Sprite[] frames;
+            public float fps = 15f;
+            public float Length => frames != null && frames.Length > 0 ? frames.Length / fps : 0f;
+        }
+
+        private enum State { Dormant, Resting, Attacking, Defeated }
+        private enum Attack { Thrust, Slash, Rain, Dash }
+
+        [SerializeField] private BossConfig config;
+        [SerializeField] private SpriteRenderer body;
+        [SerializeField] private Clip idle, thrust, slash, cast, dash, swim;
+        [SerializeField] private Sprite waveSprite, tridentSprite;
+
+        [Header("Đấu trường (toạ độ thế giới)")]
+        [SerializeField] private float arenaLeft = 464f;
+        [SerializeField] private float arenaRight = 496f;
+        [SerializeField] private float floorY = -146f;
+
+        [Header("Khác")]
+        [Tooltip("Bật: thua pha 1 thì lưu cờ, vào lại boss không hồi. Tắt khi đang thử nghiệm.")]
+        [SerializeField] private bool persistDefeat;
+        [SerializeField] private UnityEvent phase1Defeated;
+
+        private Rigidbody2D rb;
+        private Collider2D hitbox;
+        private PlayerHealth player;
+        private SpriteRenderer barBack, barFill;
+
+        private State state = State.Dormant;
+        private Attack attack, lastAttack = (Attack)(-1);
+        private Vector3 bodyHome;
+        private Vector2 home;
+        private bool facingRight;
+        private float health, restTimer, clock, flashTimer, barTimer, fadeTimer;
+        private int lastFrame;
+        private bool thrustHit;
+        private Vector2 lockedAim;
+        private int rainRemaining;
+        private float rainTimer;
+        private bool dashHit;
+        private Vector2 dashTarget, dashVelocity;
+        private float swimHold;   // còn chạy clip bơi thêm chừng này giây sau khi vừa ngừng di chuyển (chống nháy)
+
+        public float Health => health;
+        public float MaxHealth => config.maxHealth;
+        public bool IsDefeated => state == State.Defeated;
+        private string DefeatFlag => config.id + "_p1_defeated";
+
+        private void Awake()
+        {
+            rb = GetComponent<Rigidbody2D>();
+            hitbox = GetComponent<Collider2D>();
+            rb.bodyType = RigidbodyType2D.Kinematic;
+            home = transform.position;
+            bodyHome = body.transform.localPosition;
+            BuildHealthBar();
+        }
+
+        private void Start()
+        {
+            player = FindAnyObjectByType<PlayerHealth>();
+            if (player != null)
+                foreach (var other in player.GetComponentsInChildren<Collider2D>())
+                    Physics2D.IgnoreCollision(hitbox, other); // không xô đẩy người chơi
+            Restore();
+            if (persistDefeat && GameProgress.HasFlag(DefeatFlag)) gameObject.SetActive(false);
+        }
+
+        private void OnEnable() => GameEvents.PlayerRespawned += OnPlayerRespawned;
+        private void OnDisable() => GameEvents.PlayerRespawned -= OnPlayerRespawned;
+
+        private void OnPlayerRespawned()
+        {
+            if (state != State.Defeated) Restore();
+        }
+
+        /// <summary>Hồi đầy máu, về lại chỗ cũ, xoá các đòn đang bay.</summary>
+        public void Restore()
+        {
+            health = config.maxHealth;
+            state = State.Dormant;
+            lastAttack = (Attack)(-1);
+            clock = flashTimer = barTimer = 0f;
+            rainRemaining = 0;
+            transform.position = home;
+            hitbox.enabled = true;
+            body.color = Color.white;
+            SetBarVisible(false);
+            ClearHazards();
+            ShowFrame(idle, 0);
+        }
+
+        private static void ClearHazards()
+        {
+            foreach (var wave in FindObjectsByType<SlashWave>(FindObjectsSortMode.None)) Destroy(wave.gameObject);
+            foreach (var strike in FindObjectsByType<TridentStrike>(FindObjectsSortMode.None)) Destroy(strike.gameObject);
+        }
+
+        // ---------------------------------------------------------------- sát thương nhận vào
+        public void TakeDamage(float amount, Vector2 hitPoint)
+        {
+            if (state == State.Defeated || amount <= 0f) return;
+            if (state == State.Dormant) Engage();   // bị bắn từ xa cũng đánh thức boss
+            health = Mathf.Max(0f, health - amount);
+            flashTimer = 0.09f;
+            barTimer = 3f;
+            if (health <= 0f) Defeat();
+        }
+
+        private void Engage()
+        {
+            state = State.Resting;
+            restTimer = config.firstDelay;
+            SetBarVisible(true);
+        }
+
+        private void Defeat()
+        {
+            state = State.Defeated;
+            hitbox.enabled = false;
+            fadeTimer = 1.6f;
+            rainRemaining = 0;
+            ClearHazards();
+            if (persistDefeat) GameProgress.SetFlag(DefeatFlag);
+            GameEvents.RaiseToast($"{config.displayName} gục xuống. Pha 1 kết thúc", ToastKind.Success);
+            phase1Defeated?.Invoke();
+        }
+
+        // ---------------------------------------------------------------- vòng lặp
+        private void Update()
+        {
+            float dt = Time.deltaTime;
+            if (dt <= 0f || config == null) return;
+
+            UpdateVisuals(dt);
+            if (state != State.Defeated && PlayerInReach) UpdateRain(dt);
+
+            switch (state)
+            {
+                case State.Dormant: UpdateDormant(); break;
+                case State.Resting: UpdateResting(dt); break;
+                case State.Attacking: UpdateAttacking(dt); break;
+                case State.Defeated: UpdateDefeated(dt); break;
+            }
+        }
+
+        private bool PlayerInReach => player != null && !player.IsDead && BossFx.CanHurt(player);
+
+        private void UpdateDormant()
+        {
+            PlayClip(idle, true);
+            if (PlayerInReach && Mathf.Abs(player.transform.position.x - transform.position.x) <= config.activateRange
+                && player.transform.position.x >= arenaLeft - 2f)
+                Engage();
+        }
+
+        private void UpdateResting(float dt)
+        {
+            FacePlayer();
+            // Không đứng im: luôn bơi áp sát người chơi, chỉ đứng yên khi đang ra chiêu. Đang di chuyển thì chạy clip bơi.
+            if (Chase(dt)) swimHold = 0.25f; else swimHold -= dt;
+            bool hasSwim = swim != null && swim.frames != null && swim.frames.Length > 0;
+            PlayClip(hasSwim && swimHold > 0f ? swim : idle, true);
+            if (!PlayerInReach) return;      // người chơi chết hoặc vào trạm: nghỉ, không đánh
+            restTimer -= dt;
+            if (restTimer <= 0f) StartAttack(ChooseAttack());
+        }
+
+        // Bơi áp sát người chơi: tiến ngang tới khoảng chaseDistance, bám tầm cao của họ. Đang trong tầm thì không lùi.
+        /// <returns>true nếu boss vừa nhích đi.</returns>
+        private bool Chase(float dt)
+        {
+            if (player == null || !PlayerInReach) return false;
+            Vector2 pos = transform.position;
+            Vector2 p = player.transform.position;
+
+            float dx = p.x - pos.x;
+            float gap = Mathf.Abs(dx) - config.chaseDistance;
+            float x = pos.x;
+            if (gap > 0f) x += Mathf.Sign(dx) * Mathf.Min(config.chaseSpeed * dt, gap);
+
+            float targetY = Mathf.Clamp(p.y - bodyHome.y + config.chaseAimYOffset, floorY, floorY + config.dashMaxLift);
+            float y = Mathf.MoveTowards(pos.y, targetY, config.verticalSpeed * dt);
+
+            var next = new Vector3(Mathf.Clamp(x, arenaLeft, arenaRight), y, transform.position.z);
+            bool moved = (next - transform.position).sqrMagnitude > 1e-6f;
+            transform.position = next;
+            return moved;
+        }
+
+        private void UpdateAttacking(float dt)
+        {
+            Clip clip = ClipOf(attack);
+            clock += dt;
+            int frame = Mathf.Min((int)(clock * clip.fps), clip.frames.Length - 1);
+            ShowFrame(clip, frame);
+
+            if (frame > lastFrame)
+            {
+                for (int f = lastFrame + 1; f <= frame; f++) OnFrame(f);
+                lastFrame = frame;
+            }
+
+            // Đòn đâm: cửa sổ trúng đòn kéo dài nhiều frame, chỉ trúng một lần.
+            if (attack == Attack.Thrust && !thrustHit && frame >= config.thrustHitFrom && frame <= config.thrustHitTo)
+                thrustHit = CheckThrust();
+
+            // Lao cận chiến: bơi tới điểm đã khoá, trúng người chơi trên đường lao thì mất máu (một lần).
+            if (attack == Attack.Dash)
+            {
+                if (frame >= config.dashMoveFrom && frame <= config.dashMoveTo)
+                {
+                    // Bơi đều suốt cửa sổ lao (vượt qua điểm đã khoá nếu cần) để không bao giờ đứng khựng trong tư thế lao.
+                    Vector3 pos = transform.position + (Vector3)(dashVelocity * dt);
+                    pos.x = Mathf.Clamp(pos.x, arenaLeft, arenaRight);
+                    pos.y = Mathf.Clamp(pos.y, floorY, floorY + config.dashMaxLift);
+                    transform.position = pos;
+
+                    // Chạm mép đấu trường (không bơi tiếp được) thì thu chiêu ngay, không đứng khựng trong tư thế lao.
+                    bool wall = (pos.x <= arenaLeft && dashVelocity.x < 0f) || (pos.x >= arenaRight && dashVelocity.x > 0f);
+                    float recoverAt = config.dashRecoverFrame / clip.fps;
+                    if (wall && clock < recoverAt) clock = recoverAt;
+                }
+                if (!dashHit && frame >= config.dashHitFrom && frame <= config.dashHitTo)
+                    dashHit = BossFx.HitPlayerInBox(body.transform.position, config.dashHitSize, config.dashDamage);
+            }
+
+            if (clock >= clip.Length) EndAttack();
+        }
+
+        private void UpdateDefeated(float dt)
+        {
+            fadeTimer -= dt;
+            float a = Mathf.Clamp01(fadeTimer / 1.6f);
+            body.color = new Color(1f, 1f, 1f, a);
+            SetBarVisible(false);
+            if (fadeTimer <= 0f) gameObject.SetActive(false);
+        }
+
+        // ---------------------------------------------------------------- chọn và chạy đòn
+        private Attack ChooseAttack()
+        {
+            float horizontal = player != null ? Mathf.Abs(player.transform.position.x - transform.position.x) : 99f;
+            float wThrust = horizontal <= config.thrustMaxRange ? config.thrustWeight : 0f;
+            float wSlash = config.slashWeight;
+            float wRain = config.rainWeight;
+            // Đòn cận chiến chỉ dùng khi người chơi đã vào đủ tầm: đâm khi sát, lao khi ở tầm trung.
+            float wDash = horizontal >= config.dashMinRange && horizontal <= config.dashMaxRange ? config.dashWeight : 0f;
+            if (lastAttack == Attack.Thrust) wThrust = 0f;
+            if (lastAttack == Attack.Slash) wSlash = 0f;
+            if (lastAttack == Attack.Rain) wRain = 0f;
+            if (lastAttack == Attack.Dash) wDash = 0f;
+
+            float total = wThrust + wSlash + wRain + wDash;
+            if (total <= 0f) return Attack.Slash;
+            float r = Random.value * total;
+            if ((r -= wThrust) < 0f) return Attack.Thrust;
+            if ((r -= wSlash) < 0f) return Attack.Slash;
+            if ((r -= wDash) < 0f) return Attack.Dash;
+            return Attack.Rain;
+        }
+
+        private void StartAttack(Attack next)
+        {
+            attack = next;
+            lastAttack = next;
+            state = State.Attacking;
+            clock = 0f;
+            lastFrame = -1;
+            thrustHit = false;
+            dashHit = false;
+            dashTarget = transform.position;
+            FacePlayer();
+            dashVelocity = Forward * config.dashSpeed;   // dự phòng nếu chưa kịp khoá hướng
+            lockedAim = Forward * 1f;
+            ShowFrame(ClipOf(next), 0);
+        }
+
+        private void EndAttack()
+        {
+            state = State.Resting;
+            restTimer = config.restTime + Random.Range(-config.restVariance, config.restVariance);
+            if (restTimer < 0.2f) restTimer = 0.2f;
+            clock = 0f;
+        }
+
+        private void OnFrame(int frame)
+        {
+            switch (attack)
+            {
+                case Attack.Slash:
+                    if (frame == config.slashLockFrame) LockAim();
+                    if (frame == config.slashFireFrame) FireWave();
+                    break;
+                case Attack.Rain:
+                    if (frame == config.rainCastFrame) SummonRain();
+                    break;
+                case Attack.Dash:
+                    if (frame == config.dashLockFrame) LockDash();
+                    break;
+            }
+        }
+
+        // Khoá điểm đến của cú lao tại frame dashLockFrame: người chơi còn thời gian của đoạn lấy đà để đổi chỗ.
+        private void LockDash()
+        {
+            if (player == null) return;
+            Vector2 p = player.transform.position;
+            float x = Mathf.Clamp(p.x, arenaLeft, arenaRight);
+            // Hạ/nâng boss sao cho thân (tâm sprite) ngang tầm người chơi.
+            float y = Mathf.Clamp(p.y - bodyHome.y + config.dashAimYOffset, floorY, floorY + config.dashMaxLift);
+            dashTarget = new Vector2(x, y);
+
+            // Vận tốc bơi: tới đúng điểm khoá vào cuối cửa sổ lao, nhưng không chậm hơn dashSpeed. Không bơi ngược hướng đang nhìn.
+            Vector2 delta = dashTarget - (Vector2)transform.position;
+            float duration = Mathf.Max(0.1f, (config.dashMoveTo - config.dashMoveFrom + 1) / dash.fps);
+            float speed = Mathf.Max(config.dashSpeed, delta.magnitude / duration);
+            bool behind = Mathf.Sign(delta.x) != (facingRight ? 1f : -1f);
+            dashVelocity = behind || delta.sqrMagnitude < 0.0001f ? Forward * config.dashSpeed : delta.normalized * speed;
+        }
+
+        private bool CheckThrust()
+        {
+            Vector2 root = transform.position;
+            float dir = facingRight ? 1f : -1f;
+            Vector2 center = root + new Vector2(dir * config.thrustReach * 0.5f, config.thrustHeight);
+            return BossFx.HitPlayerInBox(center, new Vector2(config.thrustReach, config.thrustWidth), config.thrustDamage);
+        }
+
+        private void LockAim()
+        {
+            Vector2 origin = SlashOrigin();
+            Vector2 aim = player != null ? (Vector2)player.transform.position - origin : Forward;
+            if (aim.sqrMagnitude < 0.01f) aim = Forward;
+            // Không bắn ngược ra sau lưng boss.
+            if (Mathf.Sign(aim.x) != (facingRight ? 1f : -1f)) aim = new Vector2(Forward.x, aim.y * 0.3f);
+            lockedAim = aim.normalized;
+        }
+
+        private void FireWave()
+        {
+            if (lockedAim.sqrMagnitude < 0.01f) lockedAim = Forward;
+            SlashWave.Fire(waveSprite, SlashOrigin(), lockedAim, config.slashSpeed, config.slashRange, config.slashRadius, config.slashDamage);
+        }
+
+        // Mưa đinh ba: lần lượt từng cây, mỗi cây nhắm đúng chỗ người chơi đang đứng ở khoảnh khắc nó được gọi ra.
+        // Chạy độc lập với trạng thái của boss để các cây còn rơi tiếp dù boss đã thu chiêu.
+        private void SummonRain()
+        {
+            rainRemaining = config.rainCount;
+            rainTimer = 0f;   // cây đầu gọi ngay
+        }
+
+        private void UpdateRain(float dt)
+        {
+            if (rainRemaining <= 0) return;
+            rainTimer -= dt;
+            if (rainTimer > 0f) return;
+
+            float x = player != null ? player.transform.position.x : (arenaLeft + arenaRight) * 0.5f;
+            x = Mathf.Clamp(x, arenaLeft, arenaRight);
+            TridentStrike.Fire(tridentSprite, x, floorY, config.rainWarn, config.rainFall,
+                config.rainSpawnHeight, config.rainWidth, config.rainHeight, config.rainDamage, config.rainLinger);
+            rainRemaining--;
+            rainTimer = config.rainInterval;
+        }
+
+        // ---------------------------------------------------------------- hiển thị
+        private Vector2 Forward => new Vector2(facingRight ? 1f : -1f, 0f);
+
+        private Vector2 SlashOrigin()
+        {
+            float dir = facingRight ? 1f : -1f;
+            return (Vector2)transform.position + new Vector2(config.slashOrigin.x * dir, config.slashOrigin.y);
+        }
+
+        private Clip ClipOf(Attack a) =>
+            a == Attack.Thrust ? thrust : a == Attack.Slash ? slash : a == Attack.Dash ? dash : cast;
+
+        private void FacePlayer()
+        {
+            if (player == null) return;
+            facingRight = player.transform.position.x > transform.position.x;
+            body.flipX = facingRight;
+        }
+
+        private void PlayClip(Clip clip, bool loop)
+        {
+            if (clip.frames == null || clip.frames.Length == 0) return;
+            clock += Time.deltaTime;
+            int frame = (int)(clock * clip.fps);
+            ShowFrame(clip, loop ? frame % clip.frames.Length : Mathf.Min(frame, clip.frames.Length - 1));
+        }
+
+        private void ShowFrame(Clip clip, int frame)
+        {
+            if (clip == null || clip.frames == null || clip.frames.Length == 0) return;
+            body.sprite = clip.frames[Mathf.Clamp(frame, 0, clip.frames.Length - 1)];
+        }
+
+        private void UpdateVisuals(float dt)
+        {
+            if (state != State.Defeated)
+            {
+                if (flashTimer > 0f) flashTimer -= dt;
+                body.color = flashTimer > 0f ? new Color(1f, 0.6f, 0.6f) : Color.white;
+            }
+            float bob = Mathf.Sin(Time.time * config.bobSpeed) * config.bobAmplitude;
+            body.transform.localPosition = bodyHome + new Vector3(0f, bob, 0f);
+
+            if (barBack == null) return;
+            float t = Mathf.Clamp01(health / config.maxHealth);
+            float w = config.barWidth;
+            barFill.transform.localScale = new Vector3(w * t, 0.22f, 1f);
+            barFill.transform.localPosition = new Vector3(-w * (1f - t) * 0.5f, config.barHeight, 0f);
+            barBack.transform.localPosition = new Vector3(0f, config.barHeight, 0f);
+            barBack.transform.localScale = new Vector3(w + 0.12f, 0.34f, 1f);
+        }
+
+        private void BuildHealthBar()
+        {
+            barBack = MakeBarPart("BarBack", new Color(0.05f, 0.05f, 0.08f, 0.85f), 20);
+            barFill = MakeBarPart("BarFill", new Color(0.85f, 0.2f, 0.25f, 1f), 21);
+            SetBarVisible(false);
+        }
+
+        private SpriteRenderer MakeBarPart(string partName, Color color, int order)
+        {
+            var go = new GameObject(partName);
+            go.transform.SetParent(transform, false);
+            var sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = BossFx.White;
+            sr.color = color;
+            sr.sortingOrder = order;
+            return sr;
+        }
+
+        private void SetBarVisible(bool visible)
+        {
+            if (barBack != null) barBack.enabled = visible;
+            if (barFill != null) barFill.enabled = visible;
+        }
+
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        // Debug: đòn sắp tới, vẽ vùng trúng của đòn đâm.
+        private void OnDrawGizmosSelected()
+        {
+            if (config == null) return;
+            Gizmos.color = Color.red;
+            float dir = facingRight ? 1f : -1f;
+            Vector3 c = transform.position + new Vector3(dir * config.thrustReach * 0.5f, config.thrustHeight, 0f);
+            Gizmos.DrawWireCube(c, new Vector3(config.thrustReach, config.thrustWidth, 0f));
+            Gizmos.color = Color.cyan;
+            Gizmos.DrawWireCube(new Vector3((arenaLeft + arenaRight) * 0.5f, floorY + 0.5f, 0f), new Vector3(arenaRight - arenaLeft, 1f, 0f));
+        }
+#endif
+    }
+}

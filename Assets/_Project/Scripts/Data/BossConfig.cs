@@ -1,0 +1,104 @@
+using UnityEngine;
+
+namespace Invasion.Data
+{
+    // BOSS-01: chỉ số Nữ vương Hải Triều (pha 1). Mọi số cân bằng nằm ở đây, không nằm trong code.
+    [CreateAssetMenu(menuName = "Invasion/Boss Config")]
+    public class BossConfig : ScriptableObject
+    {
+        public string id = "mermaid_queen";
+        public string displayName = "Nữ vương Hải Triều";
+        public float maxHealth = 1500f;
+
+        [Header("Nhịp đánh")]
+        [Tooltip("Người chơi vào trong khoảng ngang này (unit) thì boss bắt đầu đánh.")]
+        public float activateRange = 14f;
+        [Tooltip("Nghỉ trước đòn đầu tiên (giây).")]
+        public float firstDelay = 1.4f;
+        [Tooltip("Nghỉ giữa hai đòn (giây).")]
+        public float restTime = 1.3f;
+        public float restVariance = 0.5f;
+        [Tooltip("Trọng số chọn đòn. Không bao giờ lặp một đòn hai lần liền.")]
+        public float thrustWeight = 1f;
+        public float slashWeight = 1.2f;
+        public float rainWeight = 0.8f;
+
+        [Header("Đâm đinh ba (Trident Thrust)")]
+        [Tooltip("Chỉ chọn đòn này khi người chơi cách boss ngang không quá mức này.")]
+        public float thrustMaxRange = 5f;
+        [Tooltip("Cửa sổ trúng đòn theo số thứ tự frame của clip.")]
+        public int thrustHitFrom = 27;
+        public int thrustHitTo = 33;
+        public float thrustReach = 5.5f;
+        public float thrustWidth = 1.4f;
+        public float thrustHeight = 2.4f;
+        public float thrustDamage = 25f;
+
+        [Header("Chém xuống + lưỡi liềm (Slash)")]
+        [Tooltip("Frame khoá hướng nhắm (người chơi còn kịp đổi chỗ sau frame này).")]
+        public int slashLockFrame = 18;
+        [Tooltip("Frame đáy cung chém: lưỡi liềm sinh ra.")]
+        public int slashFireFrame = 28;
+        [Tooltip("Vị trí sinh lưỡi liềm so với gốc boss (x = hướng đang nhìn, y = lên).")]
+        public Vector2 slashOrigin = new Vector2(2.4f, 2.0f);
+        public float slashSpeed = 11f;
+        public float slashRange = 34f;
+        public float slashRadius = 0.7f;
+        public float slashDamage = 20f;
+
+        [Header("Mưa đinh ba (Trident Rain)")]
+        [Tooltip("Frame của clip cast mà tại đó vòng cảnh báo hiện (ngọc sáng nhất).")]
+        public int rainCastFrame = 24;
+        public int rainCount = 3;
+        [Tooltip("Từ lúc cảnh báo hiện tới khi cây đó rơi (giây). Cây nào cũng nhắm đúng chỗ người chơi đang đứng lúc cảnh báo hiện.")]
+        public float rainWarn = 0.8f;
+        [Tooltip("Cứ chừng này giây lại có một cây mới nhắm vào chỗ người chơi đang đứng (giây).")]
+        public float rainInterval = 0.6f;
+        public float rainFall = 0.3f;
+        public float rainSpawnHeight = 10f;
+        public float rainWidth = 1.8f;
+        public float rainHeight = 7f;
+        public float rainDamage = 30f;
+        public float rainLinger = 0.9f;
+
+        [Header("Bơi lao cận chiến (Swim Charge)")]
+        [Tooltip("Chỉ chọn đòn này khi người chơi cách boss ngang trong khoảng [dashMinRange, dashMaxRange].")]
+        public float dashMinRange = 3f;
+        public float dashMaxRange = 10f;
+        public float dashWeight = 1.1f;
+        [Tooltip("Frame khoá điểm đến (người chơi còn kịp đổi chỗ sau frame này).")]
+        public int dashLockFrame = 12;
+        [Tooltip("Cửa sổ bơi tới điểm đến theo số thứ tự frame.")]
+        public int dashMoveFrom = 16;
+        public int dashMoveTo = 50;
+        [Tooltip("Cửa sổ trúng đòn (một lần) theo số thứ tự frame.")]
+        public int dashHitFrom = 18;
+        public int dashHitTo = 50;
+        [Tooltip("Frame bắt đầu đoạn thu chiêu. Chạm mép đấu trường thì clip nhảy thẳng tới frame này.")]
+        public int dashRecoverFrame = 53;
+        public float dashSpeed = 9f;
+        [Tooltip("Hộp trúng đòn quanh thân boss lúc lao (rộng, cao).")]
+        public Vector2 dashHitSize = new Vector2(4.5f, 1.8f);
+        public float dashDamage = 30f;
+        [Tooltip("Nhích thân boss lên/xuống thêm chừng này so với tầm người chơi.")]
+        public float dashAimYOffset = 0.4f;
+        [Tooltip("Boss không bay cao quá mức này so với sàn khi lao.")]
+        public float dashMaxLift = 2.5f;
+
+        [Header("Di chuyển (khi không ra chiêu)")]
+        [Tooltip("Tốc độ bơi ngang áp sát người chơi (unit/giây).")]
+        public float chaseSpeed = 3.5f;
+        [Tooltip("Boss dừng lại khi cách người chơi ngang chừng này (đủ tầm đâm và lao).")]
+        public float chaseDistance = 3.5f;
+        [Tooltip("Tốc độ nâng/hạ độ cao theo người chơi (unit/giây).")]
+        public float verticalSpeed = 2f;
+        [Tooltip("Nhích thân boss lên so với tầm người chơi khi bơi áp sát.")]
+        public float chaseAimYOffset = 1.0f;
+
+        [Header("Hiển thị")]
+        public float bobAmplitude = 0.15f;
+        public float bobSpeed = 1.4f;
+        public float barWidth = 3.2f;
+        public float barHeight = 5.6f;
+    }
+}

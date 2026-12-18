@@ -162,6 +162,10 @@ MonoBehaviour:
   openSprite: {fileID: 21300000, guid: cf9faf895073bd84d974395faed9abd7, type: 3}
   openEffect: {fileID: 6058744466359196475}
   openSound: {fileID: 0}
+  lootSound: {fileID: 0}
+  lidDelay: 0.55
+  ejectDelay: 0.15
+  shake: 0.05
   dropHeight: 1.2
   dropSpacing: 0.75
 --- !u!1 &6976843106690152604
@@ -214,7 +218,7 @@ MonoBehaviour:
   m_Light2DProvider:
     rid: -2
   m_SelectionSources:
-    rid: 3309459941117919345
+    rid: 3309460032051478609
   m_FalloffIntensity: 0.5
   m_Color: {r: 0.55, g: 0.95, b: 1, a: 1}
   m_Intensity: 1.1
@@ -260,7 +264,7 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 3309459941117919345
+    - rid: 3309460032051478609
       type: {class: Light2DProviderSources, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
       data:
         m_SelectedHashCode: 3

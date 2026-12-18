@@ -269,10 +269,11 @@ namespace Invasion.EditorTools
             panel.sizeDelta = new Vector2(1480f, 880f);
             Sliced(panel.gameObject.AddComponent<Image>(), panelSprite);
 
-            Label(panel, "Title", font, "HÀNH TRANG", new Vector2(48f, 34f), new Vector2(600f, 56f), 40f, Color.white);
+            Label(panel, "Title", font, "HÀNH TRANG", new Vector2(48f, 34f), new Vector2(480f, 56f), 40f, Color.white);
             var capacity = Label(panel, "Capacity", font, "0/100 ô", new Vector2(50f, 88f), new Vector2(400f, 30f), 22f, muted);
 
-            var itemsTab = TabButton(panel, "TabItems", font, "Vật phẩm", new Vector2(774f, 34f), slotSelected);
+            var itemsTab = TabButton(panel, "TabItems", font, "Vật phẩm", new Vector2(548f, 34f), slotSelected);
+            var characterTab = TabButton(panel, "TabCharacter", font, "Nhân vật", new Vector2(774f, 34f), slotSprite);
             var skillsTab = TabButton(panel, "TabSkills", font, "Kỹ năng", new Vector2(1000f, 34f), slotSprite);
             var objectivesTab = TabButton(panel, "TabObjectives", font, "Mục tiêu", new Vector2(1226f, 34f), slotSprite);
 
@@ -317,6 +318,11 @@ namespace Invasion.EditorTools
             var skillsPage = BuildSkillsPage(panel, font, panelSprite, slotSprite, slotSelected, accent, muted);
             skillsPage.gameObject.SetActive(false);
 
+            // Trang nhân vật: bảng tổng chỉ số (dùng chung với cột phải của máy nâng cấp).
+            var characterPage = Stretch(new GameObject("CharacterPage", typeof(RectTransform)), panel);
+            BuildCharacterStats(characterPage, font, panelSprite, new Vector2(48f, 130f), new Vector2(1384f, 690f), false, accent, muted);
+            characterPage.gameObject.SetActive(false);
+
             Label(panel, "Hint", font, "Tab / Esc: đóng   ·   Chuột hoặc phím mũi tên: chọn ô", new Vector2(48f, 830f),
                 new Vector2(1384f, 30f), 20f, muted, TextAlignmentOptions.Center);
 
@@ -329,6 +335,8 @@ namespace Invasion.EditorTools
             Set("itemsPage", itemsPage.gameObject);
             Set("objectivesPage", objectivesPage.gameObject);
             Set("skillsPage", skillsPage.gameObject);
+            Set("characterTab", characterTab);
+            Set("characterPage", characterPage.gameObject);
             Set("grid", grid);
             Set("slotTemplate", template);
             Set("slotNormal", slotSprite);
@@ -343,6 +351,78 @@ namespace Invasion.EditorTools
             Set("objectivesText", objectivesText);
             so.ApplyModifiedPropertiesWithoutUndo();
             SavePrefab(canvasGo, ScreenPrefabPath);
+        }
+
+        /// <summary>
+        /// Bảng "Chỉ số nhân vật" (CharacterStatsPanel): 8 dòng, mỗi dòng = thanh chỉ số (tên · thanh · giá trị) + dòng nhỏ phần góp.
+        /// stacked = khung hẹp (máy nâng cấp): tên + giá trị một hàng, thanh hàng dưới.
+        /// </summary>
+        internal static CharacterStatsPanel BuildCharacterStats(Transform parent, TMP_FontAsset font, Sprite panelSprite, Vector2 topLeft,
+            Vector2 size, bool stacked, Color accent, Color muted)
+        {
+            var box = Place(new GameObject("CharacterStats", typeof(RectTransform)), parent, topLeft, size);
+            var back = box.gameObject.AddComponent<Image>();
+            Sliced(back, panelSprite);
+            back.color = new Color(0.75f, 0.85f, 1f, 0.6f);
+            back.raycastTarget = false;
+            var title = Label(box, "Title", font, "CHỈ SỐ NHÂN VẬT", new Vector2(24f, 18f), new Vector2(size.x - 48f, 36f), stacked ? 22f : 28f, accent);
+            title.richText = true;
+            title.enableAutoSizing = true;
+            title.fontSizeMin = 14f;
+            title.fontSizeMax = stacked ? 22f : 28f;
+            var gold = new Color(1f, 0.85f, 0.35f);
+            var bars = new StatBarView[8];
+            var notes = new TMP_Text[8];
+            for (int i = 0; i < bars.Length; i++)
+            {
+                var cell = Place(new GameObject($"Stat{i}", typeof(RectTransform)), box, new Vector2(24f, 70f + i*60f), new Vector2(size.x - 48f, 28f));
+                var label = Label(cell, "Label", font, "", Vector2.zero, new Vector2(160f, 28f), 18f, new Color(0.9f, 0.94f, 0.98f));
+                var fill = Bar(cell, "Bar", new Vector2(170f, 9f), new Vector2(200f, stacked ? 10f : 12f), gold);
+                fill.parent.GetComponent<Image>().color = new Color(0.22f, 0.29f, 0.4f, 0.95f); // nền thanh sáng hơn nền bảng: thanh trống vẫn thấy rãnh
+                var gain = new GameObject("Gain", typeof(RectTransform)).GetComponent<RectTransform>();
+                gain.SetParent(fill.parent, false);
+                gain.anchorMin = Vector2.zero;
+                gain.anchorMax = new Vector2(0f, 1f);
+                gain.offsetMin = gain.offsetMax = Vector2.zero;
+                var gainImage = gain.gameObject.AddComponent<Image>();
+                gainImage.color = new Color(0.49f, 0.95f, 0.6f);
+                gainImage.raycastTarget = false;
+                var value = Label(cell, "Value", font, "", new Vector2(380f, 0f), new Vector2(200f, 28f), 18f, gold);
+                value.richText = true;
+                value.textWrappingMode = TextWrappingModes.NoWrap;
+                bars[i] = cell.gameObject.AddComponent<StatBarView>();
+                var barSo = new SerializedObject(bars[i]);
+                barSo.FindProperty("label").objectReferenceValue = label;
+                barSo.FindProperty("fill").objectReferenceValue = fill;
+                barSo.FindProperty("gain").objectReferenceValue = gain;
+                barSo.FindProperty("value").objectReferenceValue = value;
+                barSo.ApplyModifiedPropertiesWithoutUndo();
+
+                notes[i] = Label(box, $"Note{i}", font, "", new Vector2(24f, 98f + i*60f), new Vector2(size.x - 48f, 22f), stacked ? 14f : 16f, muted);
+                notes[i].fontStyle = FontStyles.Normal;
+                notes[i].enableAutoSizing = true;
+                notes[i].fontSizeMin = 10f;
+                notes[i].fontSizeMax = stacked ? 14f : 16f;
+                notes[i].textWrappingMode = TextWrappingModes.NoWrap;
+                notes[i].overflowMode = TextOverflowModes.Ellipsis;
+            }
+            var panel = box.gameObject.AddComponent<CharacterStatsPanel>();
+            var so = new SerializedObject(panel);
+            so.FindProperty("titleText").objectReferenceValue = title;
+            var barsProp = so.FindProperty("bars");
+            barsProp.arraySize = bars.Length;
+            for (int i = 0; i < bars.Length; i++) barsProp.GetArrayElementAtIndex(i).objectReferenceValue = bars[i];
+            var notesProp = so.FindProperty("breakdowns");
+            notesProp.arraySize = notes.Length;
+            for (int i = 0; i < notes.Length; i++) notesProp.GetArrayElementAtIndex(i).objectReferenceValue = notes[i];
+            so.FindProperty("stacked").boolValue = stacked;
+            so.FindProperty("fontSize").floatValue = stacked ? 16f : 20f;
+            so.FindProperty("rowHeight").floatValue = stacked ? 22f : 30f;
+            so.FindProperty("breakdownHeight").floatValue = stacked ? 18f : 24f;
+            so.FindProperty("rowGap").floatValue = stacked ? 10f : 18f;
+            so.FindProperty("origin").vector2Value = new Vector2(24f, stacked ? 64f : 76f);
+            so.ApplyModifiedPropertiesWithoutUndo();
+            return panel;
         }
 
         // Trang Kỹ năng (B4, MEC-08): khung cấp/XP/điểm ở trên, 3 dòng kỹ năng bên dưới (SkillPanel sinh từ mẫu).

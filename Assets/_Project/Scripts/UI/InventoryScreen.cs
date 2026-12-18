@@ -26,9 +26,12 @@ namespace Invasion.UI
         [SerializeField] private Button itemsTab;
         [SerializeField] private Button objectivesTab;
         [SerializeField] private Button skillsTab;
+        [SerializeField] private Button characterTab;
         [SerializeField] private GameObject itemsPage;
         [SerializeField] private GameObject objectivesPage;
         [SerializeField] private GameObject skillsPage;
+        [Tooltip("Tab Nhân vật: bảng tổng chỉ số (CharacterStatsPanel, dùng chung với máy nâng cấp).")]
+        [SerializeField] private GameObject characterPage;
 
         [Header("Lưới ô")]
         [SerializeField] private RectTransform grid;
@@ -57,7 +60,7 @@ namespace Invasion.UI
         private int selected;
         private Page page;
 
-        private enum Page { Items, Skills, Objectives }
+        private enum Page { Items, Skills, Objectives, Character }
 
         public bool IsOpen { get; private set; }
 
@@ -68,6 +71,7 @@ namespace Invasion.UI
             itemsTab.onClick.AddListener(() => ShowTab(Page.Items));
             objectivesTab.onClick.AddListener(() => ShowTab(Page.Objectives));
             if (skillsTab != null) skillsTab.onClick.AddListener(() => ShowTab(Page.Skills));
+            if (characterTab != null) characterTab.onClick.AddListener(() => ShowTab(Page.Character));
         }
 
         private void Start()
@@ -157,13 +161,16 @@ namespace Invasion.UI
         private void ShowTab(Page target)
         {
             if (target == Page.Skills && skillsPage == null) target = Page.Items; // prefab cũ chưa có trang kỹ năng
+            if (target == Page.Character && characterPage == null) target = Page.Items;
             page = target;
             itemsPage.SetActive(page == Page.Items);
             objectivesPage.SetActive(page == Page.Objectives);
             if (skillsPage != null) skillsPage.SetActive(page == Page.Skills);
+            if (characterPage != null) characterPage.SetActive(page == Page.Character);
             itemsTab.image.sprite = page == Page.Items ? slotSelected : slotNormal;
             objectivesTab.image.sprite = page == Page.Objectives ? slotSelected : slotNormal;
             if (skillsTab != null) skillsTab.image.sprite = page == Page.Skills ? slotSelected : slotNormal;
+            if (characterTab != null) characterTab.image.sprite = page == Page.Character ? slotSelected : slotNormal;
             RefreshAll();
         }
 

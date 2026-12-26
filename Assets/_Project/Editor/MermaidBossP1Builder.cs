@@ -39,7 +39,7 @@ namespace Invasion.EditorTools
             AssetDatabase.Refresh();
 
             Sprite[] idle = SliceSheet("idle_sheet.png", "idle", 8, 8, 61);
-            Sprite[] thrust = SliceSheet("thrust_sheet.png", "thrust", 8, 6, 46);
+            Sprite[] thrust = ImportThrust();
             Sprite[] slash = SliceSheet("slash_sheet.png", "slash", 8, 6, 46);
             Sprite[] cast = SliceSheet("cast_sheet.png", "cast", 8, 6, 46);
             // Clip lao có khung 512x288 (video 16:9, nhỏ hơn 0,56 lần mật độ điểm ảnh): hạ ppu để boss to bằng các clip khác.
@@ -79,7 +79,7 @@ namespace Invasion.EditorTools
             so.FindProperty("config").objectReferenceValue = config;
             so.FindProperty("body").objectReferenceValue = sr;
             SetClip(so.FindProperty("idle"), idle, 15f);
-            SetClip(so.FindProperty("thrust"), thrust, 15f);
+            SetClip(so.FindProperty("thrust"), thrust, ThrustFps);
             SetClip(so.FindProperty("slash"), slash, 15f);
             SetClip(so.FindProperty("cast"), cast, 15f);
             SetClip(so.FindProperty("dash"), dash, 15f);
@@ -120,6 +120,24 @@ namespace Invasion.EditorTools
             PrefabUtility.SaveAsPrefabAsset(root, PrefabPath);
             PrefabUtility.UnloadPrefabContents(root);
             Debug.Log($"[MermaidBossP1] Đã gắn {waveFrames.Length} frame lưỡi liềm và {tridentFrames.Length} frame đinh ba vào prefab boss.");
+        }
+
+        // Đòn đâm 37 frame (Docs/ArtPreview/boss_stab/key_like_old.py): lấy đà 0-17, đâm 18-21, giữ 22-28, thu về 29-36.
+        private const float ThrustFps = 20f;
+        private static Sprite[] ImportThrust() => SliceSheet("thrust_sheet.png", "thrust", 8, 5, 37);
+
+        [MenuItem("Invasion/Boss/Nữ vương P1/4. Cập nhật đòn đâm (giữ nguyên prefab)")]
+        public static void UpdateThrust()
+        {
+            AssetDatabase.Refresh();
+            Sprite[] frames = ImportThrust();
+            GameObject root = PrefabUtility.LoadPrefabContents(PrefabPath);
+            var so = new SerializedObject(root.GetComponent<MermaidBossP1>());
+            SetClip(so.FindProperty("thrust"), frames, ThrustFps);
+            so.ApplyModifiedPropertiesWithoutUndo();
+            PrefabUtility.SaveAsPrefabAsset(root, PrefabPath);
+            PrefabUtility.UnloadPrefabContents(root);
+            Debug.Log($"[MermaidBossP1] Đã gắn đòn đâm mới: {frames.Length} frame.");
         }
 
         [MenuItem("Invasion/Boss/Nữ vương P1/2. Đặt vào đại sảnh Base1")]

@@ -23,11 +23,15 @@ MonoBehaviour:
   slashWeight: 1.2
   rainWeight: 0.8
   thrustMaxRange: 5
-  thrustHitFrom: 27
-  thrustHitTo: 33
+  thrustHitFrom: 21
+  thrustHitTo: 26
+  thrustGatherFrame: 6
+  thrustLockFrame: 15
+  thrustFireFrame: 20
+  thrustMaxAngle: 45
+  thrustGripHeight: 0.55
   thrustReach: 5.5
   thrustWidth: 1.4
-  thrustHeight: 2.4
   thrustDamage: 25
   slashLockFrame: 18
   slashFireFrame: 28
@@ -76,7 +80,7 @@ MonoBehaviour:
   hurtSound: {fileID: 8300000, guid: f422059b55d6f2e42aee968f20b76214, type: 3}
   defeatSound: {fileID: 8300000, guid: a40c2ff41f2a3884d8a9f5b76246ab2c, type: 3}
   sfxVolume: 0.9
-  thrustSoundFrame: 25
+  thrustSoundFrame: 17
   slashSoundFrame: 24
   castSoundFrame: 8
   dashSoundFrame: 14

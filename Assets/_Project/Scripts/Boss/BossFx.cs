@@ -83,9 +83,9 @@ namespace Invasion.Boss
             !(player.TryGetComponent(out PlayerOxygen oxygen) && oxygen.InSafeZone);
 
         /// <summary>Gây sát thương cho người chơi nếu vùng chữ nhật chạm vào họ. Bất tử/dash do PlayerHealth tự xử lý.</summary>
-        public static bool HitPlayerInBox(Vector2 center, Vector2 size, float damage)
+        public static bool HitPlayerInBox(Vector2 center, Vector2 size, float damage, float angle = 0f)
         {
-            foreach (Collider2D c in Physics2D.OverlapBoxAll(center, size, 0f))
+            foreach (Collider2D c in Physics2D.OverlapBoxAll(center, size, angle))
             {
                 var player = c.GetComponentInParent<PlayerHealth>();
                 if (player == null || !CanHurt(player)) continue;

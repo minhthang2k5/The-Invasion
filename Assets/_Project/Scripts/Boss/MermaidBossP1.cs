@@ -8,7 +8,7 @@ using UnityEngine.Events;
 namespace Invasion.Boss
 {
     // BOSS-01: Nữ vương Hải Triều, pha 1. Đứng lơ lửng trong đại sảnh và lần lượt dùng 3 đòn:
-    //   Thrust  - đâm đinh ba (cận chiến, tầm ngắn)
+    //   Thrust  - lấy đà rồi đâm, phóng ra đinh ba nước khổng lồ về phía người chơi (cận chiến, hướng khoá trước khi đâm)
     //   Slash   - chém xuống, sinh lưỡi liềm năng lượng bay về phía người chơi (hướng khoá trước khi chém)
     //   Rain    - giơ đinh ba, báo trước, rồi nhiều cây đinh ba nước rơi so le
     // Ảnh gốc của boss quay sang TRÁI. Mọi số cân bằng nằm trong BossConfig.
@@ -63,6 +63,9 @@ namespace Invasion.Boss
         private float health, restTimer, clock, flashTimer, barTimer, fadeTimer;
         private int lastFrame;
         private bool thrustHit;
+        private Vector2 thrustAim;
+        private WaterLance lance;
+        private float bodyTilt;
         private Vector2 lockedAim;
         private int rainRemaining;
         private float rainTimer;
@@ -128,6 +131,7 @@ namespace Invasion.Boss
         private static void ClearHazards()
         {
             foreach (var wave in FindObjectsByType<SlashWave>(FindObjectsSortMode.None)) Destroy(wave.gameObject);
+            foreach (var water in FindObjectsByType<WaterLance>(FindObjectsSortMode.None)) Destroy(water.gameObject);
             foreach (var strike in FindObjectsByType<TridentStrike>(FindObjectsSortMode.None)) Destroy(strike.gameObject);
         }
 
@@ -321,6 +325,7 @@ namespace Invasion.Boss
             dashHit = false;
             dashTarget = transform.position;
             FacePlayer();
+            thrustAim = Forward;
             dashVelocity = Forward * config.dashSpeed;   // dự phòng nếu chưa kịp khoá hướng
             lockedAim = Forward * 1f;
             ShowFrame(ClipOf(next), 0);
@@ -340,6 +345,10 @@ namespace Invasion.Boss
             {
                 case Attack.Thrust:
                     if (frame == config.thrustSoundFrame) PlaySfx(config.thrustSound);
+                    if (frame == config.thrustGatherFrame && HasFrames(tridentFall))
+                        lance = WaterLance.Gather(tridentFall.frames, body.transform, config.thrustGripHeight, config.thrustWidth);
+                    if (frame == config.thrustLockFrame) LockThrust();
+                    if (frame == config.thrustFireFrame && lance != null) lance.Stab(thrustAim, config.thrustReach);
                     break;
                 case Attack.Slash:
                     if (frame == config.slashSoundFrame) PlaySfx(config.slashSound);
@@ -375,12 +384,24 @@ namespace Invasion.Boss
             dashVelocity = behind || delta.sqrMagnitude < 0.0001f ? Forward * config.dashSpeed : delta.normalized * speed;
         }
 
+        // Khoá hướng đâm vào người chơi. Boss chỉ quay mặt lại được tới lúc này; không đâm ngược ra sau hay dốc quá thrustMaxAngle.
+        private void LockThrust()
+        {
+            FacePlayer();
+            Vector2 to = player != null ? (Vector2)player.transform.position - ThrustOrigin : Forward;
+            float angle = Mathf.Atan2(to.y, Mathf.Max(0.01f, Mathf.Abs(to.x))) * Mathf.Rad2Deg;
+            angle = Mathf.Clamp(angle, -config.thrustMaxAngle, config.thrustMaxAngle) * Mathf.Deg2Rad;
+            thrustAim = new Vector2(Forward.x * Mathf.Cos(angle), Mathf.Sin(angle));
+        }
+
+        private Vector2 ThrustOrigin => body.transform.position + body.transform.up * config.thrustGripHeight;
+
+        // Vùng trúng: dải thẳng từ tay cầm tới mũi đinh ba nước.
         private bool CheckThrust()
         {
-            Vector2 root = transform.position;
-            float dir = facingRight ? 1f : -1f;
-            Vector2 center = root + new Vector2(dir * config.thrustReach * 0.5f, config.thrustHeight);
-            return BossFx.HitPlayerInBox(center, new Vector2(config.thrustReach, config.thrustWidth), config.thrustDamage);
+            Vector2 center = ThrustOrigin + thrustAim * (config.thrustReach * 0.5f);
+            float angle = Mathf.Atan2(thrustAim.y, thrustAim.x) * Mathf.Rad2Deg;
+            return BossFx.HitPlayerInBox(center, new Vector2(config.thrustReach, config.thrustWidth), config.thrustDamage, angle);
         }
 
         private void LockAim()
@@ -479,6 +500,12 @@ namespace Invasion.Boss
             float bob = Mathf.Sin(Time.time * config.bobSpeed) * config.bobAmplitude;
             body.transform.localPosition = bodyHome + new Vector3(0f, bob, 0f);
 
+            // Đòn đâm: cả người nghiêng theo hướng đâm để cây đinh ba trên tay thẳng hàng với đinh ba nước, xong đòn thì thẳng lại.
+            bool leaning = state == State.Attacking && attack == Attack.Thrust && lastFrame >= config.thrustLockFrame && lastFrame <= config.thrustHitTo + 2;
+            float tilt = leaning ? Vector2.SignedAngle(Forward, thrustAim) : 0f;
+            bodyTilt = Mathf.MoveTowards(bodyTilt, tilt, 200f * dt);
+            body.transform.localRotation = Quaternion.Euler(0f, 0f, bodyTilt);
+
             if (barBack == null) return;
             float t = Mathf.Clamp01(health / config.maxHealth);
             float w = config.barWidth;
@@ -520,7 +547,7 @@ namespace Invasion.Boss
             if (config == null) return;
             Gizmos.color = Color.red;
             float dir = facingRight ? 1f : -1f;
-            Vector3 c = transform.position + new Vector3(dir * config.thrustReach * 0.5f, config.thrustHeight, 0f);
+            Vector3 c = (body != null ? body.transform.position : transform.position) + new Vector3(dir * config.thrustReach * 0.5f, 0f, 0f);
             Gizmos.DrawWireCube(c, new Vector3(config.thrustReach, config.thrustWidth, 0f));
             Gizmos.color = Color.cyan;
             Gizmos.DrawWireCube(new Vector3((arenaLeft + arenaRight) * 0.5f, floorY + 0.5f, 0f), new Vector3(arenaRight - arenaLeft, 1f, 0f));

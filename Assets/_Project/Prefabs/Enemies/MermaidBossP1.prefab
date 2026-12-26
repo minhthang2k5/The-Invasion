@@ -421,16 +421,7 @@ MonoBehaviour:
     - {fileID: 2081264220, guid: 1db13ee66f79e5d4e81510adee175443, type: 3}
     - {fileID: -712094601, guid: 1db13ee66f79e5d4e81510adee175443, type: 3}
     - {fileID: 1740601292, guid: 1db13ee66f79e5d4e81510adee175443, type: 3}
-    - {fileID: 1131514364, guid: 1db13ee66f79e5d4e81510adee175443, type: 3}
-    - {fileID: -528619973, guid: 1db13ee66f79e5d4e81510adee175443, type: 3}
-    - {fileID: -450625246, guid: 1db13ee66f79e5d4e81510adee175443, type: 3}
-    - {fileID: 1826545498, guid: 1db13ee66f79e5d4e81510adee175443, type: 3}
-    - {fileID: -1300495290, guid: 1db13ee66f79e5d4e81510adee175443, type: 3}
-    - {fileID: -422822655, guid: 1db13ee66f79e5d4e81510adee175443, type: 3}
-    - {fileID: 1464732094, guid: 1db13ee66f79e5d4e81510adee175443, type: 3}
-    - {fileID: 1958604648, guid: 1db13ee66f79e5d4e81510adee175443, type: 3}
-    - {fileID: -1722250368, guid: 1db13ee66f79e5d4e81510adee175443, type: 3}
-    fps: 15
+    fps: 20
   slash:
     frames:
     - {fileID: 1848879088, guid: d32ed41ea72c67a4b9cc73844b5e295c, type: 3}

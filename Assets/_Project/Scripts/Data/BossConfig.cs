@@ -27,11 +27,21 @@ namespace Invasion.Data
         [Tooltip("Chỉ chọn đòn này khi người chơi cách boss ngang không quá mức này.")]
         public float thrustMaxRange = 5f;
         [Tooltip("Cửa sổ trúng đòn theo số thứ tự frame của clip.")]
-        public int thrustHitFrom = 27;
-        public int thrustHitTo = 33;
+        public int thrustHitFrom = 21;
+        public int thrustHitTo = 26;
+        [Tooltip("Frame nước bắt đầu xoáy tụ lại quanh boss (báo trước).")]
+        public int thrustGatherFrame = 6;
+        [Tooltip("Frame khoá hướng đâm (người chơi còn kịp đổi chỗ sau frame này).")]
+        public int thrustLockFrame = 15;
+        [Tooltip("Frame đinh ba nước phóng ra.")]
+        public int thrustFireFrame = 20;
+        [Tooltip("Đâm chếch lên/xuống tối đa chừng này độ so với phương ngang.")]
+        public float thrustMaxAngle = 45f;
+        [Tooltip("Tay cầm đinh ba cao hơn tâm sprite boss chừng này (unit): gốc của cú đâm.")]
+        public float thrustGripHeight = 0.55f;
+        [Tooltip("Tầm đâm tính từ tay cầm; mũi đinh ba nước dừng đúng ở đây.")]
         public float thrustReach = 5.5f;
         public float thrustWidth = 1.4f;
-        public float thrustHeight = 2.4f;
         public float thrustDamage = 25f;
 
         [Header("Chém xuống + lưỡi liềm (Slash)")]
@@ -113,7 +123,7 @@ namespace Invasion.Data
         public AudioClip defeatSound;
         [Range(0f, 1f)] public float sfxVolume = 0.9f;
         [Tooltip("Frame của từng clip mà tại đó tiếng đòn bắt đầu phát (tiếng vút phải đi trước cú trúng).")]
-        public int thrustSoundFrame = 25;
+        public int thrustSoundFrame = 17;
         public int slashSoundFrame = 24;
         public int castSoundFrame = 8;
         public int dashSoundFrame = 14;

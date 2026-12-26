@@ -160,10 +160,11 @@ namespace Invasion.UI
             // ---- hiệu ứng nền: ánh nước chạy ngang, bọt khí nổi lên
             if (shimmer != null)
                 shimmer.anchoredPosition = new Vector2(Mathf.Repeat(now / 2.8f, 1f) * width * 1.3f - width * 0.15f, 0f);
+            float rise = barInner != null ? barInner.rect.height + 2f : 36f;   // bọt nổi tới mép trên của thanh
             for (int i = 0; i < bubbleImages.Length; i++)
             {
                 float t = Mathf.Repeat(now * (0.45f + 0.05f * (i % 5)) + i * 0.37f, 1f);
-                bubbles[i].anchoredPosition = new Vector2(bubbles[i].anchoredPosition.x, Mathf.Lerp(-3f, 36f, t));
+                bubbles[i].anchoredPosition = new Vector2(bubbles[i].anchoredPosition.x, Mathf.Lerp(-3f, rise, t));
                 if (bubbleImages[i] != null) bubbleImages[i].color = new Color(1f, 1f, 1f, Mathf.Sin(t * Mathf.PI) * 0.75f);
             }
 

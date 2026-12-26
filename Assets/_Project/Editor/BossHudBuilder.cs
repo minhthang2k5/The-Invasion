@@ -246,14 +246,14 @@ namespace Invasion.EditorTools
         // ---------------------------------------------------------------- tiện ích UI
         private static readonly Vector2 Top = new Vector2(0.5f, 1f), Mid = new Vector2(0.5f, 0.5f);
 
-        private static RectTransform New(string name, Transform parent)
+        internal static RectTransform New(string name, Transform parent)
         {
             var rect = new GameObject(name, typeof(RectTransform)).GetComponent<RectTransform>();
             rect.SetParent(parent, false);
             return rect;
         }
 
-        private static RectTransform Place(RectTransform rect, Vector2 min, Vector2 max, Vector2 pivot, Vector2 position, Vector2 size)
+        internal static RectTransform Place(RectTransform rect, Vector2 min, Vector2 max, Vector2 pivot, Vector2 position, Vector2 size)
         {
             rect.anchorMin = min;
             rect.anchorMax = max;
@@ -263,7 +263,7 @@ namespace Invasion.EditorTools
             return rect;
         }
 
-        private static RectTransform Stretch(RectTransform rect)
+        internal static RectTransform Stretch(RectTransform rect)
         {
             rect.anchorMin = Vector2.zero;
             rect.anchorMax = Vector2.one;
@@ -279,7 +279,7 @@ namespace Invasion.EditorTools
             return rect;
         }
 
-        private static Image Img(GameObject go, Sprite sprite, Image.Type type)
+        internal static Image Img(GameObject go, Sprite sprite, Image.Type type)
         {
             var image = go.AddComponent<Image>();
             image.sprite = sprite;
@@ -288,7 +288,7 @@ namespace Invasion.EditorTools
             return image;
         }
 
-        private static TMP_Text Label(RectTransform rect, TMP_FontAsset font, string text, float size, Color color, TextAlignmentOptions alignment)
+        internal static TMP_Text Label(RectTransform rect, TMP_FontAsset font, string text, float size, Color color, TextAlignmentOptions alignment)
         {
             var label = rect.gameObject.AddComponent<TextMeshProUGUI>();
             label.font = font;

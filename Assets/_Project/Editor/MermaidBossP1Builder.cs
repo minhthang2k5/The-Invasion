@@ -46,6 +46,7 @@ namespace Invasion.EditorTools
             Sprite[] dash = SliceSheet("dash_sheet.png", "dash", 8, 8, 61, 512, 288, FramePpu * 288f / 512f);
             Sprite[] swim = SliceSheet("swim_sheet.png", "swim", 8, 6, 46);
             Sprite wave = ImportSingle("slash_wave.png", WavePpu, new Vector2(0.5f, 0.5f));
+            Sprite[] waveFrames = ImportWave();
             Sprite trident = ImportSingle("water_trident.png", TridentPpu, new Vector2(0.5f, 1f)); // pivot ở đầu ba nhánh
 
             BossConfig config = LoadOrCreateConfig();
@@ -84,6 +85,8 @@ namespace Invasion.EditorTools
             SetClip(so.FindProperty("dash"), dash, 15f);
             SetClip(so.FindProperty("swim"), swim, 15f);
             so.FindProperty("waveSprite").objectReferenceValue = wave;
+            SetClip(so.FindProperty("wave"), waveFrames, WaterFps);
+            SetClip(so.FindProperty("tridentFall"), ImportTridentFall(), WaterFps);
             so.FindProperty("tridentSprite").objectReferenceValue = trident;
             so.FindProperty("arenaLeft").floatValue = ArenaLeft;
             so.FindProperty("arenaRight").floatValue = ArenaRight;
@@ -94,6 +97,29 @@ namespace Invasion.EditorTools
             Object.DestroyImmediate(root);
             AssetDatabase.SaveAssets();
             Debug.Log($"[MermaidBossP1] Xong prefab: {PrefabPath}. Bước tiếp: menu Invasion/Boss/Nữ vương P1/2. Đặt vào đại sảnh Base1.");
+        }
+
+        // Lưỡi liềm nước 25 frame (Docs/ArtPreview/boss_wave/pack_wave.py): khung 384 px, cùng cỡ thế giới với slash_wave.png (1254 px).
+        private const float WaterFps = 24f;
+        private static Sprite[] ImportWave() => SliceSheet("wave_sheet.png", "wave", 5, 5, 25, 384, 384, WavePpu * 384f / 1254f);
+
+        // Đinh ba nước rơi 24 frame (pack_trident.py): khung 432x768, cùng cỡ và cùng pivot (đầu ba nhánh) với water_trident.png (cao 1672 px).
+        private static Sprite[] ImportTridentFall() =>
+            SliceSheet("trident_sheet.png", "trident", 8, 3, 24, 432, 768, TridentPpu * 768f / 1672f, new Vector2(0.5f, 1f));
+
+        [MenuItem("Invasion/Boss/Nữ vương P1/3. Cập nhật hiệu ứng lưỡi liềm và đinh ba (giữ nguyên prefab)")]
+        public static void UpdateWaterEffects()
+        {
+            AssetDatabase.Refresh();
+            Sprite[] waveFrames = ImportWave(), tridentFrames = ImportTridentFall();
+            GameObject root = PrefabUtility.LoadPrefabContents(PrefabPath);
+            var so = new SerializedObject(root.GetComponent<MermaidBossP1>());
+            SetClip(so.FindProperty("wave"), waveFrames, WaterFps);
+            SetClip(so.FindProperty("tridentFall"), tridentFrames, WaterFps);
+            so.ApplyModifiedPropertiesWithoutUndo();
+            PrefabUtility.SaveAsPrefabAsset(root, PrefabPath);
+            PrefabUtility.UnloadPrefabContents(root);
+            Debug.Log($"[MermaidBossP1] Đã gắn {waveFrames.Length} frame lưỡi liềm và {tridentFrames.Length} frame đinh ba vào prefab boss.");
         }
 
         [MenuItem("Invasion/Boss/Nữ vương P1/2. Đặt vào đại sảnh Base1")]
@@ -136,7 +162,7 @@ namespace Invasion.EditorTools
 
         // ---------------------------------------------------------------- nhập ảnh
         private static Sprite[] SliceSheet(string file, string prefix, int cols, int rows, int count,
-            int frameW = FrameSize, int frameH = FrameSize, float ppu = FramePpu)
+            int frameW = FrameSize, int frameH = FrameSize, float ppu = FramePpu, Vector2? pivot = null)
         {
             string path = $"{Dir}/{file}";
             var importer = (TextureImporter)AssetImporter.GetAtPath(path);
@@ -167,8 +193,8 @@ namespace Invasion.EditorTools
                     name = name,
                     spriteID = existing.TryGetValue(name, out UnityEngine.GUID id) ? id : UnityEngine.GUID.Generate(),
                     rect = new Rect(col * frameW, (rows - 1 - row) * frameH, frameW, frameH), // gốc ở góc dưới trái
-                    alignment = SpriteAlignment.Center,
-                    pivot = new Vector2(0.5f, 0.5f),
+                    alignment = pivot.HasValue ? SpriteAlignment.Custom : SpriteAlignment.Center,
+                    pivot = pivot ?? new Vector2(0.5f, 0.5f),
                 });
             }
             provider.SetSpriteRects(rects.ToArray());

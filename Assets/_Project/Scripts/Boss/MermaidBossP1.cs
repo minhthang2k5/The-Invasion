@@ -29,6 +29,10 @@ namespace Invasion.Boss
         [SerializeField] private BossConfig config;
         [SerializeField] private SpriteRenderer body;
         [SerializeField] private Clip idle, thrust, slash, cast, dash, swim;
+        [Tooltip("Lưỡi liềm nước bay (lặp). Để trống thì dùng ảnh tĩnh waveSprite.")]
+        [SerializeField] private Clip wave;
+        [Tooltip("Đinh ba nước rơi (lặp). Để trống thì dùng ảnh tĩnh tridentSprite.")]
+        [SerializeField] private Clip tridentFall;
         [SerializeField] private Sprite waveSprite, tridentSprite;
 
         [Header("Đấu trường (toạ độ thế giới)")]
@@ -46,6 +50,7 @@ namespace Invasion.Boss
         private Rigidbody2D rb;
         private Collider2D hitbox;
         private PlayerHealth player;
+        private Rigidbody2D playerBody;
         private SpriteRenderer barBack, barFill;
         private AudioSource sound;
         private float hurtSoundTimer;
@@ -88,6 +93,7 @@ namespace Invasion.Boss
         private void Start()
         {
             player = FindAnyObjectByType<PlayerHealth>();
+            if (player != null) playerBody = player.GetComponent<Rigidbody2D>();
             if (player != null)
                 foreach (var other in player.GetComponentsInChildren<Collider2D>())
                     Physics2D.IgnoreCollision(hitbox, other); // không xô đẩy người chơi
@@ -387,18 +393,32 @@ namespace Invasion.Boss
             lockedAim = aim.normalized;
         }
 
+        private static bool HasFrames(Clip clip) => clip != null && clip.frames != null && clip.frames.Length > 0;
+
         private void FireWave()
         {
             if (lockedAim.sqrMagnitude < 0.01f) lockedAim = Forward;
-            SlashWave.Fire(waveSprite, SlashOrigin(), lockedAim, config.slashSpeed, config.slashRange, config.slashRadius, config.slashDamage);
+            bool animated = HasFrames(wave);
+            SlashWave.Fire(animated ? wave.frames : new[] { waveSprite }, animated ? wave.fps : 1f, SlashOrigin(), lockedAim, config.slashSpeed, config.slashRange, config.slashRadius, config.slashDamage);
         }
 
-        // Mưa đinh ba: lần lượt từng cây, mỗi cây nhắm đúng chỗ người chơi đang đứng ở khoảnh khắc nó được gọi ra.
+        // Mưa đinh ba: lần lượt từng cây, mỗi cây có vòng cảnh báo bám theo người chơi rồi mới khoá sát lúc rơi.
         // Chạy độc lập với trạng thái của boss để các cây còn rơi tiếp dù boss đã thu chiêu.
         private void SummonRain()
         {
             rainRemaining = config.rainCount;
             rainTimer = 0f;   // cây đầu gọi ngay
+        }
+
+        // Chỗ đinh ba sẽ cắm: vị trí người chơi, cộng phần đón đầu theo hướng đang bơi trong thời gian khoá + rơi.
+        private float RainAim()
+        {
+            if (player == null) return (arenaLeft + arenaRight) * 0.5f;
+            float lead = 0f;
+            if (playerBody != null)
+                lead = playerBody.linearVelocity.x * (config.rainLockTime + config.rainFall) * config.rainLead;
+            lead = Mathf.Clamp(lead, -config.rainMaxLead, config.rainMaxLead);
+            return Mathf.Clamp(player.transform.position.x + lead, arenaLeft, arenaRight);
         }
 
         private void UpdateRain(float dt)
@@ -407,9 +427,9 @@ namespace Invasion.Boss
             rainTimer -= dt;
             if (rainTimer > 0f) return;
 
-            float x = player != null ? player.transform.position.x : (arenaLeft + arenaRight) * 0.5f;
-            x = Mathf.Clamp(x, arenaLeft, arenaRight);
-            TridentStrike.Fire(tridentSprite, x, floorY, config.rainWarn, config.rainFall,
+            bool animated = HasFrames(tridentFall);
+            TridentStrike.Fire(animated ? tridentFall.frames : new[] { tridentSprite }, animated ? tridentFall.fps : 1f, RainAim, floorY,
+                config.rainWarn, config.rainLockTime, config.rainTrackSpeed, config.rainFall,
                 config.rainSpawnHeight, config.rainWidth, config.rainHeight, config.rainDamage, config.rainLinger,
                 sound, config.rainImpactSound, config.sfxVolume);
             rainRemaining--;

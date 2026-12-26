@@ -642,6 +642,61 @@ MonoBehaviour:
     - {fileID: -2099868473, guid: 5cd128680beaab94089382f814a175d0, type: 3}
     - {fileID: -557602768, guid: 5cd128680beaab94089382f814a175d0, type: 3}
     fps: 15
+  wave:
+    frames:
+    - {fileID: 1046237083, guid: 5daf216fff674d245a1dca05de1b1711, type: 3}
+    - {fileID: -1388959155, guid: 5daf216fff674d245a1dca05de1b1711, type: 3}
+    - {fileID: 2112813023, guid: 5daf216fff674d245a1dca05de1b1711, type: 3}
+    - {fileID: 1611955373, guid: 5daf216fff674d245a1dca05de1b1711, type: 3}
+    - {fileID: -254911748, guid: 5daf216fff674d245a1dca05de1b1711, type: 3}
+    - {fileID: -621050910, guid: 5daf216fff674d245a1dca05de1b1711, type: 3}
+    - {fileID: -470179174, guid: 5daf216fff674d245a1dca05de1b1711, type: 3}
+    - {fileID: 687372890, guid: 5daf216fff674d245a1dca05de1b1711, type: 3}
+    - {fileID: -1500986323, guid: 5daf216fff674d245a1dca05de1b1711, type: 3}
+    - {fileID: 2112802260, guid: 5daf216fff674d245a1dca05de1b1711, type: 3}
+    - {fileID: 1962635369, guid: 5daf216fff674d245a1dca05de1b1711, type: 3}
+    - {fileID: 614152240, guid: 5daf216fff674d245a1dca05de1b1711, type: 3}
+    - {fileID: -1111391920, guid: 5daf216fff674d245a1dca05de1b1711, type: 3}
+    - {fileID: 1942382696, guid: 5daf216fff674d245a1dca05de1b1711, type: 3}
+    - {fileID: -2016385524, guid: 5daf216fff674d245a1dca05de1b1711, type: 3}
+    - {fileID: 299967877, guid: 5daf216fff674d245a1dca05de1b1711, type: 3}
+    - {fileID: -1752432893, guid: 5daf216fff674d245a1dca05de1b1711, type: 3}
+    - {fileID: 1201345427, guid: 5daf216fff674d245a1dca05de1b1711, type: 3}
+    - {fileID: 993159874, guid: 5daf216fff674d245a1dca05de1b1711, type: 3}
+    - {fileID: 518281285, guid: 5daf216fff674d245a1dca05de1b1711, type: 3}
+    - {fileID: -1220250150, guid: 5daf216fff674d245a1dca05de1b1711, type: 3}
+    - {fileID: 1345616352, guid: 5daf216fff674d245a1dca05de1b1711, type: 3}
+    - {fileID: -1112482990, guid: 5daf216fff674d245a1dca05de1b1711, type: 3}
+    - {fileID: 1178694156, guid: 5daf216fff674d245a1dca05de1b1711, type: 3}
+    - {fileID: 1066055108, guid: 5daf216fff674d245a1dca05de1b1711, type: 3}
+    fps: 24
+  tridentFall:
+    frames:
+    - {fileID: 1466712997, guid: 925f40ebd446e094c86be20a78fdcbd7, type: 3}
+    - {fileID: 1848769947, guid: 925f40ebd446e094c86be20a78fdcbd7, type: 3}
+    - {fileID: 2092086977, guid: 925f40ebd446e094c86be20a78fdcbd7, type: 3}
+    - {fileID: -1070960458, guid: 925f40ebd446e094c86be20a78fdcbd7, type: 3}
+    - {fileID: 120495341, guid: 925f40ebd446e094c86be20a78fdcbd7, type: 3}
+    - {fileID: 1004387559, guid: 925f40ebd446e094c86be20a78fdcbd7, type: 3}
+    - {fileID: 795723645, guid: 925f40ebd446e094c86be20a78fdcbd7, type: 3}
+    - {fileID: 1794837977, guid: 925f40ebd446e094c86be20a78fdcbd7, type: 3}
+    - {fileID: -1826002957, guid: 925f40ebd446e094c86be20a78fdcbd7, type: 3}
+    - {fileID: 2016427406, guid: 925f40ebd446e094c86be20a78fdcbd7, type: 3}
+    - {fileID: -1827290140, guid: 925f40ebd446e094c86be20a78fdcbd7, type: 3}
+    - {fileID: -1952475299, guid: 925f40ebd446e094c86be20a78fdcbd7, type: 3}
+    - {fileID: -2144966920, guid: 925f40ebd446e094c86be20a78fdcbd7, type: 3}
+    - {fileID: 673548732, guid: 925f40ebd446e094c86be20a78fdcbd7, type: 3}
+    - {fileID: -1957820190, guid: 925f40ebd446e094c86be20a78fdcbd7, type: 3}
+    - {fileID: 1202414458, guid: 925f40ebd446e094c86be20a78fdcbd7, type: 3}
+    - {fileID: -2032925771, guid: 925f40ebd446e094c86be20a78fdcbd7, type: 3}
+    - {fileID: 159135039, guid: 925f40ebd446e094c86be20a78fdcbd7, type: 3}
+    - {fileID: 1623745684, guid: 925f40ebd446e094c86be20a78fdcbd7, type: 3}
+    - {fileID: -1594719828, guid: 925f40ebd446e094c86be20a78fdcbd7, type: 3}
+    - {fileID: 698383645, guid: 925f40ebd446e094c86be20a78fdcbd7, type: 3}
+    - {fileID: 86265575, guid: 925f40ebd446e094c86be20a78fdcbd7, type: 3}
+    - {fileID: -1098112877, guid: 925f40ebd446e094c86be20a78fdcbd7, type: 3}
+    - {fileID: -1284607461, guid: 925f40ebd446e094c86be20a78fdcbd7, type: 3}
+    fps: 24
   waveSprite: {fileID: 21300000, guid: 447921b2bfdc54a448be495dae01a38c, type: 3}
   tridentSprite: {fileID: 21300000, guid: 9efdbf5d7a22d0946acb9a29edd32dc8, type: 3}
   arenaLeft: 464

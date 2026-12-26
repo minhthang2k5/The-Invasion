@@ -1,0 +1,831 @@
+fileFormatVersion: 2
+guid: 925f40ebd446e094c86be20a78fdcbd7
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2442209852723757692
+    second: trident_sheet_0
+  - first:
+      213: -4339972589845921918
+    second: trident_sheet_1
+  - first:
+      213: -7868755160729035223
+    second: trident_sheet_2
+  - first:
+      213: -8832481155994361569
+    second: trident_sheet_3
+  - first:
+      213: -8467008104788105364
+    second: trident_sheet_4
+  - first:
+      213: -9186859841457052636
+    second: trident_sheet_5
+  - first:
+      213: 8046432495329783116
+    second: trident_sheet_6
+  - first:
+      213: 1021896176910373579
+    second: trident_sheet_7
+  - first:
+      213: -1825515963004240953
+    second: trident_sheet_8
+  - first:
+      213: -8199688251566309153
+    second: trident_sheet_9
+  - first:
+      213: 8045220689446268499
+    second: trident_sheet_10
+  - first:
+      213: 320980356507763571
+    second: trident_sheet_11
+  - first:
+      213: -3655340042595749554
+    second: trident_sheet_12
+  - first:
+      213: -1620730814321479074
+    second: trident_sheet_13
+  - first:
+      213: 5525445634178219108
+    second: trident_sheet_14
+  - first:
+      213: -3140283473835887225
+    second: trident_sheet_15
+  - first:
+      213: 416657729520262395
+    second: trident_sheet_16
+  - first:
+      213: 3018788194011216981
+    second: trident_sheet_17
+  - first:
+      213: 3531704361822774467
+    second: trident_sheet_18
+  - first:
+      213: 2460132110606362985
+    second: trident_sheet_19
+  - first:
+      213: -6203875937397484486
+    second: trident_sheet_20
+  - first:
+      213: 2113519472480130344
+    second: trident_sheet_21
+  - first:
+      213: -2771796632750569677
+    second: trident_sheet_22
+  - first:
+      213: 7285117740762103710
+    second: trident_sheet_23
+  - first:
+      213: -6972771418590720950
+    second: trident_sheet_24
+  - first:
+      213: -1703650958625517307
+    second: trident_sheet_25
+  - first:
+      213: 3814364956097023009
+    second: trident_sheet_26
+  - first:
+      213: -8559448431384219792
+    second: trident_sheet_27
+  - first:
+      213: -6618418247436980021
+    second: trident_sheet_28
+  - first:
+      213: 2723132803722163366
+    second: trident_sheet_29
+  - first:
+      213: 4518662347979833557
+    second: trident_sheet_30
+  - first:
+      213: 3593053138315701266
+    second: trident_sheet_31
+  - first:
+      213: -8680703311351584498
+    second: trident_sheet_32
+  - first:
+      213: -6001635739485117384
+    second: trident_sheet_33
+  - first:
+      213: 6965895496045154695
+    second: trident_sheet_34
+  - first:
+      213: 6226199577721050605
+    second: trident_sheet_35
+  - first:
+      213: -3349420100670991141
+    second: trident_sheet_36
+  - first:
+      213: 1403115684672639022
+    second: trident_sheet_37
+  - first:
+      213: 4455070822169746104
+    second: trident_sheet_38
+  - first:
+      213: 4969518671960386723
+    second: trident_sheet_39
+  - first:
+      213: 2192960450323716434
+    second: trident_sheet_40
+  - first:
+      213: -1135497883894716414
+    second: trident_sheet_41
+  - first:
+      213: -842936687165787877
+    second: trident_sheet_42
+  - first:
+      213: 5679034373757369330
+    second: trident_sheet_43
+  - first:
+      213: 8286967476628687720
+    second: trident_sheet_44
+  - first:
+      213: -7994972227279002570
+    second: trident_sheet_45
+  - first:
+      213: -8869012475504303355
+    second: trident_sheet_46
+  - first:
+      213: 7513856997956829684
+    second: trident_sheet_47
+  - first:
+      213: -681084851571541391
+    second: trident_sheet_48
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 128.61244
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: trident_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 432
+        height: 768
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d1513579c0480e418a79d9278d12b6c
+      internalID: 1466712997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trident_01
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 1536
+        width: 432
+        height: 768
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05c247a2511505c4dbf0591e7da84b5f
+      internalID: 1848769947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trident_02
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 1536
+        width: 432
+        height: 768
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29e4e7a5597c1074c8bb6c1d2ba55057
+      internalID: 2092086977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trident_03
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 1536
+        width: 432
+        height: 768
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8137726f0ac51a345b17e453f96b9a5b
+      internalID: -1070960458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trident_04
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 1536
+        width: 432
+        height: 768
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22a3bfb2d71db8141bd43922fc798f93
+      internalID: 120495341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trident_05
+      rect:
+        serializedVersion: 2
+        x: 2160
+        y: 1536
+        width: 432
+        height: 768
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 362483b0be4d72544b04de52fcc81e9f
+      internalID: 1004387559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trident_06
+      rect:
+        serializedVersion: 2
+        x: 2592
+        y: 1536
+        width: 432
+        height: 768
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb16c5ee018cd804384ffb08469c35f3
+      internalID: 795723645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trident_07
+      rect:
+        serializedVersion: 2
+        x: 3024
+        y: 1536
+        width: 432
+        height: 768
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8284afe89edfd843811681cfb28ac02
+      internalID: 1794837977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trident_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 432
+        height: 768
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9db3d758fc64d724cb33dda6590efd67
+      internalID: -1826002957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trident_09
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 768
+        width: 432
+        height: 768
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4446a49e395a7047b7c2f5a76f8addc
+      internalID: 2016427406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trident_10
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 768
+        width: 432
+        height: 768
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b74cf930402a2a40b4a2fdd4a1ae865
+      internalID: -1827290140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trident_11
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 768
+        width: 432
+        height: 768
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fbb8529dea1ec014eacfda2c63100c05
+      internalID: -1952475299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trident_12
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 768
+        width: 432
+        height: 768
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f9d98146139aa334cb588b3363d8d9a2
+      internalID: -2144966920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trident_13
+      rect:
+        serializedVersion: 2
+        x: 2160
+        y: 768
+        width: 432
+        height: 768
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd2cecfeb09ee1e4fa8056a9316dafd4
+      internalID: 673548732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trident_14
+      rect:
+        serializedVersion: 2
+        x: 2592
+        y: 768
+        width: 432
+        height: 768
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 294d5c9544bcbff4a81f43e9eca0b2e1
+      internalID: -1957820190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trident_15
+      rect:
+        serializedVersion: 2
+        x: 3024
+        y: 768
+        width: 432
+        height: 768
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bea6c850edfe94c44ac2deecff4a07f2
+      internalID: 1202414458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trident_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 432
+        height: 768
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6babd6f90cb4fe447b5a30748298831e
+      internalID: -2032925771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trident_17
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 0
+        width: 432
+        height: 768
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a45d44965e3ccd428f737359ddeee95
+      internalID: 159135039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trident_18
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 0
+        width: 432
+        height: 768
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dabdfad53d8277347867eba154e6cece
+      internalID: 1623745684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trident_19
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 0
+        width: 432
+        height: 768
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a1895c0d58146bf489031176b7b31cd2
+      internalID: -1594719828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trident_20
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 0
+        width: 432
+        height: 768
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 720f4141353519949804613a018339f3
+      internalID: 698383645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trident_21
+      rect:
+        serializedVersion: 2
+        x: 2160
+        y: 0
+        width: 432
+        height: 768
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96f51e01109cb57448861aae7a12d27e
+      internalID: 86265575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trident_22
+      rect:
+        serializedVersion: 2
+        x: 2592
+        y: 0
+        width: 432
+        height: 768
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f7ed4e6368eaefb43a5dcf7293154d74
+      internalID: -1098112877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trident_23
+      rect:
+        serializedVersion: 2
+        x: 3024
+        y: 0
+        width: 432
+        height: 768
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 011191a2701f84245b9d1cd8d522646f
+      internalID: -1284607461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: cebc861e6774e11469c4eb111f330854
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      trident_00: 1466712997
+      trident_01: 1848769947
+      trident_02: 2092086977
+      trident_03: -1070960458
+      trident_04: 120495341
+      trident_05: 1004387559
+      trident_06: 795723645
+      trident_07: 1794837977
+      trident_08: -1826002957
+      trident_09: 2016427406
+      trident_10: -1827290140
+      trident_11: -1952475299
+      trident_12: -2144966920
+      trident_13: 673548732
+      trident_14: -1957820190
+      trident_15: 1202414458
+      trident_16: -2032925771
+      trident_17: 159135039
+      trident_18: 1623745684
+      trident_19: -1594719828
+      trident_20: 698383645
+      trident_21: 86265575
+      trident_22: -1098112877
+      trident_23: -1284607461
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

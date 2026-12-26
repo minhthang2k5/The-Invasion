@@ -50,11 +50,19 @@ namespace Invasion.Data
         [Tooltip("Frame của clip cast mà tại đó vòng cảnh báo hiện (ngọc sáng nhất).")]
         public int rainCastFrame = 24;
         public int rainCount = 3;
-        [Tooltip("Từ lúc cảnh báo hiện tới khi cây đó rơi (giây). Cây nào cũng nhắm đúng chỗ người chơi đang đứng lúc cảnh báo hiện.")]
+        [Tooltip("Từ lúc cảnh báo hiện tới khi cây đó rơi (giây). Vòng cảnh báo bám theo người chơi, tới rainLockTime cuối mới đứng yên.")]
         public float rainWarn = 0.8f;
+        [Tooltip("Vòng cảnh báo khoá vị trí trước khi rơi chừng này giây. Thời gian né = rainLockTime + rainFall; càng nhỏ càng khó.")]
+        public float rainLockTime = 0.25f;
+        [Tooltip("Đón đầu hướng bơi của người chơi: 0 = nhắm đúng chỗ đang đứng, 1 = nhắm đúng chỗ sẽ tới nếu cứ bơi thẳng.")]
+        [Range(0f, 1f)] public float rainLead = 0.7f;
+        [Tooltip("Đón đầu xa nhất chừng này unit (để lúc dash vòng cảnh báo không vọt đi xa).")]
+        public float rainMaxLead = 2.5f;
+        [Tooltip("Tốc độ vòng cảnh báo đuổi theo người chơi (unit/giây).")]
+        public float rainTrackSpeed = 16f;
         [Tooltip("Cứ chừng này giây lại có một cây mới nhắm vào chỗ người chơi đang đứng (giây).")]
         public float rainInterval = 0.6f;
-        public float rainFall = 0.3f;
+        public float rainFall = 0.25f;
         public float rainSpawnHeight = 10f;
         public float rainWidth = 1.8f;
         public float rainHeight = 7f;

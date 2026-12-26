@@ -39,8 +39,12 @@ MonoBehaviour:
   rainCastFrame: 24
   rainCount: 3
   rainWarn: 0.8
+  rainLockTime: 0.25
+  rainLead: 0.7
+  rainMaxLead: 2.5
+  rainTrackSpeed: 16
   rainInterval: 0.6
-  rainFall: 0.3
+  rainFall: 0.25
   rainSpawnHeight: 10
   rainWidth: 1.8
   rainHeight: 7

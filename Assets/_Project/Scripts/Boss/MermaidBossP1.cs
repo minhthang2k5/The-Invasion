@@ -174,6 +174,9 @@ namespace Invasion.Boss
         // ---------------------------------------------------------------- vòng lặp
         private void Update()
         {
+            // Trước dòng kiểm tra dt: màn chuyển khu dừng thời gian, nhưng nhạc phải đổi ngay khi người chơi được đưa đi.
+            if (IsEngaged && PlayerLeftHall) Restore();   // hồi đầy máu; HUD máu và nhạc boss tắt theo IsEngaged
+
             float dt = Time.deltaTime;
             if (dt <= 0f || config == null) return;
 
@@ -189,6 +192,11 @@ namespace Invasion.Boss
                 case State.Defeated: UpdateDefeated(dt); break;
             }
         }
+
+        // Đại sảnh rộng hơn đấu trường của boss một chút (cửa ra nằm ngay ngoài arenaLeft), nên chừa thêm HallMargin.
+        private const float HallMargin = 6f;
+        private bool PlayerLeftHall => player != null &&
+            (player.transform.position.x < arenaLeft - HallMargin || player.transform.position.x > arenaRight + HallMargin);
 
         private bool PlayerInReach => player != null && !player.IsDead && BossFx.CanHurt(player);
 

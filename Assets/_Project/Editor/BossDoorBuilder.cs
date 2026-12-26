@@ -180,6 +180,8 @@ namespace Invasion.EditorTools
             so.FindProperty("doorLight").objectReferenceValue = light;
             so.FindProperty("passage").objectReferenceValue = passage;
             so.FindProperty("prompt").stringValue = prompt;
+            so.FindProperty("spinSound").objectReferenceValue = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Project/Audio/SFX/boss_door_spin.wav");
+            so.FindProperty("openSound").objectReferenceValue = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Project/Audio/SFX/boss_door_open.wav");
             so.ApplyModifiedPropertiesWithoutUndo();
         }
 

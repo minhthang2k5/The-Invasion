@@ -75372,6 +75372,63 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6d2de3a05e2bb8e45b5bc85a1757ecaa, type: 3}
+--- !u!1001 &1177112169
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 632099459233945259, guid: 921aa093c503f6b4e8702e78ea332755, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 15.28
+      objectReference: {fileID: 0}
+    - target: {fileID: 632099459233945259, guid: 921aa093c503f6b4e8702e78ea332755, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 14.62
+      objectReference: {fileID: 0}
+    - target: {fileID: 632099459233945259, guid: 921aa093c503f6b4e8702e78ea332755, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 632099459233945259, guid: 921aa093c503f6b4e8702e78ea332755, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 632099459233945259, guid: 921aa093c503f6b4e8702e78ea332755, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 632099459233945259, guid: 921aa093c503f6b4e8702e78ea332755, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 632099459233945259, guid: 921aa093c503f6b4e8702e78ea332755, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 632099459233945259, guid: 921aa093c503f6b4e8702e78ea332755, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 632099459233945259, guid: 921aa093c503f6b4e8702e78ea332755, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 632099459233945259, guid: 921aa093c503f6b4e8702e78ea332755, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3305398526758565185, guid: 921aa093c503f6b4e8702e78ea332755, type: 3}
+      propertyPath: m_Name
+      value: SubmarineDock_A
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 921aa093c503f6b4e8702e78ea332755, type: 3}
 --- !u!1 &1178636808
 GameObject:
   m_ObjectHideFlags: 0
@@ -137688,3 +137745,4 @@ SceneRoots:
   - {fileID: 1218962864}
   - {fileID: 1440299938}
   - {fileID: 977028315}
+  - {fileID: 1177112169}

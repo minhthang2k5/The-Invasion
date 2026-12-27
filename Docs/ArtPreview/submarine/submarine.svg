@@ -1,0 +1,744 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <filter id="c_glowCyan" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+    <filter id="c_glowCyanStrong" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <filter id="c_glowRed" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+
+    <linearGradient id="c_glassGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e4fbff"/>
+      <stop offset="32%" stop-color="#96ecff"/>
+      <stop offset="72%" stop-color="#42b7ec"/>
+      <stop offset="100%" stop-color="#1f7bb8"/>
+    </linearGradient>
+
+    <linearGradient id="c_portholeBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b8f4ff"/>
+      <stop offset="45%" stop-color="#58c7ef"/>
+      <stop offset="100%" stop-color="#1c6196"/>
+    </linearGradient>
+
+    <radialGradient id="c_sonarGrad" cx="38%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#f2feff"/>
+      <stop offset="35%" stop-color="#7ee8ff"/>
+      <stop offset="78%" stop-color="#2297d4"/>
+      <stop offset="100%" stop-color="#134e7c"/>
+    </radialGradient>
+
+    <linearGradient id="c_thrusterBloom" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0%" stop-color="#c8f6ff" stop-opacity="0.95"/>
+      <stop offset="40%" stop-color="#5fd8ff" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#5fd8ff" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="c_headlightCone" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c8f6ff" stop-opacity="0.65"/>
+      <stop offset="55%" stop-color="#5fd8ff" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#5fd8ff" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="c_tankVert" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e8eef6"/>
+      <stop offset="35%" stop-color="#aebccd"/>
+      <stop offset="75%" stop-color="#6f7f95"/>
+      <stop offset="100%" stop-color="#3b4a63"/>
+    </linearGradient>
+
+    <linearGradient id="c_tankHoriz" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8eef6"/>
+      <stop offset="34%" stop-color="#aebccd"/>
+      <stop offset="74%" stop-color="#6f7f95"/>
+      <stop offset="92%" stop-color="#3b4a63"/>
+      <stop offset="100%" stop-color="#758ca8"/>
+    </linearGradient>
+
+    <clipPath id="c_clipHull">
+      <path d="M 255 412 L 338 338 L 1235 338 L 1410 380 L 1545 474 L 1545 514 L 1415 610 L 1245 652 L 338 652 L 255 572 Z"/>
+    </clipPath>
+
+    <clipPath id="c_clipBridgeWin">
+      <polygon points="604,300 652,226 942,226 1002,300"/>
+    </clipPath>
+
+    <clipPath id="c_clipPorthole1">
+      <polygon points="600,486 583,516 549,516 532,486 549,456 583,456"/>
+    </clipPath>
+
+    <clipPath id="c_clipPorthole2">
+      <polygon points="1038,486 1021,516 987,516 970,486 987,456 1021,456"/>
+    </clipPath>
+
+    <clipPath id="c_clipPorthole3">
+      <polygon points="1166,486 1149,516 1115,516 1098,486 1115,456 1149,456"/>
+    </clipPath>
+
+    <clipPath id="c_clipDoorHazardL">
+      <rect x="698" y="576" width="18" height="44" rx="2"/>
+    </clipPath>
+
+    <clipPath id="c_clipDoorHazardR">
+      <rect x="884" y="576" width="18" height="44" rx="2"/>
+    </clipPath>
+
+    <clipPath id="c_clipBowHazard">
+      <polygon points="1248,622 1384,602 1408,582 1422,598 1396,620 1254,644"/>
+    </clipPath>
+
+    <clipPath id="c_clipRampHazard">
+      <rect x="722" y="654" width="156" height="12" rx="2"/>
+    </clipPath>
+  </defs>
+
+  <!-- 1. REAR THRUSTER BLOOMS & HEADLIGHT BEAMS (GLOWS BEHIND STRUCTURE) -->
+
+
+  <!-- 2. REAR CROSS TAIL (UPPER & LOWER VERTICAL FINS) -->
+  <g id="c_crossTailVert">
+    <!-- Upper vertical fin -->
+    <polygon points="274,398 158,238 102,238 148,398" fill="#aebccd" stroke="#0f1c33" stroke-width="6" stroke-linejoin="round"/>
+    <polygon points="264,394 158,242 128,242 224,394" fill="#e8eef6"/>
+    <polygon points="148,394 106,244 134,244 176,394" fill="#6f7f95"/>
+    <polygon points="168,350 132,258 114,258 144,350" fill="#3b4a63" stroke="#0f1c33" stroke-width="2.5" stroke-linejoin="round"/>
+    <line x1="205" y1="305" x2="225" y2="392" stroke="#0f1c33" stroke-width="2.5"/>
+    <rect x="116" y="246" width="38" height="6" rx="3" fill="#5fd8ff" filter="url(#c_glowCyan)"/>
+    <rect x="118" y="247" width="34" height="4" rx="2" fill="#c8f6ff"/>
+    <circle cx="242" cy="364" r="2.8" fill="#e8eef6" stroke="#0f1c33" stroke-width="1.5"/>
+    <circle cx="222" cy="336" r="2.8" fill="#e8eef6" stroke="#0f1c33" stroke-width="1.5"/>
+
+    <!-- Lower vertical fin -->
+    <polygon points="274,588 164,740 108,740 154,588" fill="#6f7f95" stroke="#0f1c33" stroke-width="6" stroke-linejoin="round"/>
+    <polygon points="262,592 162,734 140,734 226,592" fill="#aebccd"/>
+    <polygon points="154,592 114,734 142,734 182,592" fill="#3b4a63"/>
+    <polygon points="172,638 136,722 118,722 148,638" fill="#22324d" stroke="#0f1c33" stroke-width="2.5" stroke-linejoin="round"/>
+    <line x1="208" y1="680" x2="226" y2="594" stroke="#0f1c33" stroke-width="2.5"/>
+    <circle cx="240" cy="618" r="2.8" fill="#aebccd" stroke="#0f1c33" stroke-width="1.5"/>
+    <circle cx="220" cy="648" r="2.8" fill="#aebccd" stroke="#0f1c33" stroke-width="1.5"/>
+  </g>
+
+  <!-- 3. BRIDGE ROOF EQUIPMENT (BEHIND ROOF CAP) -->
+  <g id="c_bridgeRoofGear">
+    <!-- Dorsal angled fin atop bridge (matching station's roof fin) -->
+    <polygon points="752,202 688,136 714,136 812,202" fill="#aebccd" stroke="#0f1c33" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="748,198 692,140 712,140 784,198" fill="#e8eef6"/>
+    <line x1="712" y1="150" x2="774" y2="196" stroke="#5fd8ff" stroke-width="5" stroke-linecap="round" filter="url(#c_glowCyan)"/>
+    <line x1="712" y1="150" x2="774" y2="196" stroke="#c8f6ff" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="760" cy="195" r="2.5" fill="#e8eef6" stroke="#0f1c33" stroke-width="1.5"/>
+    <circle cx="776" cy="195" r="2.5" fill="#e8eef6" stroke="#0f1c33" stroke-width="1.5"/>
+    <circle cx="792" cy="195" r="2.5" fill="#e8eef6" stroke="#0f1c33" stroke-width="1.5"/>
+
+    <!-- Radar dish assembly -->
+<g transform="translate(66,-14)">    <polygon points="578,214 590,174 606,174 614,214" fill="#3b4a63" stroke="#0f1c33" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="590,176 600,176 606,210 598,210" fill="#6f7f95"/>
+    <g transform="translate(598, 160) rotate(-32)">
+      <ellipse cx="0" cy="0" rx="40" ry="15" fill="#aebccd" stroke="#0f1c33" stroke-width="4.5"/>
+      <ellipse cx="0" cy="-2" rx="33" ry="10" fill="#3b4a63" stroke="#0f1c33" stroke-width="2.5"/>
+      <ellipse cx="-2" cy="-3" rx="26" ry="7" fill="#22324d"/>
+      <line x1="-22" y1="-2" x2="0" y2="-28" stroke="#e8eef6" stroke-width="3" stroke-linecap="round"/>
+      <line x1="22" y1="-2" x2="0" y2="-28" stroke="#e8eef6" stroke-width="3" stroke-linecap="round"/>
+      <line x1="0" y1="3" x2="0" y2="-28" stroke="#0f1c33" stroke-width="2"/>
+      <circle cx="0" cy="-28" r="7" fill="#5fd8ff" filter="url(#c_glowCyan)"/>
+      <circle cx="0" cy="-28" r="4.5" fill="#c8f6ff" stroke="#0f1c33" stroke-width="2"/>
+    </g></g>
+
+    <!-- Tall antenna mast + red beacon -->
+    <rect x="898" y="114" width="6" height="90" fill="#aebccd" stroke="#0f1c33" stroke-width="3"/>
+    <rect x="884" y="136" width="34" height="5" rx="2.5" fill="#e8eef6" stroke="#0f1c33" stroke-width="2.2"/>
+    <rect x="888" y="156" width="26" height="5" rx="2.5" fill="#e8eef6" stroke="#0f1c33" stroke-width="2.2"/>
+    <rect x="880" y="176" width="42" height="5" rx="2.5" fill="#e8eef6" stroke="#0f1c33" stroke-width="2.2"/>
+    <circle cx="901" cy="112" r="14" fill="#ff5a4a" opacity="0.7" filter="url(#c_glowRed)"/>
+    <circle cx="901" cy="112" r="6" fill="#ff7366" stroke="#0f1c33" stroke-width="2.5"/>
+    <circle cx="900" cy="110" r="2.2" fill="#ffd9d4"/>
+
+    <!-- Secondary antenna mast + red beacon -->
+    <rect x="932" y="146" width="5" height="58" fill="#aebccd" stroke="#0f1c33" stroke-width="2.8"/>
+    <rect x="920" y="164" width="29" height="4.5" rx="2.2" fill="#e8eef6" stroke="#0f1c33" stroke-width="2"/>
+    <rect x="924" y="180" width="21" height="4.5" rx="2.2" fill="#e8eef6" stroke="#0f1c33" stroke-width="2"/>
+    <circle cx="934.5" cy="144" r="11" fill="#ff5a4a" opacity="0.65" filter="url(#c_glowRed)"/>
+    <circle cx="934.5" cy="144" r="5" fill="#ff7366" stroke="#0f1c33" stroke-width="2.2"/>
+    <circle cx="933.5" cy="142.5" r="1.8" fill="#ffd9d4"/>
+
+    <!-- Deck safety railings flanking bridge -->
+    <g id="c_deckRailLeft">
+      <rect x="492" y="314" width="70" height="4" fill="#e8eef6" stroke="#0f1c33" stroke-width="2.2"/>
+      <rect x="492" y="324" width="70" height="3.5" fill="#aebccd" stroke="#0f1c33" stroke-width="2"/>
+      <rect x="494" y="314" width="4" height="24" fill="#aebccd" stroke="#0f1c33" stroke-width="2"/>
+      <rect x="524" y="314" width="4" height="24" fill="#aebccd" stroke="#0f1c33" stroke-width="2"/>
+      <rect x="554" y="314" width="4" height="24" fill="#aebccd" stroke="#0f1c33" stroke-width="2"/>
+    </g>
+    <g id="c_deckRailRight">
+      <rect x="1048" y="314" width="76" height="4" fill="#e8eef6" stroke="#0f1c33" stroke-width="2.2"/>
+      <rect x="1048" y="324" width="76" height="3.5" fill="#aebccd" stroke="#0f1c33" stroke-width="2"/>
+      <rect x="1052" y="314" width="4" height="24" fill="#aebccd" stroke="#0f1c33" stroke-width="2"/>
+      <rect x="1084" y="314" width="4" height="24" fill="#aebccd" stroke="#0f1c33" stroke-width="2"/>
+      <rect x="1116" y="314" width="4" height="24" fill="#aebccd" stroke="#0f1c33" stroke-width="2"/>
+    </g>
+  </g>
+
+  <!-- 4. TRAPEZOID BRIDGE (STATION-MATCHED CONTROL ROOM) -->
+  <g id="c_bridge">
+    <!-- Bridge base collar -->
+    <polygon points="546,342 568,312 1044,312 1068,342" fill="#3b4a63" stroke="#0f1c33" stroke-width="5.5" stroke-linejoin="round"/>
+    <polygon points="562,324 574,314 1038,314 1050,324" fill="#6f7f95"/>
+
+    <!-- Collar vents -->
+    <rect x="578" y="320" width="64" height="14" rx="3" fill="#22324d" stroke="#0f1c33" stroke-width="2.2"/>
+    <line x1="584" y1="325" x2="636" y2="325" stroke="#0f1c33" stroke-width="2"/>
+    <line x1="584" y1="329" x2="636" y2="329" stroke="#0f1c33" stroke-width="2"/>
+    <rect x="968" y="320" width="64" height="14" rx="3" fill="#22324d" stroke="#0f1c33" stroke-width="2.2"/>
+    <line x1="974" y1="325" x2="1026" y2="325" stroke="#0f1c33" stroke-width="2"/>
+    <line x1="974" y1="329" x2="1026" y2="329" stroke="#0f1c33" stroke-width="2"/>
+
+    <!-- Collar cyan light strip -->
+    <rect x="664" y="323" width="282" height="8" rx="4" fill="#5fd8ff" filter="url(#c_glowCyan)"/>
+    <rect x="666" y="324" width="278" height="6" rx="3" fill="#c8f6ff" stroke="#0f1c33" stroke-width="2"/>
+
+    <!-- Main trapezoid cabin shell -->
+    <polygon points="572,312 634,214 958,214 1038,312" fill="#aebccd" stroke="#0f1c33" stroke-width="5.5" stroke-linejoin="round"/>
+    <polygon points="578,308 636,218 666,218 614,308" fill="#e8eef6"/>
+    <polygon points="944,218 956,218 1032,308 1002,308" fill="#6f7f95"/>
+
+    <!-- Wide slanted cyan window frame -->
+    <polygon points="596,304 648,222 946,222 1010,304" fill="#22324d" stroke="#0f1c33" stroke-width="3.5" stroke-linejoin="round"/>
+    <g clip-path="url(#c_clipBridgeWin)">
+      <rect x="596" y="222" width="420" height="84" fill="url(#c_glassGrad)"/>
+      <!-- Interior bridge bulkhead, telemetry monitor & helm consoles -->
+      <rect x="758" y="236" width="84" height="38" rx="3" fill="#173859" stroke="#0f1c33" stroke-width="2.5"/>
+      <polyline points="764,260 778,254 790,263 804,245 818,257 834,250" fill="none" stroke="#5fd8ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="615" y="282" width="380" height="22" fill="#1d2f4a"/>
+      <rect x="646" y="285" width="34" height="12" rx="2" fill="#3b4a63" stroke="#0f1c33" stroke-width="1.8"/>
+      <rect x="652" y="289" width="6" height="4" fill="#f0b63a"/>
+      <rect x="662" y="289" width="6" height="4" fill="#5fd8ff"/>
+      <rect x="671" y="289" width="4" height="4" fill="#f0b63a"/>
+      <rect x="730" y="285" width="40" height="12" rx="2" fill="#3b4a63" stroke="#0f1c33" stroke-width="1.8"/>
+      <rect x="737" y="289" width="7" height="4" fill="#5fd8ff"/>
+      <rect x="748" y="289" width="7" height="4" fill="#c8f6ff"/>
+      <rect x="758" y="289" width="6" height="4" fill="#f0b63a"/>
+      <rect x="832" y="285" width="40" height="12" rx="2" fill="#3b4a63" stroke="#0f1c33" stroke-width="1.8"/>
+      <rect x="839" y="289" width="7" height="4" fill="#f0b63a"/>
+      <rect x="850" y="289" width="7" height="4" fill="#5fd8ff"/>
+      <rect x="860" y="289" width="6" height="4" fill="#5fd8ff"/>
+      <rect x="920" y="285" width="34" height="12" rx="2" fill="#3b4a63" stroke="#0f1c33" stroke-width="1.8"/>
+      <rect x="926" y="289" width="6" height="4" fill="#5fd8ff"/>
+      <rect x="936" y="289" width="6" height="4" fill="#f0b63a"/>
+      <!-- Diagonal glass reflections -->
+      <polygon points="642,222 686,222 630,304 596,304" fill="#ffffff" opacity="0.34"/>
+      <polygon points="710,222 728,222 674,304 656,304" fill="#ffffff" opacity="0.24"/>
+      <polygon points="852,222 894,222 840,304 798,304" fill="#ffffff" opacity="0.28"/>
+      <polygon points="914,222 928,222 874,304 860,304" fill="#ffffff" opacity="0.18"/>
+    </g>
+
+    <!-- Horizontal lower window sill crossbar & angled window struts -->
+    <polygon points="602,276 992,276 996,284 598,284" fill="#aebccd" stroke="#0f1c33" stroke-width="2.5"/>
+    <polygon points="688,304 708,222 719,222 699,304" fill="#e8eef6" stroke="#0f1c33" stroke-width="2.8" stroke-linejoin="round"/>
+    <polygon points="792,304 797,222 808,222 803,304" fill="#e8eef6" stroke="#0f1c33" stroke-width="2.8" stroke-linejoin="round"/>
+    <polygon points="894,304 878,222 889,222 905,304" fill="#aebccd" stroke="#0f1c33" stroke-width="2.8" stroke-linejoin="round"/>
+
+    <!-- Bridge armored roof cap -->
+    <polygon points="626,216 642,196 952,196 968,216" fill="#aebccd" stroke="#0f1c33" stroke-width="5.5" stroke-linejoin="round"/>
+    <polygon points="644,199 950,199 956,207 638,207" fill="#e8eef6"/>
+    <line x1="628" y1="213" x2="966" y2="213" stroke="#6f7f95" stroke-width="3"/>
+    <circle cx="654" cy="206" r="2.2" fill="#6f7f95" stroke="#0f1c33" stroke-width="1.2"/>
+    <circle cx="725" cy="206" r="2.2" fill="#6f7f95" stroke="#0f1c33" stroke-width="1.2"/>
+    <circle cx="870" cy="206" r="2.2" fill="#6f7f95" stroke="#0f1c33" stroke-width="1.2"/>
+    <circle cx="940" cy="206" r="2.2" fill="#6f7f95" stroke="#0f1c33" stroke-width="1.2"/>
+  </g>
+
+  <!-- 5. DORSAL RESERVE TANK (ON AFT DECK BEHIND BRIDGE) -->
+  <g id="c_dorsalTank">
+    <!-- Pipe into aft deck -->
+    <path d="M 386 338 L 386 312 L 408 312" fill="none" stroke="#0f1c33" stroke-width="11" stroke-linejoin="round"/>
+    <path d="M 386 338 L 386 312 L 408 312" fill="none" stroke="#6f7f95" stroke-width="6" stroke-linejoin="round"/>
+    <rect x="404" y="294" width="128" height="36" rx="18" fill="url(#c_tankHoriz)" stroke="#0f1c33" stroke-width="4.5"/>
+    <rect x="434" y="293" width="12" height="38" rx="2" fill="#22324d" stroke="#0f1c33" stroke-width="2.5"/>
+    <rect x="492" y="293" width="12" height="38" rx="2" fill="#22324d" stroke="#0f1c33" stroke-width="2.5"/>
+    <rect x="454" y="309" width="30" height="7" rx="3.5" fill="#5fd8ff" filter="url(#c_glowCyan)"/>
+    <rect x="455" y="310" width="28" height="5" rx="2.5" fill="#c8f6ff" stroke="#0f1c33" stroke-width="1.8"/>
+    <circle cx="520" cy="312" r="4" fill="#d9534f" stroke="#0f1c33" stroke-width="2"/>
+  </g>
+
+  <!-- 6. MAIN ARMORED HULL & WEDGE BOW -->
+  <g id="c_mainHull">
+    <!-- Base hull fill + cel-shaded volume bands clipped to hull silhouette -->
+    <g clip-path="url(#c_clipHull)">
+      <!-- Mid silver body -->
+      <rect x="240" y="330" width="1320" height="330" fill="#aebccd"/>
+      <!-- Bright top highlight band -->
+      <polygon points="240,330 1555,330 1555,480 1235,386 335,386 240,425" fill="#e8eef6"/>
+      <!-- Upper-mid bevel band -->
+      <polygon points="240,425 335,386 1235,386 1555,480 1555,496 1235,412 335,412 240,444" fill="#c9d5e4"/>
+      <!-- Lower shadow band -->
+      <polygon points="240,545 335,578 1240,578 1555,504 1555,660 240,660" fill="#6f7f95"/>
+      <!-- Dark armored underside -->
+      <polygon points="240,564 335,612 1245,612 1555,512 1555,660 240,660" fill="#3b4a63"/>
+      <!-- Reflected light rim along bottom keel -->
+      <polygon points="255,568 340,641 1242,641 1412,598 1545,510 1545,516 1416,608 1245,650 338,650 255,574" fill="#7d95b2"/>
+
+      <!-- Modular armor plate divisions & beveled seams -->
+      <line x1="340" y1="336" x2="340" y2="654" stroke="#0f1c33" stroke-width="3"/>
+      <line x1="343" y1="340" x2="343" y2="650" stroke="#e8eef6" stroke-width="1.5" opacity="0.65"/>
+
+      <line x1="472" y1="336" x2="472" y2="654" stroke="#0f1c33" stroke-width="2.5"/>
+      <line x1="475" y1="340" x2="475" y2="650" stroke="#e8eef6" stroke-width="1.5" opacity="0.5"/>
+
+      <line x1="658" y1="336" x2="658" y2="654" stroke="#0f1c33" stroke-width="2.5"/>
+      <line x1="944" y1="336" x2="944" y2="654" stroke="#0f1c33" stroke-width="2.5"/>
+      <line x1="1218" y1="336" x2="1218" y2="654" stroke="#0f1c33" stroke-width="3.5"/>
+      <line x1="1222" y1="340" x2="1222" y2="650" stroke="#e8eef6" stroke-width="2" opacity="0.7"/>
+
+      <!-- Horizontal chamfer belt seam across hull -->
+      <line x1="255" y1="410" x2="1390" y2="410" stroke="#0f1c33" stroke-width="2.5" opacity="0.75"/>
+      <line x1="255" y1="576" x2="1420" y2="576" stroke="#0f1c33" stroke-width="2.5" opacity="0.8"/>
+
+      <!-- Reinforced wedge bow armor plates -->
+      <polygon points="1220,338 1410,380 1545,474 1545,514 1415,610 1245,652 1280,582 1280,404" fill="#6f7f95" opacity="0.28"/>
+      <polygon points="1224,338 1410,380 1444,418 1282,396" fill="#e8eef6"/>
+      <polygon points="1282,396 1444,418 1545,474 1545,494 1282,494" fill="#aebccd"/>
+      <polygon points="1282,494 1545,494 1545,514 1415,610 1245,652 1282,576" fill="#3b4a63"/>
+      <polygon points="1256,640 1412,598 1538,510 1542,516 1415,608 1246,650" fill="#7c93b0"/>
+      <polyline points="1282,396 1282,576 1245,652" fill="none" stroke="#0f1c33" stroke-width="3.5"/>
+      <line x1="1282" y1="396" x2="1222" y2="338" stroke="#0f1c33" stroke-width="3"/>
+      <line x1="1282" y1="494" x2="1406" y2="494" stroke="#0f1c33" stroke-width="2.5"/>
+
+      <!-- Bow lower chin hazard stripe trim -->
+      <g clip-path="url(#c_clipBowHazard)">
+        <rect x="1245" y="575" width="185" height="75" fill="#d9a126"/>
+        <polygon points="1252,650 1272,575 1286,575 1266,650" fill="#17243a"/>
+        <polygon points="1280,650 1300,575 1314,575 1294,650" fill="#17243a"/>
+        <polygon points="1308,650 1328,575 1342,575 1322,650" fill="#17243a"/>
+        <polygon points="1336,650 1356,575 1370,575 1350,650" fill="#17243a"/>
+        <polygon points="1364,650 1384,575 1398,575 1378,650" fill="#17243a"/>
+        <polygon points="1392,650 1412,575 1426,575 1406,650" fill="#17243a"/>
+      </g>
+      <polygon points="1248,622 1384,602 1408,582 1422,598 1396,620 1254,644" fill="none" stroke="#0f1c33" stroke-width="2.5"/>
+
+      <!-- Subtle metallic scratch marks matching station style -->
+      <line x1="510" y1="364" x2="528" y2="352" stroke="#ffffff" stroke-width="2" opacity="0.6" stroke-linecap="round"/>
+      <line x1="522" y1="368" x2="536" y2="358" stroke="#ffffff" stroke-width="1.5" opacity="0.5" stroke-linecap="round"/>
+      <line x1="1080" y1="364" x2="1098" y2="352" stroke="#ffffff" stroke-width="2" opacity="0.6" stroke-linecap="round"/>
+      <line x1="1318" y1="432" x2="1336" y2="418" stroke="#e8eef6" stroke-width="2" opacity="0.55" stroke-linecap="round"/>
+    </g>
+
+    <!-- Main hull thick silhouette outline -->
+    <path d="M 255 412 L 338 338 L 1235 338 L 1410 380 L 1545 474 L 1545 514 L 1415 610 L 1245 652 L 338 652 L 255 572 Z" fill="none" stroke="#0f1c33" stroke-width="6.5" stroke-linejoin="round"/>
+
+    <!-- Hull surface details: vents, cyan strips, gauges, rivets -->
+    <!-- Aft upper vent & cyan marker -->
+    <rect x="492" y="358" width="54" height="20" rx="4" fill="#22324d" stroke="#0f1c33" stroke-width="2.5"/>
+    <line x1="500" y1="364" x2="538" y2="364" stroke="#0f1c33" stroke-width="2.5"/>
+    <line x1="500" y1="371" x2="538" y2="371" stroke="#0f1c33" stroke-width="2.5"/>
+    <rect x="560" y="362" width="76" height="10" rx="5" fill="#5fd8ff" filter="url(#c_glowCyan)"/>
+    <rect x="562" y="363" width="72" height="8" rx="4" fill="#c8f6ff" stroke="#0f1c33" stroke-width="2"/>
+
+    <!-- Forward upper vent & cyan marker -->
+    <rect x="970" y="362" width="94" height="10" rx="5" fill="#5fd8ff" filter="url(#c_glowCyan)"/>
+    <rect x="972" y="363" width="90" height="8" rx="4" fill="#c8f6ff" stroke="#0f1c33" stroke-width="2"/>
+    <rect x="1140" y="358" width="58" height="20" rx="4" fill="#22324d" stroke="#0f1c33" stroke-width="2.5"/>
+    <line x1="1148" y1="364" x2="1190" y2="364" stroke="#0f1c33" stroke-width="2.5"/>
+    <line x1="1148" y1="371" x2="1190" y2="371" stroke="#0f1c33" stroke-width="2.5"/>
+
+    <!-- Bow flank louvers & cyan strip -->
+    <rect x="1298" y="422" width="74" height="22" rx="4" fill="#22324d" stroke="#0f1c33" stroke-width="2.8"/>
+    <line x1="1306" y1="429" x2="1364" y2="429" stroke="#0f1c33" stroke-width="2.5"/>
+    <line x1="1306" y1="436" x2="1364" y2="436" stroke="#0f1c33" stroke-width="2.5"/>
+    <rect x="1302" y="458" width="66" height="9" rx="4.5" fill="#5fd8ff" filter="url(#c_glowCyan)"/>
+    <rect x="1304" y="459" width="62" height="7" rx="3.5" fill="#c8f6ff" stroke="#0f1c33" stroke-width="2"/>
+
+    <!-- Bow round gauges (station motif) -->
+    <circle cx="1318" cy="534" r="14" fill="#3b4a63" stroke="#0f1c33" stroke-width="2.8"/>
+    <circle cx="1318" cy="534" r="8.5" fill="#6ad4f5" stroke="#0f1c33" stroke-width="1.8"/>
+    <line x1="1318" y1="534" x2="1323" y2="528" stroke="#0f1c33" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="1352" cy="534" r="14" fill="#3b4a63" stroke="#0f1c33" stroke-width="2.8"/>
+    <circle cx="1352" cy="534" r="8.5" fill="#6ad4f5" stroke="#0f1c33" stroke-width="1.8"/>
+    <line x1="1352" y1="534" x2="1347" y2="528" stroke="#0f1c33" stroke-width="2.2" stroke-linecap="round"/>
+
+    <!-- Lower hull vents (aft center) -->
+    <rect x="494" y="592" width="62" height="26" rx="4" fill="#3b4a63" stroke="#0f1c33" stroke-width="2.8"/>
+    <rect x="502" y="598" width="46" height="14" rx="2" fill="#22324d"/>
+    <line x1="506" y1="603" x2="544" y2="603" stroke="#0f1c33" stroke-width="2"/>
+    <line x1="506" y1="608" x2="544" y2="608" stroke="#0f1c33" stroke-width="2"/>
+
+    <rect x="572" y="592" width="62" height="26" rx="4" fill="#3b4a63" stroke="#0f1c33" stroke-width="2.8"/>
+    <rect x="582" y="601" width="42" height="8" rx="4" fill="#5fd8ff" filter="url(#c_glowCyan)"/>
+    <rect x="584" y="602" width="38" height="6" rx="3" fill="#c8f6ff" stroke="#0f1c33" stroke-width="1.8"/>
+
+    <!-- Hull rivets along upper & bow seams -->
+    <circle cx="362" cy="350" r="2.8" fill="#6f7f95" stroke="#0f1c33" stroke-width="1.4"/>
+    <circle cx="392" cy="350" r="2.8" fill="#6f7f95" stroke="#0f1c33" stroke-width="1.4"/>
+    <circle cx="422" cy="350" r="2.8" fill="#6f7f95" stroke="#0f1c33" stroke-width="1.4"/>
+    <circle cx="452" cy="350" r="2.8" fill="#6f7f95" stroke="#0f1c33" stroke-width="1.4"/>
+    <circle cx="486" cy="350" r="2.8" fill="#6f7f95" stroke="#0f1c33" stroke-width="1.4"/>
+    <circle cx="1104" cy="350" r="2.8" fill="#6f7f95" stroke="#0f1c33" stroke-width="1.4"/>
+    <circle cx="1202" cy="350" r="2.8" fill="#6f7f95" stroke="#0f1c33" stroke-width="1.4"/>
+    <circle cx="1234" cy="354" r="2.8" fill="#6f7f95" stroke="#0f1c33" stroke-width="1.4"/>
+    <circle cx="1272" cy="364" r="2.8" fill="#6f7f95" stroke="#0f1c33" stroke-width="1.4"/>
+    <circle cx="1310" cy="374" r="2.8" fill="#6f7f95" stroke="#0f1c33" stroke-width="1.4"/>
+    <circle cx="1234" cy="422" r="2.8" fill="#6f7f95" stroke="#0f1c33" stroke-width="1.4"/>
+    <circle cx="1234" cy="462" r="2.8" fill="#6f7f95" stroke="#0f1c33" stroke-width="1.4"/>
+    <circle cx="1234" cy="502" r="2.8" fill="#6f7f95" stroke="#0f1c33" stroke-width="1.4"/>
+    <circle cx="1234" cy="542" r="2.8" fill="#6f7f95" stroke="#0f1c33" stroke-width="1.4"/>
+    <circle cx="1234" cy="582" r="2.8" fill="#6f7f95" stroke="#0f1c33" stroke-width="1.4"/>
+  </g>
+
+  <!-- 7. REINFORCED BOW SONAR LENS & HEADLIGHTS -->
+  <g id="c_bowInstruments">
+    <!-- Upper bow headlight pod -->
+    <polygon points="1352,380 1422,382 1426,412 1358,412" fill="#22324d" stroke="#0f1c33" stroke-width="4.5" stroke-linejoin="round"/>
+    <polygon points="1356,383 1418,385 1416,394 1358,394" fill="#6f7f95"/>
+    <ellipse cx="1421" cy="397" rx="8" ry="13" fill="#5fd8ff" filter="url(#c_glowCyan)"/>
+    <ellipse cx="1421" cy="397" rx="5.5" ry="10.5" fill="#e6fcff" stroke="#0f1c33" stroke-width="2.5"/>
+
+    <!-- Lower bow headlight pod -->
+    <polygon points="1364,576 1432,576 1428,604 1360,602" fill="#22324d" stroke="#0f1c33" stroke-width="4.5" stroke-linejoin="round"/>
+    <ellipse cx="1429" cy="590" rx="8" ry="12" fill="#5fd8ff" filter="url(#c_glowCyan)"/>
+    <ellipse cx="1429" cy="590" rx="5.5" ry="9.5" fill="#e6fcff" stroke="#0f1c33" stroke-width="2.5"/>
+
+    <!-- Round sonar lens housing -->
+    <circle cx="1456" cy="494" r="44" fill="#3b4a63" stroke="#0f1c33" stroke-width="5"/>
+    <path d="M 1420 468 A 42 42 0 0 1 1492 468" fill="none" stroke="#aebccd" stroke-width="5"/>
+    <circle cx="1456" cy="494" r="32" fill="#22324d" stroke="#0f1c33" stroke-width="3"/>
+    <circle cx="1456" cy="494" r="28" fill="#5fd8ff" opacity="0.35" filter="url(#c_glowCyan)"/>
+    <circle cx="1456" cy="494" r="27" fill="url(#c_sonarGrad)" stroke="#0f1c33" stroke-width="2.5"/>
+    <!-- Sonar internal rings & highlight -->
+    <circle cx="1456" cy="494" r="18" fill="none" stroke="#e4fbff" stroke-width="1.5" opacity="0.55"/>
+    <circle cx="1456" cy="494" r="9" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.7"/>
+    <ellipse cx="1445" cy="482" rx="9" ry="5" transform="rotate(-32 1445 482)" fill="#ffffff" opacity="0.85"/>
+    <!-- Sonar bezel bolts -->
+    <circle cx="1456" cy="456" r="2.6" fill="#e8eef6" stroke="#0f1c33" stroke-width="1.3"/>
+    <circle cx="1494" cy="494" r="2.6" fill="#e8eef6" stroke="#0f1c33" stroke-width="1.3"/>
+    <circle cx="1456" cy="532" r="2.6" fill="#e8eef6" stroke="#0f1c33" stroke-width="1.3"/>
+    <circle cx="1418" cy="494" r="2.6" fill="#e8eef6" stroke="#0f1c33" stroke-width="1.3"/>
+    <circle cx="1483" cy="467" r="2.6" fill="#e8eef6" stroke="#0f1c33" stroke-width="1.3"/>
+    <circle cx="1483" cy="521" r="2.6" fill="#e8eef6" stroke="#0f1c33" stroke-width="1.3"/>
+    <circle cx="1429" cy="467" r="2.6" fill="#e8eef6" stroke="#0f1c33" stroke-width="1.3"/>
+    <circle cx="1429" cy="521" r="2.6" fill="#e8eef6" stroke="#0f1c33" stroke-width="1.3"/>
+  </g>
+
+  <!-- 8. CENTRAL HORIZONTAL CROSS-TAIL STABILIZER FIN -->
+  <g id="c_crossTailHoriz">
+    <polygon points="116,478 274,474 282,508 116,504" fill="#aebccd" stroke="#0f1c33" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="120,480 272,477 274,487 120,488" fill="#e8eef6"/>
+    <polygon points="120,496 278,496 280,505 120,502" fill="#3b4a63"/>
+    <rect x="124" y="487" width="24" height="6" rx="3" fill="#5fd8ff" filter="url(#c_glowCyan)"/>
+    <rect x="126" y="488" width="20" height="4" rx="2" fill="#c8f6ff"/>
+    <circle cx="258" cy="490" r="2.8" fill="#6f7f95" stroke="#0f1c33" stroke-width="1.4"/>
+    <circle cx="226" cy="490" r="2.8" fill="#6f7f95" stroke="#0f1c33" stroke-width="1.4"/>
+  </g>
+
+  <!-- 9. TWO BIG ENGINE NACELLES WITH GLOWING CYAN THRUSTERS -->
+  <g id="c_engineNacelles">
+    <!-- Upper nacelle mounting pylon -->
+    <polygon points="246,422 332,402 332,448 246,456" fill="#3b4a63" stroke="#0f1c33" stroke-width="4.5" stroke-linejoin="round"/>
+    <line x1="256" y1="432" x2="324" y2="416" stroke="#6f7f95" stroke-width="3"/>
+
+    <!-- Upper nozzle collar -->
+    <polygon points="94,370 118,364 118,430 94,424" fill="#22324d" stroke="#0f1c33" stroke-width="4.5" stroke-linejoin="round"/>
+    <line x1="97" y1="383" x2="115" y2="380" stroke="#6f7f95" stroke-width="2.5"/>
+    <line x1="97" y1="397" x2="115" y2="397" stroke="#6f7f95" stroke-width="2.5"/>
+    <line x1="97" y1="411" x2="115" y2="414" stroke="#6f7f95" stroke-width="2.5"/>
+
+    <!-- Upper nacelle main pod -->
+    <polygon points="116,364 142,350 310,350 334,370 334,424 310,444 142,444 116,430" fill="#aebccd" stroke="#0f1c33" stroke-width="5.5" stroke-linejoin="round"/>
+    <polygon points="122,366 144,354 308,354 328,370 120,370" fill="#e8eef6"/>
+    <polygon points="120,416 330,416 308,440 144,440 122,428" fill="#3b4a63"/>
+    <polygon points="136,432 316,432 308,439 144,439" fill="#778fa9"/>
+    <line x1="252" y1="352" x2="252" y2="442" stroke="#0f1c33" stroke-width="2.5"/>
+    <rect x="268" y="374" width="46" height="44" rx="4" fill="#22324d" stroke="#0f1c33" stroke-width="2.8"/>
+    <line x1="274" y1="384" x2="308" y2="384" stroke="#0f1c33" stroke-width="2.5"/>
+    <line x1="274" y1="393" x2="308" y2="393" stroke="#0f1c33" stroke-width="2.5"/>
+    <line x1="274" y1="402" x2="308" y2="402" stroke="#0f1c33" stroke-width="2.5"/>
+    <line x1="274" y1="411" x2="308" y2="411" stroke="#0f1c33" stroke-width="2.5"/>
+    <rect x="148" y="391" width="88" height="10" rx="5" fill="#5fd8ff" filter="url(#c_glowCyan)"/>
+    <rect x="150" y="392" width="84" height="8" rx="4" fill="#c8f6ff" stroke="#0f1c33" stroke-width="2"/>
+    <circle cx="136" cy="364" r="2.5" fill="#6f7f95" stroke="#0f1c33" stroke-width="1.3"/>
+    <circle cx="238" cy="364" r="2.5" fill="#6f7f95" stroke="#0f1c33" stroke-width="1.3"/>
+    <circle cx="136" cy="428" r="2.5" fill="#aebccd" stroke="#0f1c33" stroke-width="1.3"/>
+    <circle cx="238" cy="428" r="2.5" fill="#aebccd" stroke="#0f1c33" stroke-width="1.3"/>
+
+    <!-- Lower nacelle mounting pylon -->
+    <polygon points="246,530 332,538 332,584 246,564" fill="#3b4a63" stroke="#0f1c33" stroke-width="4.5" stroke-linejoin="round"/>
+    <line x1="256" y1="548" x2="324" y2="564" stroke="#6f7f95" stroke-width="3"/>
+
+    <!-- Lower nozzle collar -->
+    <polygon points="94,560 118,554 118,620 94,614" fill="#22324d" stroke="#0f1c33" stroke-width="4.5" stroke-linejoin="round"/>
+    <line x1="97" y1="573" x2="115" y2="570" stroke="#6f7f95" stroke-width="2.5"/>
+    <line x1="97" y1="587" x2="115" y2="587" stroke="#6f7f95" stroke-width="2.5"/>
+    <line x1="97" y1="601" x2="115" y2="604" stroke="#6f7f95" stroke-width="2.5"/>
+
+    <!-- Lower nacelle main pod -->
+    <polygon points="116,554 142,540 310,540 334,560 334,614 310,634 142,634 116,620" fill="#aebccd" stroke="#0f1c33" stroke-width="5.5" stroke-linejoin="round"/>
+    <polygon points="122,556 144,544 308,544 328,560 120,560" fill="#e8eef6"/>
+    <polygon points="120,606 330,606 308,630 144,630 122,618" fill="#3b4a63"/>
+    <polygon points="136,622 316,622 308,629 144,629" fill="#778fa9"/>
+    <line x1="252" y1="542" x2="252" y2="632" stroke="#0f1c33" stroke-width="2.5"/>
+    <rect x="268" y="564" width="46" height="44" rx="4" fill="#22324d" stroke="#0f1c33" stroke-width="2.8"/>
+    <line x1="274" y1="574" x2="308" y2="574" stroke="#0f1c33" stroke-width="2.5"/>
+    <line x1="274" y1="583" x2="308" y2="583" stroke="#0f1c33" stroke-width="2.5"/>
+    <line x1="274" y1="592" x2="308" y2="592" stroke="#0f1c33" stroke-width="2.5"/>
+    <line x1="274" y1="601" x2="308" y2="601" stroke="#0f1c33" stroke-width="2.5"/>
+    <rect x="148" y="581" width="88" height="10" rx="5" fill="#5fd8ff" filter="url(#c_glowCyan)"/>
+    <rect x="150" y="582" width="84" height="8" rx="4" fill="#c8f6ff" stroke="#0f1c33" stroke-width="2"/>
+    <circle cx="136" cy="554" r="2.5" fill="#6f7f95" stroke="#0f1c33" stroke-width="1.3"/>
+    <circle cx="238" cy="554" r="2.5" fill="#6f7f95" stroke="#0f1c33" stroke-width="1.3"/>
+    <circle cx="136" cy="618" r="2.5" fill="#aebccd" stroke="#0f1c33" stroke-width="1.3"/>
+    <circle cx="238" cy="618" r="2.5" fill="#aebccd" stroke="#0f1c33" stroke-width="1.3"/>
+  </g>
+
+  <!-- 10. CYLINDRICAL TANKS STRAPPED TO THE HULL (MATCHING STATION TANKS) -->
+  <g id="c_hullTanks">
+    <!-- Aft vertical twin tank assembly -->
+    <!-- Mounting saddle plate bolted to hull -->
+    <rect x="352" y="424" width="88" height="148" rx="6" fill="#22324d" stroke="#0f1c33" stroke-width="3.5"/>
+    <!-- Overhead feed pipes into hull (station motif) -->
+    <path d="M 378 416 L 378 366 L 456 366" fill="none" stroke="#0f1c33" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 378 416 L 378 366 L 456 366" fill="none" stroke="#6f7f95" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 416 426 L 416 382 L 456 382" fill="none" stroke="#0f1c33" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 416 426 L 416 382 L 456 382" fill="none" stroke="#aebccd" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="371" y="405" width="14" height="7" rx="2" fill="#d9534f" stroke="#0f1c33" stroke-width="2"/>
+    <rect x="409" y="416" width="14" height="7" rx="2" fill="#d9534f" stroke="#0f1c33" stroke-width="2"/>
+    <rect x="450" y="360" width="10" height="28" rx="2" fill="#3b4a63" stroke="#0f1c33" stroke-width="2.5"/>
+
+    <!-- Left vertical cylinder -->
+    <rect x="362" y="418" width="32" height="156" rx="14" fill="url(#c_tankVert)" stroke="#0f1c33" stroke-width="4.2"/>
+    <rect x="374" y="472" width="8" height="44" rx="4" fill="#5fd8ff" filter="url(#c_glowCyan)"/>
+    <rect x="375" y="474" width="6" height="40" rx="3" fill="#c8f6ff" stroke="#0f1c33" stroke-width="1.8"/>
+
+    <!-- Right vertical cylinder -->
+    <rect x="400" y="430" width="32" height="140" rx="14" fill="url(#c_tankVert)" stroke="#0f1c33" stroke-width="4.2"/>
+    <rect x="412" y="476" width="8" height="42" rx="4" fill="#5fd8ff" filter="url(#c_glowCyan)"/>
+    <rect x="413" y="478" width="6" height="38" rx="3" fill="#c8f6ff" stroke="#0f1c33" stroke-width="1.8"/>
+
+    <!-- Horizontal heavy straps across twin vertical tanks -->
+    <rect x="357" y="450" width="80" height="11" rx="2" fill="#3b4a63" stroke="#0f1c33" stroke-width="2.5"/>
+    <rect x="357" y="532" width="80" height="11" rx="2" fill="#3b4a63" stroke="#0f1c33" stroke-width="2.5"/>
+    <circle cx="363" cy="455.5" r="2" fill="#e8eef6"/>
+    <circle cx="431" cy="455.5" r="2" fill="#e8eef6"/>
+    <circle cx="363" cy="537.5" r="2" fill="#e8eef6"/>
+    <circle cx="431" cy="537.5" r="2" fill="#e8eef6"/>
+
+    <!-- Forward ventral horizontal strapped tank -->
+    <path d="M 964 608 L 948 608 L 948 584" fill="none" stroke="#0f1c33" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 964 608 L 948 608 L 948 584" fill="none" stroke="#6f7f95" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 1190 608 L 1208 608 L 1208 584" fill="none" stroke="#0f1c33" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 1190 608 L 1208 608 L 1208 584" fill="none" stroke="#6f7f95" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="962" y="586" width="230" height="44" rx="20" fill="url(#c_tankHoriz)" stroke="#0f1c33" stroke-width="4.5"/>
+    <!-- Three mounting straps -->
+    <rect x="996" y="584" width="13" height="48" rx="2" fill="#22324d" stroke="#0f1c33" stroke-width="2.5"/>
+    <rect x="1070" y="584" width="13" height="48" rx="2" fill="#22324d" stroke="#0f1c33" stroke-width="2.5"/>
+    <rect x="1144" y="584" width="13" height="48" rx="2" fill="#22324d" stroke="#0f1c33" stroke-width="2.5"/>
+    <rect x="1020" y="604" width="40" height="8" rx="4" fill="#5fd8ff" filter="url(#c_glowCyan)"/>
+    <rect x="1022" y="605" width="36" height="6" rx="3" fill="#c8f6ff" stroke="#0f1c33" stroke-width="1.8"/>
+    <rect x="1094" y="604" width="40" height="8" rx="4" fill="#5fd8ff" filter="url(#c_glowCyan)"/>
+    <rect x="1096" y="605" width="36" height="6" rx="3" fill="#c8f6ff" stroke="#0f1c33" stroke-width="1.8"/>
+    <circle cx="978" cy="608" r="4" fill="#d9534f" stroke="#0f1c33" stroke-width="2"/>
+    <circle cx="1176" cy="608" r="4" fill="#d9534f" stroke="#0f1c33" stroke-width="2"/>
+  </g>
+
+  <!-- 11. THREE HEXAGONAL PORTHOLES WITH LIT INTERIORS -->
+  <g id="c_portholes">
+    <!-- Porthole 1 (Aft Engineering Bay: cx=566, cy=486) -->
+    <polygon points="614,486 590,528 542,528 518,486 542,444 590,444" fill="#aebccd" stroke="#0f1c33" stroke-width="4.5" stroke-linejoin="round"/>
+    <polygon points="611,486 588,447 544,447 521,486 532,486 549,456 583,456 600,486" fill="#e8eef6"/>
+    <polygon points="611,486 588,525 544,525 521,486 532,486 549,516 583,516 600,486" fill="#6f7f95"/>
+    <polygon points="602,486 584,518 548,518 530,486 548,454 584,454" fill="#22324d" stroke="#0f1c33" stroke-width="2.5"/>
+    <g clip-path="url(#c_clipPorthole1)">
+      <rect x="530" y="454" width="72" height="64" fill="url(#c_portholeBg)"/>
+      <!-- Interior engineering pipes, tank & console -->
+      <rect x="540" y="460" width="16" height="46" rx="2" fill="#1b3a5c" stroke="#0f1c33" stroke-width="1.8"/>
+      <rect x="544" y="466" width="8" height="32" rx="2" fill="#46d4a8"/>
+      <rect x="562" y="476" width="32" height="34" fill="#1d3554" stroke="#0f1c33" stroke-width="1.8"/>
+      <rect x="567" y="482" width="10" height="8" rx="1" fill="#5fd8ff"/>
+      <rect x="580" y="482" width="8" height="8" rx="1" fill="#f0b63a"/>
+      <rect x="532" y="502" width="68" height="16" fill="#162840"/>
+      <!-- Diagonal glass reflections -->
+      <polygon points="544,454 560,454 532,504 532,478" fill="#ffffff" opacity="0.38"/>
+      <polygon points="568,454 576,454 542,518 534,518" fill="#ffffff" opacity="0.22"/>
+    </g>
+    <circle cx="590" cy="450" r="2.2" fill="#e8eef6" stroke="#0f1c33" stroke-width="1.2"/>
+    <circle cx="542" cy="450" r="2.2" fill="#e8eef6" stroke="#0f1c33" stroke-width="1.2"/>
+    <circle cx="524" cy="486" r="2.2" fill="#e8eef6" stroke="#0f1c33" stroke-width="1.2"/>
+    <circle cx="608" cy="486" r="2.2" fill="#e8eef6" stroke="#0f1c33" stroke-width="1.2"/>
+    <circle cx="542" cy="522" r="2.2" fill="#aebccd" stroke="#0f1c33" stroke-width="1.2"/>
+    <circle cx="590" cy="522" r="2.2" fill="#aebccd" stroke="#0f1c33" stroke-width="1.2"/>
+
+    <!-- Porthole 2 (Forward Lab Bay: cx=1004, cy=486) -->
+    <polygon points="1052,486 1028,528 980,528 956,486 980,444 1028,444" fill="#aebccd" stroke="#0f1c33" stroke-width="4.5" stroke-linejoin="round"/>
+    <polygon points="1049,486 1026,447 982,447 959,486 970,486 987,456 1021,456 1038,486" fill="#e8eef6"/>
+    <polygon points="1049,486 1026,525 982,525 959,486 970,486 987,516 1021,516 1038,486" fill="#6f7f95"/>
+    <polygon points="1040,486 1022,518 986,518 968,486 986,454 1022,454" fill="#22324d" stroke="#0f1c33" stroke-width="2.5"/>
+    <g clip-path="url(#c_clipPorthole2)">
+      <rect x="968" y="454" width="72" height="64" fill="url(#c_portholeBg)"/>
+      <!-- Interior monitor + flasks on lab bench -->
+      <rect x="980" y="462" width="38" height="22" rx="2" fill="#173859" stroke="#0f1c33" stroke-width="1.8"/>
+      <polyline points="984,476 992,470 999,478 1006,467 1014,474" fill="none" stroke="#5fd8ff" stroke-width="2" stroke-linecap="round"/>
+      <rect x="974" y="498" width="60" height="18" fill="#162840"/>
+      <polygon points="988,498 994,485 998,485 1004,498" fill="#3cd070" stroke="#0f1c33" stroke-width="1.4"/>
+      <polygon points="1008,498 1013,487 1017,487 1022,498" fill="#f0b63a" stroke="#0f1c33" stroke-width="1.4"/>
+      <!-- Diagonal glass reflections -->
+      <polygon points="982,454 998,454 970,504 970,478" fill="#ffffff" opacity="0.38"/>
+      <polygon points="1006,454 1014,454 980,518 972,518" fill="#ffffff" opacity="0.22"/>
+    </g>
+    <circle cx="1028" cy="450" r="2.2" fill="#e8eef6" stroke="#0f1c33" stroke-width="1.2"/>
+    <circle cx="980" cy="450" r="2.2" fill="#e8eef6" stroke="#0f1c33" stroke-width="1.2"/>
+    <circle cx="962" cy="486" r="2.2" fill="#e8eef6" stroke="#0f1c33" stroke-width="1.2"/>
+    <circle cx="1046" cy="486" r="2.2" fill="#e8eef6" stroke="#0f1c33" stroke-width="1.2"/>
+    <circle cx="980" cy="522" r="2.2" fill="#aebccd" stroke="#0f1c33" stroke-width="1.2"/>
+    <circle cx="1028" cy="522" r="2.2" fill="#aebccd" stroke="#0f1c33" stroke-width="1.2"/>
+
+    <!-- Porthole 3 (Forward Crew/Storage Bay: cx=1132, cy=486) -->
+    <polygon points="1180,486 1156,528 1108,528 1084,486 1108,444 1156,444" fill="#aebccd" stroke="#0f1c33" stroke-width="4.5" stroke-linejoin="round"/>
+    <polygon points="1177,486 1154,447 1110,447 1087,486 1098,486 1115,456 1149,456 1166,486" fill="#e8eef6"/>
+    <polygon points="1177,486 1154,525 1110,525 1087,486 1098,486 1115,516 1149,516 1166,486" fill="#6f7f95"/>
+    <polygon points="1168,486 1150,518 1114,518 1096,486 1114,454 1150,454" fill="#22324d" stroke="#0f1c33" stroke-width="2.5"/>
+    <g clip-path="url(#c_clipPorthole3)">
+      <rect x="1096" y="454" width="72" height="64" fill="url(#c_portholeBg)"/>
+      <!-- Interior specimen/supply rack & glowing indicator bars -->
+      <rect x="1106" y="462" width="22" height="42" fill="#173859" stroke="#0f1c33" stroke-width="1.8"/>
+      <rect x="1110" y="468" width="14" height="6" rx="1" fill="#5fd8ff"/>
+      <rect x="1110" y="478" width="14" height="6" rx="1" fill="#f0b63a"/>
+      <rect x="1110" y="488" width="14" height="6" rx="1" fill="#46d4a8"/>
+      <rect x="1134" y="464" width="24" height="40" rx="2" fill="#1e5178" stroke="#0f1c33" stroke-width="1.8"/>
+      <rect x="1138" y="470" width="16" height="28" fill="#5fd8ff" opacity="0.55"/>
+      <rect x="1100" y="502" width="68" height="16" fill="#162840"/>
+      <!-- Diagonal glass reflections -->
+      <polygon points="1110,454 1126,454 1098,504 1098,478" fill="#ffffff" opacity="0.38"/>
+      <polygon points="1134,454 1142,454 1108,518 1100,518" fill="#ffffff" opacity="0.22"/>
+    </g>
+    <circle cx="1156" cy="450" r="2.2" fill="#e8eef6" stroke="#0f1c33" stroke-width="1.2"/>
+    <circle cx="1108" cy="450" r="2.2" fill="#e8eef6" stroke="#0f1c33" stroke-width="1.2"/>
+    <circle cx="1090" cy="486" r="2.2" fill="#e8eef6" stroke="#0f1c33" stroke-width="1.2"/>
+    <circle cx="1174" cy="486" r="2.2" fill="#e8eef6" stroke="#0f1c33" stroke-width="1.2"/>
+    <circle cx="1108" cy="522" r="2.2" fill="#aebccd" stroke="#0f1c33" stroke-width="1.2"/>
+    <circle cx="1156" cy="522" r="2.2" fill="#aebccd" stroke="#0f1c33" stroke-width="1.2"/>
+  </g>
+
+  <!-- 12. BIG CENTRAL DOUBLE AIRLOCK DOOR & FOLDED BOARDING RAMP -->
+  <g id="c_airlock">
+    <!-- Outer chamfered armored arch housing -->
+    <polygon points="688,624 688,434 726,396 874,396 912,434 912,624" fill="#e8eef6" stroke="#0f1c33" stroke-width="5.5" stroke-linejoin="round"/>
+    <polygon points="692,500 908,500 908,621 692,621" fill="#aebccd"/>
+    <polygon points="692,570 908,570 908,621 692,621" fill="#6f7f95"/>
+
+    <!-- Arch rivets -->
+    <circle cx="728" cy="410" r="2.6" fill="#6f7f95" stroke="#0f1c33" stroke-width="1.4"/>
+    <circle cx="872" cy="410" r="2.6" fill="#6f7f95" stroke="#0f1c33" stroke-width="1.4"/>
+    <circle cx="702" cy="438" r="2.6" fill="#6f7f95" stroke="#0f1c33" stroke-width="1.4"/>
+    <circle cx="898" cy="438" r="2.6" fill="#6f7f95" stroke="#0f1c33" stroke-width="1.4"/>
+
+    <!-- Cyan light bar above the airlock door -->
+    <polygon points="738,406 862,406 850,428 750,428" fill="#22324d" stroke="#0f1c33" stroke-width="3.2" stroke-linejoin="round"/>
+    <rect x="756" y="412" width="88" height="10" rx="4" fill="#5fd8ff" filter="url(#c_glowCyan)"/>
+    <rect x="758" y="413" width="84" height="8" rx="3" fill="#c8f6ff" stroke="#0f1c33" stroke-width="2"/>
+
+    <!-- Vertical cyan strips flanking the door -->
+    <rect x="701" y="470" width="10" height="92" rx="5" fill="#5fd8ff" filter="url(#c_glowCyan)"/>
+    <rect x="703" y="472" width="6" height="88" rx="3" fill="#c8f6ff" stroke="#0f1c33" stroke-width="2"/>
+    <rect x="889" y="470" width="10" height="92" rx="5" fill="#5fd8ff" filter="url(#c_glowCyan)"/>
+    <rect x="891" y="472" width="6" height="88" rx="3" fill="#c8f6ff" stroke="#0f1c33" stroke-width="2"/>
+
+    <!-- Hazard stripes framing lower left & right of the door -->
+    <g clip-path="url(#c_clipDoorHazardL)">
+      <rect x="698" y="576" width="18" height="44" fill="#d9a126"/>
+      <polygon points="694,588 718,574 718,582 694,596" fill="#17243a"/>
+      <polygon points="694,602 718,588 718,596 694,610" fill="#17243a"/>
+      <polygon points="694,616 718,602 718,610 694,624" fill="#17243a"/>
+      <polygon points="694,630 718,616 718,624 694,638" fill="#17243a"/>
+    </g>
+    <rect x="698" y="576" width="18" height="44" rx="2" fill="none" stroke="#0f1c33" stroke-width="2.5"/>
+
+    <g clip-path="url(#c_clipDoorHazardR)">
+      <rect x="884" y="576" width="18" height="44" fill="#d9a126"/>
+      <polygon points="880,588 906,574 906,582 880,596" fill="#17243a"/>
+      <polygon points="880,602 906,588 906,596 880,610" fill="#17243a"/>
+      <polygon points="880,616 906,602 906,610 880,624" fill="#17243a"/>
+      <polygon points="880,630 906,616 906,624 880,638" fill="#17243a"/>
+    </g>
+    <rect x="884" y="576" width="18" height="44" rx="2" fill="none" stroke="#0f1c33" stroke-width="2.5"/>
+
+    <!-- Access keypad mounted beside door -->
+    <rect x="914" y="514" width="22" height="34" rx="3" fill="#aebccd" stroke="#0f1c33" stroke-width="3"/>
+    <rect x="918" y="518" width="14" height="9" rx="1.5" fill="#5fd8ff" stroke="#0f1c33" stroke-width="1.5"/>
+    <circle cx="921" cy="533" r="1.8" fill="#22324d"/>
+    <circle cx="925" cy="533" r="1.8" fill="#22324d"/>
+    <circle cx="929" cy="533" r="1.8" fill="#22324d"/>
+    <circle cx="921" cy="539" r="1.8" fill="#22324d"/>
+    <circle cx="925" cy="539" r="1.8" fill="#22324d"/>
+    <circle cx="929" cy="539" r="1.8" fill="#f0b63a"/>
+
+    <!-- Recessed dark doorway frame -->
+    <polygon points="718,622 718,452 734,436 866,436 882,452 882,622" fill="#17243a" stroke="#0f1c33" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Left airlock door leaf -->
+    <polygon points="723,618 723,456 737,442 798,442 798,618" fill="#3b4a63" stroke="#0f1c33" stroke-width="3.2" stroke-linejoin="round"/>
+    <polygon points="726,456 738,445 795,445 795,468 726,468" fill="#4f6382"/>
+    <rect x="731" y="544" width="58" height="62" rx="4" fill="#22324d" stroke="#0f1c33" stroke-width="2.5"/>
+    <rect x="742" y="562" width="36" height="24" rx="3" fill="#3b4a63" stroke="#0f1c33" stroke-width="2"/>
+    <line x1="748" y1="570" x2="772" y2="570" stroke="#0f1c33" stroke-width="2.5"/>
+    <line x1="748" y1="578" x2="772" y2="578" stroke="#0f1c33" stroke-width="2.5"/>
+    <!-- Left door viewport window -->
+    <polygon points="738,498 738,464 748,454 776,454 786,464 786,498" fill="#aebccd" stroke="#0f1c33" stroke-width="2.8" stroke-linejoin="round"/>
+    <rect x="745" y="462" width="34" height="28" rx="3" fill="url(#c_glassGrad)" stroke="#0f1c33" stroke-width="2.2"/>
+    <polygon points="750,462 762,462 746,490 745,478" fill="#ffffff" opacity="0.45"/>
+
+    <!-- Right airlock door leaf -->
+    <polygon points="802,618 802,442 863,442 877,456 877,618" fill="#3b4a63" stroke="#0f1c33" stroke-width="3.2" stroke-linejoin="round"/>
+    <polygon points="805,445 862,445 874,456 874,468 805,468" fill="#4f6382"/>
+    <rect x="811" y="544" width="58" height="62" rx="4" fill="#22324d" stroke="#0f1c33" stroke-width="2.5"/>
+    <rect x="822" y="562" width="36" height="24" rx="3" fill="#3b4a63" stroke="#0f1c33" stroke-width="2"/>
+    <line x1="828" y1="570" x2="852" y2="570" stroke="#0f1c33" stroke-width="2.5"/>
+    <line x1="828" y1="578" x2="852" y2="578" stroke="#0f1c33" stroke-width="2.5"/>
+    <!-- Right door viewport window -->
+    <polygon points="814,498 814,464 824,454 852,454 862,464 862,498" fill="#aebccd" stroke="#0f1c33" stroke-width="2.8" stroke-linejoin="round"/>
+    <rect x="821" y="462" width="34" height="28" rx="3" fill="url(#c_glassGrad)" stroke="#0f1c33" stroke-width="2.2"/>
+    <polygon points="826,462 838,462 822,490 821,478" fill="#ffffff" opacity="0.45"/>
+
+    <!-- Signature jogged cyan airlock bar & bolts across double doors -->
+    <polyline points="732,516 784,516 808,530 868,530" fill="none" stroke="#5fd8ff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" filter="url(#c_glowCyan)"/>
+    <polyline points="732,516 784,516 808,530 868,530" fill="none" stroke="#0f1c33" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="732,516 784,516 808,530 868,530" fill="none" stroke="#c8f6ff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="742" cy="532" r="3" fill="#6f7f95" stroke="#0f1c33" stroke-width="1.5"/>
+    <circle cx="756" cy="532" r="3" fill="#6f7f95" stroke="#0f1c33" stroke-width="1.5"/>
+    <circle cx="770" cy="532" r="3" fill="#6f7f95" stroke="#0f1c33" stroke-width="1.5"/>
+    <circle cx="826" cy="518" r="3" fill="#6f7f95" stroke="#0f1c33" stroke-width="1.5"/>
+    <circle cx="840" cy="518" r="3" fill="#6f7f95" stroke="#0f1c33" stroke-width="1.5"/>
+    <circle cx="854" cy="518" r="3" fill="#6f7f95" stroke="#0f1c33" stroke-width="1.5"/>
+
+    <!-- Short boarding ramp folded beneath the door -->
+    <!-- Hydraulic actuator struts under ramp -->
+    <line x1="744" y1="642" x2="764" y2="670" stroke="#0f1c33" stroke-width="8" stroke-linecap="round"/>
+    <line x1="744" y1="642" x2="764" y2="670" stroke="#6f7f95" stroke-width="4" stroke-linecap="round"/>
+    <line x1="856" y1="642" x2="836" y2="670" stroke="#0f1c33" stroke-width="8" stroke-linecap="round"/>
+    <line x1="856" y1="642" x2="836" y2="670" stroke="#6f7f95" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Main folded ramp deck slab -->
+    <polygon points="712,624 888,624 880,670 720,670" fill="#aebccd" stroke="#0f1c33" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="716,626 884,626 882,635 718,635" fill="#e8eef6"/>
+    <polygon points="718,644 882,644 878,668 722,668" fill="#3b4a63"/>
+    <!-- Tread ridges & cyan edge guide -->
+    <rect x="734" y="637" width="132" height="6" rx="2" fill="#22324d" stroke="#0f1c33" stroke-width="1.8"/>
+    <rect x="736" y="646" width="128" height="5" rx="2.5" fill="#5fd8ff" stroke="#0f1c33" stroke-width="1.6"/>
+    <!-- Hazard stripe bar along bottom folded lip of ramp -->
+    <g clip-path="url(#c_clipRampHazard)">
+      <rect x="720" y="654" width="160" height="14" fill="#d9a126"/>
+      <polygon points="722,668 734,654 744,654 732,668" fill="#17243a"/>
+      <polygon points="742,668 754,654 764,654 752,668" fill="#17243a"/>
+      <polygon points="762,668 774,654 784,654 772,668" fill="#17243a"/>
+      <polygon points="782,668 794,654 804,654 792,668" fill="#17243a"/>
+      <polygon points="802,668 814,654 824,654 812,668" fill="#17243a"/>
+      <polygon points="822,668 834,654 844,654 832,668" fill="#17243a"/>
+      <polygon points="842,668 854,654 864,654 852,668" fill="#17243a"/>
+      <polygon points="862,668 874,654 884,654 872,668" fill="#17243a"/>
+    </g>
+    <rect x="722" y="654" width="156" height="12" rx="2" fill="none" stroke="#0f1c33" stroke-width="2.2"/>
+
+    <!-- Heavy ramp hinge brackets & pivot pins -->
+    <rect x="716" y="616" width="24" height="18" rx="3" fill="#22324d" stroke="#0f1c33" stroke-width="3"/>
+    <circle cx="728" cy="625" r="4" fill="#aebccd" stroke="#0f1c33" stroke-width="2"/>
+    <rect x="860" y="616" width="24" height="18" rx="3" fill="#22324d" stroke="#0f1c33" stroke-width="3"/>
+    <circle cx="872" cy="625" r="4" fill="#aebccd" stroke="#0f1c33" stroke-width="2"/>
+  </g>
+</svg>

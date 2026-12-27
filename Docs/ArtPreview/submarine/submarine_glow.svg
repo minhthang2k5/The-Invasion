@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <filter id="c_glowCyan" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+    <filter id="c_glowCyanStrong" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <filter id="c_glowRed" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+
+    <linearGradient id="c_glassGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e4fbff"/>
+      <stop offset="32%" stop-color="#96ecff"/>
+      <stop offset="72%" stop-color="#42b7ec"/>
+      <stop offset="100%" stop-color="#1f7bb8"/>
+    </linearGradient>
+
+    <linearGradient id="c_portholeBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b8f4ff"/>
+      <stop offset="45%" stop-color="#58c7ef"/>
+      <stop offset="100%" stop-color="#1c6196"/>
+    </linearGradient>
+
+    <radialGradient id="c_sonarGrad" cx="38%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#f2feff"/>
+      <stop offset="35%" stop-color="#7ee8ff"/>
+      <stop offset="78%" stop-color="#2297d4"/>
+      <stop offset="100%" stop-color="#134e7c"/>
+    </radialGradient>
+
+    <linearGradient id="c_thrusterBloom" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0%" stop-color="#c8f6ff" stop-opacity="0.95"/>
+      <stop offset="40%" stop-color="#5fd8ff" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#5fd8ff" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="c_headlightCone" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c8f6ff" stop-opacity="0.65"/>
+      <stop offset="55%" stop-color="#5fd8ff" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#5fd8ff" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="c_tankVert" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e8eef6"/>
+      <stop offset="35%" stop-color="#aebccd"/>
+      <stop offset="75%" stop-color="#6f7f95"/>
+      <stop offset="100%" stop-color="#3b4a63"/>
+    </linearGradient>
+
+    <linearGradient id="c_tankHoriz" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8eef6"/>
+      <stop offset="34%" stop-color="#aebccd"/>
+      <stop offset="74%" stop-color="#6f7f95"/>
+      <stop offset="92%" stop-color="#3b4a63"/>
+      <stop offset="100%" stop-color="#758ca8"/>
+    </linearGradient>
+
+    <clipPath id="c_clipHull">
+      <path d="M 255 412 L 338 338 L 1235 338 L 1410 380 L 1545 474 L 1545 514 L 1415 610 L 1245 652 L 338 652 L 255 572 Z"/>
+    </clipPath>
+
+    <clipPath id="c_clipBridgeWin">
+      <polygon points="604,300 652,226 942,226 1002,300"/>
+    </clipPath>
+
+    <clipPath id="c_clipPorthole1">
+      <polygon points="600,486 583,516 549,516 532,486 549,456 583,456"/>
+    </clipPath>
+
+    <clipPath id="c_clipPorthole2">
+      <polygon points="1038,486 1021,516 987,516 970,486 987,456 1021,456"/>
+    </clipPath>
+
+    <clipPath id="c_clipPorthole3">
+      <polygon points="1166,486 1149,516 1115,516 1098,486 1115,456 1149,456"/>
+    </clipPath>
+
+    <clipPath id="c_clipDoorHazardL">
+      <rect x="698" y="576" width="18" height="44" rx="2"/>
+    </clipPath>
+
+    <clipPath id="c_clipDoorHazardR">
+      <rect x="884" y="576" width="18" height="44" rx="2"/>
+    </clipPath>
+
+    <clipPath id="c_clipBowHazard">
+      <polygon points="1248,622 1384,602 1408,582 1422,598 1396,620 1254,644"/>
+    </clipPath>
+
+    <clipPath id="c_clipRampHazard">
+      <rect x="722" y="654" width="156" height="12" rx="2"/>
+    </clipPath>
+  </defs>  <g id="c_ambientGlows">
+    <ellipse cx="76" cy="397" rx="52" ry="26" fill="url(#c_thrusterBloom)" filter="url(#c_glowCyanStrong)"/>
+    <ellipse cx="76" cy="587" rx="52" ry="26" fill="url(#c_thrusterBloom)" filter="url(#c_glowCyanStrong)"/>
+    <polygon points="1426,386 1568,354 1568,422 1426,406" fill="url(#c_headlightCone)" filter="url(#c_glowCyan)"/>
+    <polygon points="1434,580 1568,554 1568,622 1434,600" fill="url(#c_headlightCone)" filter="url(#c_glowCyan)"/>
+  </g>    <!-- Upper thruster exhaust -->
+    <polygon points="98,376 52,397 98,418" fill="#5fd8ff" filter="url(#c_glowCyan)"/>
+    <polygon points="100,382 64,397 100,412" fill="#c8f6ff"/>
+    <polygon points="102,389 78,397 102,405" fill="#ffffff"/>
+
+    <!-- Lower thruster exhaust -->
+    <polygon points="98,566 52,587 98,608" fill="#5fd8ff" filter="url(#c_glowCyan)"/>
+    <polygon points="100,572 64,587 100,602" fill="#c8f6ff"/>
+    <polygon points="102,579 78,587 102,595" fill="#ffffff"/>
+
+</svg>

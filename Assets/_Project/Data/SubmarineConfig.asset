@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a14aa0fc1ac43343abc4e370b2f81cf, type: 3}
+  m_Name: SubmarineConfig
+  m_EditorClassIdentifier: Assembly-CSharp::Invasion.Data.SubmarineConfig
+  destinations:
+  - title: KHU 2
+    subtitle: "Khoang sinh v\u1EADt bi\u1EBFn d\u1ECB"
+    zoneId: b1_khu2
+    checkpointId: b1_z2_entry
+  - title: KHU 3
+    subtitle: "H\xE0o s\xE2u d\u01B0\u1EDBi l\xE2u \u0111\xE0i"
+    zoneId: b1_khu3
+    checkpointId: b1_z3_entry
+  - title: KHU 4
+    subtitle: "B\xEAn trong l\xE2u \u0111\xE0i ng\u01B0\u1EDDi c\xE1"
+    zoneId: b1_khu4
+    checkpointId: b1_z4_entry
+  - title: "V\xD9NG BI\u1EC2N M\u1EDAI"
+    subtitle: "T\xEDn hi\u1EC7u l\u1EA1 ngo\xE0i kh\u01A1i"
+    zoneId: 
+    checkpointId: 
+  boardTime: 0.6
+  liftTime: 1.1
+  cruiseTime: 1.5
+  fadeTime: 0.6
+  titleTime: 1.1
+  liftHeight: 0.9
+  cruiseDistance: 16
+  engineSound: {fileID: 8300000, guid: 4c3d21e2cbdb1824c85c2b6dac56e43c, type: 3}

@@ -1,0 +1,834 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 900" width="1800" height="900">
+  <defs>
+    <!-- Glow filters -->
+    <filter id="d_blur_sm" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="3.5"/>
+    </filter>
+    <filter id="d_blur_md" x="-40%" y="-80%" width="180%" height="260%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <filter id="d_blur_lg" x="-120%" y="-120%" width="340%" height="340%">
+      <feGaussianBlur stdDeviation="11"/>
+    </filter>
+
+    <!-- Metal & shading gradients -->
+    <linearGradient id="d_metal_v" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8eef6"/>
+      <stop offset="28%" stop-color="#c3d0df"/>
+      <stop offset="72%" stop-color="#aebccd"/>
+      <stop offset="100%" stop-color="#7c8da3"/>
+    </linearGradient>
+    <linearGradient id="d_metal_deck" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c4d1e0"/>
+      <stop offset="55%" stop-color="#9aaabc"/>
+      <stop offset="100%" stop-color="#6f7f95"/>
+    </linearGradient>
+    <linearGradient id="d_metal_dark_v" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#536580"/>
+      <stop offset="50%" stop-color="#3b4a63"/>
+      <stop offset="100%" stop-color="#22324d"/>
+    </linearGradient>
+    <linearGradient id="d_cyl_h" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#5a6a82"/>
+      <stop offset="20%" stop-color="#aebccd"/>
+      <stop offset="36%" stop-color="#e8eef6"/>
+      <stop offset="58%" stop-color="#9aaabc"/>
+      <stop offset="84%" stop-color="#6f7f95"/>
+      <stop offset="100%" stop-color="#3b4a63"/>
+    </linearGradient>
+    <linearGradient id="d_piston_h" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6f7f95"/>
+      <stop offset="24%" stop-color="#d5e0ed"/>
+      <stop offset="38%" stop-color="#f4f8fc"/>
+      <stop offset="62%" stop-color="#aebccd"/>
+      <stop offset="88%" stop-color="#6f7f95"/>
+      <stop offset="100%" stop-color="#485973"/>
+    </linearGradient>
+    <linearGradient id="d_navy_v" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#344869"/>
+      <stop offset="45%" stop-color="#22324d"/>
+      <stop offset="100%" stop-color="#162236"/>
+    </linearGradient>
+    <linearGradient id="d_screen_bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5fd8ff"/>
+      <stop offset="50%" stop-color="#1d6a96"/>
+      <stop offset="100%" stop-color="#102b47"/>
+    </linearGradient>
+    <radialGradient id="d_lamp_dia" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="45%" stop-color="#c8f6ff"/>
+      <stop offset="85%" stop-color="#5fd8ff"/>
+      <stop offset="100%" stop-color="#289fd1"/>
+    </radialGradient>
+    <radialGradient id="d_red_light" cx="45%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#ffd9d1"/>
+      <stop offset="55%" stop-color="#ff5a4e"/>
+      <stop offset="100%" stop-color="#a8201b"/>
+    </radialGradient>
+
+    <!-- ClipPaths -->
+    <clipPath id="d_clip_deck_body">
+      <rect x="42.5" y="192.5" width="1715" height="67" rx="3"/>
+    </clipPath>
+    <clipPath id="d_clip_haz_deck_l">
+      <rect x="49" y="210" width="66" height="32" rx="3"/>
+    </clipPath>
+    <clipPath id="d_clip_haz_deck_r">
+      <rect x="1685" y="210" width="66" height="32" rx="3"/>
+    </clipPath>
+    <clipPath id="d_clip_haz_cradle_l">
+      <rect x="526" y="156" width="68" height="14" rx="2"/>
+    </clipPath>
+    <clipPath id="d_clip_haz_cradle_r">
+      <rect x="1146" y="156" width="68" height="14" rx="2"/>
+    </clipPath>
+    <clipPath id="d_clip_haz_lamp_l">
+      <rect x="61" y="171" width="38" height="10" rx="2"/>
+    </clipPath>
+    <clipPath id="d_clip_haz_lamp_r">
+      <rect x="1701" y="171" width="38" height="10" rx="2"/>
+    </clipPath>
+    <clipPath id="d_clip_haz_kiosk">
+      <rect x="180" y="172" width="48" height="10" rx="2"/>
+    </clipPath>
+  </defs>
+
+  <!-- ==================== 1. UNDER-DECK TRUSSES & CANTILEVERS (y=262..420) ==================== -->
+  <g id="d_under_trusses">
+    <!-- Left & Right outer cantilever braces -->
+    <g stroke="#0f1c33" stroke-linejoin="round" stroke-linecap="round">
+      <!-- Left cantilever -->
+      <polygon points="88,260 124,260 294,382 284,406" fill="#6f7f95" stroke-width="5"/>
+      <polygon points="94,262 122,262 292,384 287,392" fill="#aebccd" stroke-width="2"/>
+      <rect x="82" y="260" width="52" height="18" rx="2" fill="#3b4a63" stroke-width="4"/>
+      <circle cx="96" cy="269" r="3" fill="#aebccd" stroke-width="1.5"/>
+      <circle cx="120" cy="269" r="3" fill="#aebccd" stroke-width="1.5"/>
+
+      <!-- Right cantilever -->
+      <polygon points="1712,260 1676,260 1506,382 1516,406" fill="#6f7f95" stroke-width="5"/>
+      <polygon points="1706,262 1678,262 1508,384 1513,392" fill="#aebccd" stroke-width="2"/>
+      <rect x="1666" y="260" width="52" height="18" rx="2" fill="#3b4a63" stroke-width="4"/>
+      <circle cx="1680" cy="269" r="3" fill="#aebccd" stroke-width="1.5"/>
+      <circle cx="1704" cy="269" r="3" fill="#aebccd" stroke-width="1.5"/>
+    </g>
+
+    <!-- Under-deck horizontal utility pipes -->
+    <g stroke="#0f1c33" stroke-linejoin="round">
+      <!-- Left bay pipes -->
+      <rect x="370" y="280" width="490" height="14" fill="url(#d_metal_v)" stroke-width="4"/>
+      <rect x="370" y="302" width="490" height="9" fill="#22324d" stroke-width="3"/>
+      <!-- Right bay pipes -->
+      <rect x="940" y="280" width="490" height="14" fill="url(#d_metal_v)" stroke-width="4"/>
+      <rect x="940" y="302" width="490" height="9" fill="#22324d" stroke-width="3"/>
+      <!-- Pipe hanger clamps & flange collars -->
+      <rect x="494" y="262" width="12" height="54" fill="#3b4a63" stroke-width="3"/>
+      <rect x="609" y="262" width="12" height="54" fill="#3b4a63" stroke-width="3"/>
+      <rect x="724" y="262" width="12" height="54" fill="#3b4a63" stroke-width="3"/>
+      <rect x="1064" y="262" width="12" height="54" fill="#3b4a63" stroke-width="3"/>
+      <rect x="1179" y="262" width="12" height="54" fill="#3b4a63" stroke-width="3"/>
+      <rect x="1294" y="262" width="12" height="54" fill="#3b4a63" stroke-width="3"/>
+      <rect x="490" y="277" width="20" height="20" rx="2" fill="#aebccd" stroke-width="3"/>
+      <rect x="720" y="277" width="20" height="20" rx="2" fill="#aebccd" stroke-width="3"/>
+      <rect x="1060" y="277" width="20" height="20" rx="2" fill="#aebccd" stroke-width="3"/>
+      <rect x="1290" y="277" width="20" height="20" rx="2" fill="#aebccd" stroke-width="3"/>
+    </g>
+
+    <!-- Left Bay Truss (x=375..855, y=262..416) -->
+    <g stroke="#0f1c33" stroke-linejoin="round">
+      <!-- Diagonals -->
+      <polygon points="378,392 490,260 512,260 398,396" fill="#6f7f95" stroke-width="4.5"/>
+      <polygon points="494,260 514,260 622,392 602,396" fill="#8b9cb3" stroke-width="4.5"/>
+      <polygon points="608,392 718,260 738,260 628,396" fill="#6f7f95" stroke-width="4.5"/>
+      <polygon points="720,260 740,260 852,392 832,396" fill="#8b9cb3" stroke-width="4.5"/>
+      <!-- Center vertical strut -->
+      <rect x="605" y="260" width="20" height="134" fill="#6f7f95" stroke-width="4"/>
+      <rect x="609" y="260" width="6" height="134" fill="#aebccd" stroke="none"/>
+      <!-- Horizontal lower chord beam -->
+      <rect x="372" y="390" width="486" height="26" fill="#6f7f95" stroke-width="5"/>
+      <rect x="375" y="392" width="480" height="7" fill="#d5e0ed" stroke="none"/>
+      <rect x="375" y="409" width="480" height="5" fill="#3b4a63" stroke="none"/>
+      <!-- Truss Gusset Plates & Rivets -->
+      <polygon points="476,260 524,260 516,282 484,282" fill="#3b4a63" stroke-width="3"/>
+      <polygon points="706,260 754,260 746,282 714,282" fill="#3b4a63" stroke-width="3"/>
+      <polygon points="592,374 638,374 646,416 584,416" fill="#3b4a63" stroke-width="3.5"/>
+      <circle cx="490" cy="271" r="2.5" fill="#aebccd" stroke-width="1.5"/>
+      <circle cx="510" cy="271" r="2.5" fill="#aebccd" stroke-width="1.5"/>
+      <circle cx="720" cy="271" r="2.5" fill="#aebccd" stroke-width="1.5"/>
+      <circle cx="740" cy="271" r="2.5" fill="#aebccd" stroke-width="1.5"/>
+      <circle cx="602" cy="403" r="3" fill="#aebccd" stroke-width="1.5"/>
+      <circle cx="628" cy="403" r="3" fill="#aebccd" stroke-width="1.5"/>
+      <!-- Truss center warning light -->
+      <rect x="602" y="384" width="26" height="10" rx="4" fill="#5fd8ff" filter="url(#d_blur_sm)" stroke="none"/>
+      <rect x="604" y="386" width="22" height="7" rx="3" fill="#5fd8ff" stroke-width="2"/>
+      <rect x="608" y="388" width="14" height="3" rx="1.5" fill="#c8f6ff" stroke="none"/>
+    </g>
+
+    <!-- Right Bay Truss (x=945..1425, y=262..416) -->
+    <g stroke="#0f1c33" stroke-linejoin="round">
+      <!-- Diagonals -->
+      <polygon points="948,392 1060,260 1080,260 968,396" fill="#8b9cb3" stroke-width="4.5"/>
+      <polygon points="1062,260 1082,260 1192,392 1172,396" fill="#6f7f95" stroke-width="4.5"/>
+      <polygon points="1178,392 1288,260 1308,260 1198,396" fill="#8b9cb3" stroke-width="4.5"/>
+      <polygon points="1290,260 1310,260 1422,392 1402,396" fill="#6f7f95" stroke-width="4.5"/>
+      <!-- Center vertical strut -->
+      <rect x="1175" y="260" width="20" height="134" fill="#6f7f95" stroke-width="4"/>
+      <rect x="1179" y="260" width="6" height="134" fill="#aebccd" stroke="none"/>
+      <!-- Horizontal lower chord beam -->
+      <rect x="942" y="390" width="486" height="26" fill="#6f7f95" stroke-width="5"/>
+      <rect x="945" y="392" width="480" height="7" fill="#d5e0ed" stroke="none"/>
+      <rect x="945" y="409" width="480" height="5" fill="#3b4a63" stroke="none"/>
+      <!-- Truss Gusset Plates & Rivets -->
+      <polygon points="1046,260 1094,260 1086,282 1054,282" fill="#3b4a63" stroke-width="3"/>
+      <polygon points="1276,260 1324,260 1316,282 1284,282" fill="#3b4a63" stroke-width="3"/>
+      <polygon points="1162,374 1208,374 1216,416 1154,416" fill="#3b4a63" stroke-width="3.5"/>
+      <circle cx="1060" cy="271" r="2.5" fill="#aebccd" stroke-width="1.5"/>
+      <circle cx="1080" cy="271" r="2.5" fill="#aebccd" stroke-width="1.5"/>
+      <circle cx="1290" cy="271" r="2.5" fill="#aebccd" stroke-width="1.5"/>
+      <circle cx="1310" cy="271" r="2.5" fill="#aebccd" stroke-width="1.5"/>
+      <circle cx="1172" cy="403" r="3" fill="#aebccd" stroke-width="1.5"/>
+      <circle cx="1198" cy="403" r="3" fill="#aebccd" stroke-width="1.5"/>
+      <!-- Truss center warning light -->
+      <rect x="1172" y="384" width="26" height="10" rx="4" fill="#5fd8ff" filter="url(#d_blur_sm)" stroke="none"/>
+      <rect x="1174" y="386" width="22" height="7" rx="3" fill="#5fd8ff" stroke-width="2"/>
+      <rect x="1178" y="388" width="14" height="3" rx="1.5" fill="#c8f6ff" stroke="none"/>
+    </g>
+  </g>
+
+  <!-- ==================== 2. THREE HEAVY SUPPORT LEGS (x=330, x=900, x=1470, y=262..900) ==================== -->
+  <!-- LEFT LEG (x=330) -->
+  <g id="d_leg_left" stroke="#0f1c33" stroke-linejoin="round">
+    <!-- Vertical side conduit pipe -->
+    <rect x="273" y="274" width="12" height="628" fill="#5a6a82" stroke-width="3.5"/>
+    <rect x="276" y="274" width="4" height="628" fill="#aebccd" stroke="none"/>
+    <!-- Lower heavy shaft (y=810..904) -->
+    <rect x="284" y="810" width="92" height="94" fill="url(#d_cyl_h)" stroke-width="5"/>
+    <rect x="306" y="838" width="48" height="66" fill="#3b4a63" stroke-width="3"/>
+    <!-- Lower chrome hydraulic piston (y=734..814) -->
+    <rect x="296" y="734" width="68" height="80" fill="url(#d_piston_h)" stroke-width="5"/>
+    <!-- Mid hydraulic cylinder sleeve (y=544..734) -->
+    <rect x="285" y="544" width="90" height="190" fill="url(#d_cyl_h)" stroke-width="5"/>
+    <rect x="306" y="576" width="48" height="122" rx="4" fill="#22324d" stroke-width="3"/>
+    <line x1="314" y1="598" x2="346" y2="598" stroke="#4b5c78" stroke-width="4" stroke-linecap="round"/>
+    <line x1="314" y1="612" x2="346" y2="612" stroke="#4b5c78" stroke-width="4" stroke-linecap="round"/>
+    <line x1="314" y1="626" x2="346" y2="626" stroke="#4b5c78" stroke-width="4" stroke-linecap="round"/>
+    <line x1="314" y1="640" x2="346" y2="640" stroke="#4b5c78" stroke-width="4" stroke-linecap="round"/>
+    <line x1="314" y1="654" x2="346" y2="654" stroke="#4b5c78" stroke-width="4" stroke-linecap="round"/>
+    <!-- Upper chrome hydraulic piston (y=440..544) -->
+    <rect x="299" y="440" width="62" height="104" fill="url(#d_piston_h)" stroke-width="5"/>
+    <!-- Upper heavy cylinder housing (y=294..440) -->
+    <rect x="285" y="294" width="90" height="146" fill="url(#d_cyl_h)" stroke-width="5"/>
+    <rect x="310" y="318" width="40" height="88" rx="3" fill="#3b4a63" stroke-width="3"/>
+    <circle cx="320" cy="330" r="2.5" fill="#aebccd" stroke-width="1.5"/>
+    <circle cx="340" cy="330" r="2.5" fill="#aebccd" stroke-width="1.5"/>
+    <circle cx="320" cy="394" r="2.5" fill="#aebccd" stroke-width="1.5"/>
+    <circle cx="340" cy="394" r="2.5" fill="#aebccd" stroke-width="1.5"/>
+    <!-- Top capital mounting block under deck (y=258..300) -->
+    <polygon points="268,258 392,258 392,278 378,300 282,300 268,278" fill="url(#d_metal_dark_v)" stroke-width="5"/>
+    <rect x="272" y="261" width="116" height="8" fill="#6f7f95" stroke="none"/>
+    <circle cx="284" cy="272" r="3" fill="#aebccd" stroke-width="1.5"/>
+    <circle cx="312" cy="272" r="3" fill="#aebccd" stroke-width="1.5"/>
+    <circle cx="348" cy="272" r="3" fill="#aebccd" stroke-width="1.5"/>
+    <circle cx="376" cy="272" r="3" fill="#aebccd" stroke-width="1.5"/>
+    <!-- Bolted Collars -->
+    <rect x="276" y="424" width="108" height="24" rx="4" fill="url(#d_metal_dark_v)" stroke-width="4.5"/>
+    <rect x="279" y="427" width="102" height="5" fill="#7c8da3" stroke="none"/>
+    <rect x="276" y="538" width="108" height="24" rx="4" fill="url(#d_metal_dark_v)" stroke-width="4.5"/>
+    <rect x="279" y="541" width="102" height="5" fill="#7c8da3" stroke="none"/>
+    <rect x="276" y="714" width="108" height="24" rx="4" fill="url(#d_metal_dark_v)" stroke-width="4.5"/>
+    <rect x="279" y="717" width="102" height="5" fill="#7c8da3" stroke="none"/>
+    <rect x="276" y="806" width="108" height="22" rx="4" fill="url(#d_metal_dark_v)" stroke-width="4.5"/>
+    <rect x="279" y="809" width="102" height="5" fill="#7c8da3" stroke="none"/>
+    <!-- Pipe clamp brackets -->
+    <rect x="270" y="428" width="18" height="16" rx="2" fill="#aebccd" stroke-width="3"/>
+    <rect x="270" y="542" width="18" height="16" rx="2" fill="#aebccd" stroke-width="3"/>
+    <rect x="270" y="718" width="18" height="16" rx="2" fill="#aebccd" stroke-width="3"/>
+    <!-- Collar rivets -->
+    <circle cx="290" cy="436" r="2.5" fill="#aebccd" stroke-width="1.5"/>
+    <circle cx="370" cy="436" r="2.5" fill="#aebccd" stroke-width="1.5"/>
+    <circle cx="290" cy="550" r="2.5" fill="#aebccd" stroke-width="1.5"/>
+    <circle cx="370" cy="550" r="2.5" fill="#aebccd" stroke-width="1.5"/>
+    <circle cx="290" cy="726" r="2.5" fill="#aebccd" stroke-width="1.5"/>
+    <circle cx="370" cy="726" r="2.5" fill="#aebccd" stroke-width="1.5"/>
+    <circle cx="290" cy="817" r="2.5" fill="#aebccd" stroke-width="1.5"/>
+    <circle cx="370" cy="817" r="2.5" fill="#aebccd" stroke-width="1.5"/>
+    <!-- Warning & Status Lights -->
+    <circle cx="330" cy="436" r="9" fill="#ff5a4e" filter="url(#d_blur_sm)" stroke="none"/>
+    <circle cx="330" cy="436" r="5" fill="url(#d_red_light)" stroke-width="2"/>
+    <rect x="314" y="545" width="32" height="10" rx="4" fill="#5fd8ff" filter="url(#d_blur_sm)" stroke="none"/>
+    <rect x="316" y="546" width="28" height="8" rx="3" fill="#5fd8ff" stroke-width="2"/>
+    <rect x="320" y="548.5" width="20" height="3" rx="1.5" fill="#c8f6ff" stroke="none"/>
+    <circle cx="330" cy="726" r="9" fill="#ff5a4e" filter="url(#d_blur_sm)" stroke="none"/>
+    <circle cx="330" cy="726" r="5" fill="url(#d_red_light)" stroke-width="2"/>
+  </g>
+
+  <!-- CENTER LEG (x=900) -->
+  <g id="d_leg_center" stroke="#0f1c33" stroke-linejoin="round">
+    <!-- Vertical side conduit pipe -->
+    <rect x="945" y="274" width="12" height="628" fill="#5a6a82" stroke-width="3.5"/>
+    <rect x="948" y="274" width="4" height="628" fill="#aebccd" stroke="none"/>
+    <!-- Lower heavy shaft (y=810..904) -->
+    <rect x="854" y="810" width="92" height="94" fill="url(#d_cyl_h)" stroke-width="5"/>
+    <rect x="876" y="838" width="48" height="66" fill="#3b4a63" stroke-width="3"/>
+    <!-- Lower chrome hydraulic piston (y=734..814) -->
+    <rect x="866" y="734" width="68" height="80" fill="url(#d_piston_h)" stroke-width="5"/>
+    <!-- Mid hydraulic cylinder sleeve (y=544..734) -->
+    <rect x="855" y="544" width="90" height="190" fill="url(#d_cyl_h)" stroke-width="5"/>
+    <rect x="876" y="576" width="48" height="122" rx="4" fill="#22324d" stroke-width="3"/>
+    <line x1="884" y1="598" x2="916" y2="598" stroke="#4b5c78" stroke-width="4" stroke-linecap="round"/>
+    <line x1="884" y1="612" x2="916" y2="612" stroke="#4b5c78" stroke-width="4" stroke-linecap="round"/>
+    <line x1="884" y1="626" x2="916" y2="626" stroke="#4b5c78" stroke-width="4" stroke-linecap="round"/>
+    <line x1="884" y1="640" x2="916" y2="640" stroke="#4b5c78" stroke-width="4" stroke-linecap="round"/>
+    <line x1="884" y1="654" x2="916" y2="654" stroke="#4b5c78" stroke-width="4" stroke-linecap="round"/>
+    <!-- Upper chrome hydraulic piston (y=440..544) -->
+    <rect x="869" y="440" width="62" height="104" fill="url(#d_piston_h)" stroke-width="5"/>
+    <!-- Upper heavy cylinder housing (y=294..440) -->
+    <rect x="855" y="294" width="90" height="146" fill="url(#d_cyl_h)" stroke-width="5"/>
+    <rect x="880" y="318" width="40" height="88" rx="3" fill="#3b4a63" stroke-width="3"/>
+    <circle cx="890" cy="330" r="2.5" fill="#aebccd" stroke-width="1.5"/>
+    <circle cx="910" cy="330" r="2.5" fill="#aebccd" stroke-width="1.5"/>
+    <circle cx="890" cy="394" r="2.5" fill="#aebccd" stroke-width="1.5"/>
+    <circle cx="910" cy="394" r="2.5" fill="#aebccd" stroke-width="1.5"/>
+    <!-- Top capital mounting block under deck (y=258..300) -->
+    <polygon points="838,258 962,258 962,278 948,300 852,300 838,278" fill="url(#d_metal_dark_v)" stroke-width="5"/>
+    <rect x="842" y="261" width="116" height="8" fill="#6f7f95" stroke="none"/>
+    <circle cx="854" cy="272" r="3" fill="#aebccd" stroke-width="1.5"/>
+    <circle cx="882" cy="272" r="3" fill="#aebccd" stroke-width="1.5"/>
+    <circle cx="918" cy="272" r="3" fill="#aebccd" stroke-width="1.5"/>
+    <circle cx="946" cy="272" r="3" fill="#aebccd" stroke-width="1.5"/>
+    <!-- Bolted Collars -->
+    <rect x="846" y="424" width="108" height="24" rx="4" fill="url(#d_metal_dark_v)" stroke-width="4.5"/>
+    <rect x="849" y="427" width="102" height="5" fill="#7c8da3" stroke="none"/>
+    <rect x="846" y="538" width="108" height="24" rx="4" fill="url(#d_metal_dark_v)" stroke-width="4.5"/>
+    <rect x="849" y="541" width="102" height="5" fill="#7c8da3" stroke="none"/>
+    <rect x="846" y="714" width="108" height="24" rx="4" fill="url(#d_metal_dark_v)" stroke-width="4.5"/>
+    <rect x="849" y="717" width="102" height="5" fill="#7c8da3" stroke="none"/>
+    <rect x="846" y="806" width="108" height="22" rx="4" fill="url(#d_metal_dark_v)" stroke-width="4.5"/>
+    <rect x="849" y="809" width="102" height="5" fill="#7c8da3" stroke="none"/>
+    <!-- Pipe clamp brackets -->
+    <rect x="942" y="428" width="18" height="16" rx="2" fill="#aebccd" stroke-width="3"/>
+    <rect x="942" y="542" width="18" height="16" rx="2" fill="#aebccd" stroke-width="3"/>
+    <rect x="942" y="718" width="18" height="16" rx="2" fill="#aebccd" stroke-width="3"/>
+    <!-- Collar rivets -->
+    <circle cx="860" cy="436" r="2.5" fill="#aebccd" stroke-width="1.5"/>
+    <circle cx="940" cy="436" r="2.5" fill="#aebccd" stroke-width="1.5"/>
+    <circle cx="860" cy="550" r="2.5" fill="#aebccd" stroke-width="1.5"/>
+    <circle cx="940" cy="550" r="2.5" fill="#aebccd" stroke-width="1.5"/>
+    <circle cx="860" cy="726" r="2.5" fill="#aebccd" stroke-width="1.5"/>
+    <circle cx="940" cy="726" r="2.5" fill="#aebccd" stroke-width="1.5"/>
+    <circle cx="860" cy="817" r="2.5" fill="#aebccd" stroke-width="1.5"/>
+    <circle cx="940" cy="817" r="2.5" fill="#aebccd" stroke-width="1.5"/>
+    <!-- Warning & Status Lights -->
+    <circle cx="900" cy="436" r="9" fill="#ff5a4e" filter="url(#d_blur_sm)" stroke="none"/>
+    <circle cx="900" cy="436" r="5" fill="url(#d_red_light)" stroke-width="2"/>
+    <rect x="884" y="545" width="32" height="10" rx="4" fill="#5fd8ff" filter="url(#d_blur_sm)" stroke="none"/>
+    <rect x="886" y="546" width="28" height="8" rx="3" fill="#5fd8ff" stroke-width="2"/>
+    <rect x="890" y="548.5" width="20" height="3" rx="1.5" fill="#c8f6ff" stroke="none"/>
+    <circle cx="900" cy="726" r="9" fill="#ff5a4e" filter="url(#d_blur_sm)" stroke="none"/>
+    <circle cx="900" cy="726" r="5" fill="url(#d_red_light)" stroke-width="2"/>
+  </g>
+
+  <!-- RIGHT LEG (x=1470) -->
+  <g id="d_leg_right" stroke="#0f1c33" stroke-linejoin="round">
+    <!-- Vertical side conduit pipe -->
+    <rect x="1515" y="274" width="12" height="628" fill="#5a6a82" stroke-width="3.5"/>
+    <rect x="1518" y="274" width="4" height="628" fill="#aebccd" stroke="none"/>
+    <!-- Lower heavy shaft (y=810..904) -->
+    <rect x="1424" y="810" width="92" height="94" fill="url(#d_cyl_h)" stroke-width="5"/>
+    <rect x="1446" y="838" width="48" height="66" fill="#3b4a63" stroke-width="3"/>
+    <!-- Lower chrome hydraulic piston (y=734..814) -->
+    <rect x="1436" y="734" width="68" height="80" fill="url(#d_piston_h)" stroke-width="5"/>
+    <!-- Mid hydraulic cylinder sleeve (y=544..734) -->
+    <rect x="1425" y="544" width="90" height="190" fill="url(#d_cyl_h)" stroke-width="5"/>
+    <rect x="1446" y="576" width="48" height="122" rx="4" fill="#22324d" stroke-width="3"/>
+    <line x1="1454" y1="598" x2="1486" y2="598" stroke="#4b5c78" stroke-width="4" stroke-linecap="round"/>
+    <line x1="1454" y1="612" x2="1486" y2="612" stroke="#4b5c78" stroke-width="4" stroke-linecap="round"/>
+    <line x1="1454" y1="626" x2="1486" y2="626" stroke="#4b5c78" stroke-width="4" stroke-linecap="round"/>
+    <line x1="1454" y1="640" x2="1486" y2="640" stroke="#4b5c78" stroke-width="4" stroke-linecap="round"/>
+    <line x1="1454" y1="654" x2="1486" y2="654" stroke="#4b5c78" stroke-width="4" stroke-linecap="round"/>
+    <!-- Upper chrome hydraulic piston (y=440..544) -->
+    <rect x="1439" y="440" width="62" height="104" fill="url(#d_piston_h)" stroke-width="5"/>
+    <!-- Upper heavy cylinder housing (y=294..440) -->
+    <rect x="1425" y="294" width="90" height="146" fill="url(#d_cyl_h)" stroke-width="5"/>
+    <rect x="1450" y="318" width="40" height="88" rx="3" fill="#3b4a63" stroke-width="3"/>
+    <circle cx="1460" cy="330" r="2.5" fill="#aebccd" stroke-width="1.5"/>
+    <circle cx="1480" cy="330" r="2.5" fill="#aebccd" stroke-width="1.5"/>
+    <circle cx="1460" cy="394" r="2.5" fill="#aebccd" stroke-width="1.5"/>
+    <circle cx="1480" cy="394" r="2.5" fill="#aebccd" stroke-width="1.5"/>
+    <!-- Top capital mounting block under deck (y=258..300) -->
+    <polygon points="1408,258 1532,258 1532,278 1518,300 1422,300 1408,278" fill="url(#d_metal_dark_v)" stroke-width="5"/>
+    <rect x="1412" y="261" width="116" height="8" fill="#6f7f95" stroke="none"/>
+    <circle cx="1424" cy="272" r="3" fill="#aebccd" stroke-width="1.5"/>
+    <circle cx="1452" cy="272" r="3" fill="#aebccd" stroke-width="1.5"/>
+    <circle cx="1488" cy="272" r="3" fill="#aebccd" stroke-width="1.5"/>
+    <circle cx="1516" cy="272" r="3" fill="#aebccd" stroke-width="1.5"/>
+    <!-- Bolted Collars -->
+    <rect x="1416" y="424" width="108" height="24" rx="4" fill="url(#d_metal_dark_v)" stroke-width="4.5"/>
+    <rect x="1419" y="427" width="102" height="5" fill="#7c8da3" stroke="none"/>
+    <rect x="1416" y="538" width="108" height="24" rx="4" fill="url(#d_metal_dark_v)" stroke-width="4.5"/>
+    <rect x="1419" y="541" width="102" height="5" fill="#7c8da3" stroke="none"/>
+    <rect x="1416" y="714" width="108" height="24" rx="4" fill="url(#d_metal_dark_v)" stroke-width="4.5"/>
+    <rect x="1419" y="717" width="102" height="5" fill="#7c8da3" stroke="none"/>
+    <rect x="1416" y="806" width="108" height="22" rx="4" fill="url(#d_metal_dark_v)" stroke-width="4.5"/>
+    <rect x="1419" y="809" width="102" height="5" fill="#7c8da3" stroke="none"/>
+    <!-- Pipe clamp brackets -->
+    <rect x="1512" y="428" width="18" height="16" rx="2" fill="#aebccd" stroke-width="3"/>
+    <rect x="1512" y="542" width="18" height="16" rx="2" fill="#aebccd" stroke-width="3"/>
+    <rect x="1512" y="718" width="18" height="16" rx="2" fill="#aebccd" stroke-width="3"/>
+    <!-- Collar rivets -->
+    <circle cx="1430" cy="436" r="2.5" fill="#aebccd" stroke-width="1.5"/>
+    <circle cx="1510" cy="436" r="2.5" fill="#aebccd" stroke-width="1.5"/>
+    <circle cx="1430" cy="550" r="2.5" fill="#aebccd" stroke-width="1.5"/>
+    <circle cx="1510" cy="550" r="2.5" fill="#aebccd" stroke-width="1.5"/>
+    <circle cx="1430" cy="726" r="2.5" fill="#aebccd" stroke-width="1.5"/>
+    <circle cx="1510" cy="726" r="2.5" fill="#aebccd" stroke-width="1.5"/>
+    <circle cx="1430" cy="817" r="2.5" fill="#aebccd" stroke-width="1.5"/>
+    <circle cx="1510" cy="817" r="2.5" fill="#aebccd" stroke-width="1.5"/>
+    <!-- Warning & Status Lights -->
+    <circle cx="1470" cy="436" r="9" fill="#ff5a4e" filter="url(#d_blur_sm)" stroke="none"/>
+    <circle cx="1470" cy="436" r="5" fill="url(#d_red_light)" stroke-width="2"/>
+    <rect x="1454" y="545" width="32" height="10" rx="4" fill="#5fd8ff" filter="url(#d_blur_sm)" stroke="none"/>
+    <rect x="1456" y="546" width="28" height="8" rx="3" fill="#5fd8ff" stroke-width="2"/>
+    <rect x="1460" y="548.5" width="20" height="3" rx="1.5" fill="#c8f6ff" stroke="none"/>
+    <circle cx="1470" cy="726" r="9" fill="#ff5a4e" filter="url(#d_blur_sm)" stroke="none"/>
+    <circle cx="1470" cy="726" r="5" fill="url(#d_red_light)" stroke-width="2"/>
+  </g>
+
+  <!-- ==================== 3. MAIN INDUSTRIAL DECK (x=40..1760, y=190..262) ==================== -->
+  <g id="d_deck">
+    <!-- Main deck body base -->
+    <rect x="42.5" y="192.5" width="1715" height="67" rx="3" fill="url(#d_metal_deck)" stroke="#0f1c33" stroke-width="5"/>
+
+    <!-- Interior layers clipped cleanly inside deck body -->
+    <g clip-path="url(#d_clip_deck_body)">
+      <!-- Light top walking plate (y=190..204) -->
+      <rect x="40" y="190" width="1720" height="14" fill="#d5e0ed"/>
+      <rect x="40" y="190" width="1720" height="6" fill="#e8eef6"/>
+      <!-- Bottom dark girder lip (y=248..262) -->
+      <rect x="40" y="248" width="1720" height="14" fill="#3b4a63"/>
+      <rect x="40" y="255" width="1720" height="7" fill="#22324d"/>
+
+      <!-- Subtle metallic diagonal sheen streaks on fascia -->
+      <polygon points="160,204 205,204 175,248 130,248" fill="#d5e0ed" opacity="0.22"/>
+      <polygon points="410,204 435,204 405,248 380,248" fill="#d5e0ed" opacity="0.18"/>
+      <polygon points="695,204 738,204 708,248 665,248" fill="#d5e0ed" opacity="0.22"/>
+      <polygon points="1035,204 1068,204 1038,248 1005,248" fill="#d5e0ed" opacity="0.2"/>
+      <polygon points="1340,204 1385,204 1355,248 1310,248" fill="#d5e0ed" opacity="0.22"/>
+      <polygon points="1605,204 1635,204 1605,248 1575,248" fill="#d5e0ed" opacity="0.18"/>
+
+      <!-- Horizontal plate seams -->
+      <line x1="40" y1="204" x2="1760" y2="204" stroke="#0f1c33" stroke-width="3"/>
+      <line x1="40" y1="248" x2="1760" y2="248" stroke="#0f1c33" stroke-width="3"/>
+
+      <!-- Top plate grating/panel seams -->
+      <line x1="122" y1="190" x2="122" y2="204" stroke="#0f1c33" stroke-width="2.5"/>
+      <line x1="276" y1="190" x2="276" y2="204" stroke="#0f1c33" stroke-width="2.5"/>
+      <line x1="440" y1="190" x2="440" y2="204" stroke="#0f1c33" stroke-width="2.5"/>
+      <line x1="615" y1="190" x2="615" y2="204" stroke="#0f1c33" stroke-width="2.5"/>
+      <line x1="765" y1="190" x2="765" y2="204" stroke="#0f1c33" stroke-width="2.5"/>
+      <line x1="995" y1="190" x2="995" y2="204" stroke="#0f1c33" stroke-width="2.5"/>
+      <line x1="1185" y1="190" x2="1185" y2="204" stroke="#0f1c33" stroke-width="2.5"/>
+      <line x1="1360" y1="190" x2="1360" y2="204" stroke="#0f1c33" stroke-width="2.5"/>
+      <line x1="1524" y1="190" x2="1524" y2="204" stroke="#0f1c33" stroke-width="2.5"/>
+      <line x1="1678" y1="190" x2="1678" y2="204" stroke="#0f1c33" stroke-width="2.5"/>
+
+      <!-- Fascia panel seams -->
+      <line x1="122" y1="204" x2="122" y2="248" stroke="#0f1c33" stroke-width="2.5"/>
+      <line x1="276" y1="204" x2="276" y2="248" stroke="#0f1c33" stroke-width="2.5"/>
+      <line x1="440" y1="204" x2="440" y2="248" stroke="#0f1c33" stroke-width="2.5"/>
+      <line x1="615" y1="204" x2="615" y2="248" stroke="#0f1c33" stroke-width="2.5"/>
+      <line x1="765" y1="204" x2="765" y2="248" stroke="#0f1c33" stroke-width="2.5"/>
+      <line x1="995" y1="204" x2="995" y2="248" stroke="#0f1c33" stroke-width="2.5"/>
+      <line x1="1185" y1="204" x2="1185" y2="248" stroke="#0f1c33" stroke-width="2.5"/>
+      <line x1="1360" y1="204" x2="1360" y2="248" stroke="#0f1c33" stroke-width="2.5"/>
+      <line x1="1524" y1="204" x2="1524" y2="248" stroke="#0f1c33" stroke-width="2.5"/>
+      <line x1="1678" y1="204" x2="1678" y2="248" stroke="#0f1c33" stroke-width="2.5"/>
+    </g>
+
+    <!-- Re-stroke clean outer silhouette of deck so seams never break outer outline -->
+    <rect x="42.5" y="192.5" width="1715" height="67" rx="3" fill="none" stroke="#0f1c33" stroke-width="5"/>
+
+    <!-- Hazard Stripes at Both Ends of Deck -->
+    <g clip-path="url(#d_clip_haz_deck_l)">
+      <rect x="49" y="210" width="66" height="32" fill="#e5a932"/>
+      <polygon points="44,242 60,210 72,210 56,242" fill="#182336"/>
+      <polygon points="66,242 82,210 94,210 78,242" fill="#182336"/>
+      <polygon points="88,242 104,210 116,210 100,242" fill="#182336"/>
+      <polygon points="110,242 126,210 138,210 122,242" fill="#182336"/>
+    </g>
+    <rect x="49" y="210" width="66" height="32" rx="3" fill="none" stroke="#0f1c33" stroke-width="3"/>
+
+    <g clip-path="url(#d_clip_haz_deck_r)">
+      <rect x="1685" y="210" width="66" height="32" fill="#e5a932"/>
+      <polygon points="1680,242 1696,210 1708,210 1692,242" fill="#182336"/>
+      <polygon points="1702,242 1718,210 1730,210 1714,242" fill="#182336"/>
+      <polygon points="1724,242 1740,210 1752,210 1736,242" fill="#182336"/>
+      <polygon points="1746,242 1762,210 1774,210 1758,242" fill="#182336"/>
+    </g>
+    <rect x="1685" y="210" width="66" height="32" rx="3" fill="none" stroke="#0f1c33" stroke-width="3"/>
+
+    <!-- Continuous Glowing Cyan Light Strip along Deck Side (x=126..1674, y=211..218) -->
+    <rect x="125" y="209" width="1550" height="11" rx="4" fill="#182336" stroke="#0f1c33" stroke-width="2.5"/>
+    <rect x="127" y="210" width="1546" height="9" rx="4" fill="#5fd8ff" filter="url(#d_blur_md)"/>
+    <rect x="127" y="211.5" width="1546" height="6" rx="3" fill="#5fd8ff"/>
+    <rect x="130" y="213" width="1540" height="3" rx="1.5" fill="#c8f6ff"/>
+    <!-- Armored bridge clamps over continuous light strip -->
+    <rect x="325" y="208" width="10" height="13" rx="1.5" fill="#aebccd" stroke="#0f1c33" stroke-width="2"/>
+    <rect x="610" y="208" width="10" height="13" rx="1.5" fill="#aebccd" stroke="#0f1c33" stroke-width="2"/>
+    <rect x="895" y="208" width="10" height="13" rx="1.5" fill="#aebccd" stroke="#0f1c33" stroke-width="2"/>
+    <rect x="1180" y="208" width="10" height="13" rx="1.5" fill="#aebccd" stroke="#0f1c33" stroke-width="2"/>
+    <rect x="1465" y="208" width="10" height="13" rx="1.5" fill="#aebccd" stroke="#0f1c33" stroke-width="2"/>
+
+    <!-- Recessed Deck Vents & Bolted Service Hatches (y=225..243) -->
+    <g stroke="#0f1c33" stroke-linejoin="round">
+      <!-- Vent 1 (x=156..242) -->
+      <rect x="156" y="225" width="86" height="18" rx="3" fill="#182336" stroke-width="2.5"/>
+      <line x1="164" y1="230" x2="234" y2="230" stroke="#4b5c78" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="164" y1="234.5" x2="234" y2="234.5" stroke="#4b5c78" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="164" y1="239" x2="234" y2="239" stroke="#4b5c78" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- Hatch 1 (x=305..395) -->
+      <rect x="305" y="225" width="90" height="18" rx="3" fill="#6f7f95" stroke-width="2.5"/>
+      <circle cx="313" cy="234" r="2" fill="#d5e0ed" stroke-width="1"/>
+      <circle cx="387" cy="234" r="2" fill="#d5e0ed" stroke-width="1"/>
+      <!-- Vent 2 (x=484..570) -->
+      <rect x="484" y="225" width="86" height="18" rx="3" fill="#182336" stroke-width="2.5"/>
+      <line x1="492" y1="230" x2="562" y2="230" stroke="#4b5c78" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="492" y1="234.5" x2="562" y2="234.5" stroke="#4b5c78" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="492" y1="239" x2="562" y2="239" stroke="#4b5c78" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- Hatch 2 (x=646..734) -->
+      <rect x="646" y="225" width="88" height="18" rx="3" fill="#6f7f95" stroke-width="2.5"/>
+      <circle cx="654" cy="234" r="2" fill="#d5e0ed" stroke-width="1"/>
+      <circle cx="726" cy="234" r="2" fill="#d5e0ed" stroke-width="1"/>
+      <!-- Vent 3 (x=794..880) -->
+      <rect x="794" y="225" width="86" height="18" rx="3" fill="#182336" stroke-width="2.5"/>
+      <line x1="802" y1="230" x2="872" y2="230" stroke="#4b5c78" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="802" y1="234.5" x2="872" y2="234.5" stroke="#4b5c78" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="802" y1="239" x2="872" y2="239" stroke="#4b5c78" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- Vent 4 (x=920..1006) -->
+      <rect x="920" y="225" width="86" height="18" rx="3" fill="#182336" stroke-width="2.5"/>
+      <line x1="928" y1="230" x2="998" y2="230" stroke="#4b5c78" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="928" y1="234.5" x2="998" y2="234.5" stroke="#4b5c78" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="928" y1="239" x2="998" y2="239" stroke="#4b5c78" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- Hatch 3 (x=1066..1154) -->
+      <rect x="1066" y="225" width="88" height="18" rx="3" fill="#6f7f95" stroke-width="2.5"/>
+      <circle cx="1074" cy="234" r="2" fill="#d5e0ed" stroke-width="1"/>
+      <circle cx="1146" cy="234" r="2" fill="#d5e0ed" stroke-width="1"/>
+      <!-- Vent 5 (x=1230..1316) -->
+      <rect x="1230" y="225" width="86" height="18" rx="3" fill="#182336" stroke-width="2.5"/>
+      <line x1="1238" y1="230" x2="1308" y2="230" stroke="#4b5c78" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="1238" y1="234.5" x2="1308" y2="234.5" stroke="#4b5c78" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="1238" y1="239" x2="1308" y2="239" stroke="#4b5c78" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- Hatch 4 (x=1405..1495) -->
+      <rect x="1405" y="225" width="90" height="18" rx="3" fill="#6f7f95" stroke-width="2.5"/>
+      <circle cx="1413" cy="234" r="2" fill="#d5e0ed" stroke-width="1"/>
+      <circle cx="1487" cy="234" r="2" fill="#d5e0ed" stroke-width="1"/>
+      <!-- Vent 6 (x=1558..1644) -->
+      <rect x="1558" y="225" width="86" height="18" rx="3" fill="#182336" stroke-width="2.5"/>
+      <line x1="1566" y1="230" x2="1636" y2="230" stroke="#4b5c78" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="1566" y1="234.5" x2="1636" y2="234.5" stroke="#4b5c78" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="1566" y1="239" x2="1636" y2="239" stroke="#4b5c78" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- Bottom Girder Rivets (y=254) -->
+    <g fill="#aebccd" stroke="#0f1c33" stroke-width="1.2">
+      <circle cx="72" cy="254" r="2.2"/><circle cx="145" cy="254" r="2.2"/><circle cx="220" cy="254" r="2.2"/>
+      <circle cx="295" cy="254" r="2.2"/><circle cx="370" cy="254" r="2.2"/><circle cx="445" cy="254" r="2.2"/>
+      <circle cx="520" cy="254" r="2.2"/><circle cx="595" cy="254" r="2.2"/><circle cx="670" cy="254" r="2.2"/>
+      <circle cx="745" cy="254" r="2.2"/><circle cx="820" cy="254" r="2.2"/><circle cx="895" cy="254" r="2.2"/>
+      <circle cx="970" cy="254" r="2.2"/><circle cx="1045" cy="254" r="2.2"/><circle cx="1120" cy="254" r="2.2"/>
+      <circle cx="1195" cy="254" r="2.2"/><circle cx="1270" cy="254" r="2.2"/><circle cx="1345" cy="254" r="2.2"/>
+      <circle cx="1420" cy="254" r="2.2"/><circle cx="1495" cy="254" r="2.2"/><circle cx="1570" cy="254" r="2.2"/>
+      <circle cx="1645" cy="254" r="2.2"/><circle cx="1728" cy="254" r="2.2"/>
+    </g>
+  </g>
+
+  <!-- ==================== 4. LAMP POSTS (x=80 and x=1720, y=20..190) ==================== -->
+  <!-- LEFT LAMP POST (x=80) -->
+  <g id="d_lamp_left">
+    <!-- Glow halo behind diamond lamp -->
+    <ellipse cx="80" cy="35" rx="16" ry="20" fill="#5fd8ff" filter="url(#d_blur_lg)" opacity="0.9"/>
+    <!-- Left side conduit loop -->
+    <path d="M 69 90 L 58 100 L 58 142 L 69 152" fill="none" stroke="#0f1c33" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 69 90 L 58 100 L 58 142 L 69 152" fill="none" stroke="#7c8da3" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- Shaft -->
+    <rect x="69" y="62" width="22" height="94" fill="url(#d_cyl_h)" stroke="#0f1c33" stroke-width="4.5"/>
+    <!-- Ribbed collar rings -->
+    <rect x="64" y="84" width="32" height="8" rx="2.5" fill="url(#d_metal_dark_v)" stroke="#0f1c33" stroke-width="2.5"/>
+    <rect x="64" y="106" width="32" height="8" rx="2.5" fill="url(#d_metal_dark_v)" stroke="#0f1c33" stroke-width="2.5"/>
+    <rect x="64" y="128" width="32" height="8" rx="2.5" fill="url(#d_metal_dark_v)" stroke="#0f1c33" stroke-width="2.5"/>
+    <!-- Vertical cyan light strip on shaft -->
+    <rect x="76" y="74" width="8" height="70" rx="4" fill="#5fd8ff" filter="url(#d_blur_sm)"/>
+    <rect x="77.5" y="75" width="5" height="68" rx="2.5" fill="#5fd8ff" stroke="#0f1c33" stroke-width="1.5"/>
+    <rect x="79" y="77" width="2" height="64" rx="1" fill="#c8f6ff"/>
+    <!-- Head cup & Prong Claws (top at y=20) -->
+    <polygon points="62,50 98,50 94,64 66,64" fill="url(#d_metal_v)" stroke="#0f1c33" stroke-width="4.5" stroke-linejoin="round"/>
+    <polygon points="62,50 56,37 62,22 65,22 67,37 72,50" fill="url(#d_metal_v)" stroke="#0f1c33" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="98,50 104,37 98,22 95,22 93,37 88,50" fill="url(#d_metal_v)" stroke="#0f1c33" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Inner cyan strips on prongs -->
+    <line x1="63" y1="27" x2="64.5" y2="36" stroke="#5fd8ff" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="97" y1="27" x2="95.5" y2="36" stroke="#5fd8ff" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Floating glowing cyan diamond crystal -->
+    <polygon points="80,23 87,35 80,47 73,35" fill="url(#d_lamp_dia)" stroke="#5fd8ff" stroke-width="1.5" stroke-linejoin="round"/>
+    <polygon points="80,28 83.5,35 80,42 76.5,35" fill="#ffffff" opacity="0.85"/>
+    <!-- Trapezoidal Base standing on deck (y=190) -->
+    <polygon points="58,162 102,162 108,188 52,188" fill="url(#d_metal_dark_v)" stroke="#0f1c33" stroke-width="4.5" stroke-linejoin="round"/>
+    <rect x="61" y="153" width="38" height="10" rx="2" fill="url(#d_metal_v)" stroke="#0f1c33" stroke-width="3.5"/>
+    <g clip-path="url(#d_clip_haz_lamp_l)">
+      <rect x="61" y="171" width="38" height="10" fill="#e5a932"/>
+      <polygon points="58,181 66,171 72,171 64,181" fill="#182336"/>
+      <polygon points="71,181 79,171 85,171 77,181" fill="#182336"/>
+      <polygon points="84,181 92,171 98,171 90,181" fill="#182336"/>
+    </g>
+    <rect x="61" y="171" width="38" height="10" rx="2" fill="none" stroke="#0f1c33" stroke-width="2"/>
+    <circle cx="67" cy="158" r="1.8" fill="#0f1c33"/>
+    <circle cx="93" cy="158" r="1.8" fill="#0f1c33"/>
+  </g>
+
+  <!-- RIGHT LAMP POST (x=1720) -->
+  <g id="d_lamp_right">
+    <ellipse cx="1720" cy="35" rx="16" ry="20" fill="#5fd8ff" filter="url(#d_blur_lg)" opacity="0.9"/>
+    <!-- Right side conduit loop -->
+    <path d="M 1731 90 L 1742 100 L 1742 142 L 1731 152" fill="none" stroke="#0f1c33" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 1731 90 L 1742 100 L 1742 142 L 1731 152" fill="none" stroke="#7c8da3" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- Shaft -->
+    <rect x="1709" y="62" width="22" height="94" fill="url(#d_cyl_h)" stroke="#0f1c33" stroke-width="4.5"/>
+    <!-- Ribbed collar rings -->
+    <rect x="1704" y="84" width="32" height="8" rx="2.5" fill="url(#d_metal_dark_v)" stroke="#0f1c33" stroke-width="2.5"/>
+    <rect x="1704" y="106" width="32" height="8" rx="2.5" fill="url(#d_metal_dark_v)" stroke="#0f1c33" stroke-width="2.5"/>
+    <rect x="1704" y="128" width="32" height="8" rx="2.5" fill="url(#d_metal_dark_v)" stroke="#0f1c33" stroke-width="2.5"/>
+    <!-- Vertical cyan light strip on shaft -->
+    <rect x="1716" y="74" width="8" height="70" rx="4" fill="#5fd8ff" filter="url(#d_blur_sm)"/>
+    <rect x="1717.5" y="75" width="5" height="68" rx="2.5" fill="#5fd8ff" stroke="#0f1c33" stroke-width="1.5"/>
+    <rect x="1719" y="77" width="2" height="64" rx="1" fill="#c8f6ff"/>
+    <!-- Head cup & Prong Claws (top at y=20) -->
+    <polygon points="1702,50 1738,50 1734,64 1706,64" fill="url(#d_metal_v)" stroke="#0f1c33" stroke-width="4.5" stroke-linejoin="round"/>
+    <polygon points="1702,50 1696,37 1702,22 1705,22 1707,37 1712,50" fill="url(#d_metal_v)" stroke="#0f1c33" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="1738,50 1744,37 1738,22 1735,22 1733,37 1728,50" fill="url(#d_metal_v)" stroke="#0f1c33" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Inner cyan strips on prongs -->
+    <line x1="1703" y1="27" x2="1704.5" y2="36" stroke="#5fd8ff" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="1737" y1="27" x2="1735.5" y2="36" stroke="#5fd8ff" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Floating glowing cyan diamond crystal -->
+    <polygon points="1720,23 1727,35 1720,47 1713,35" fill="url(#d_lamp_dia)" stroke="#5fd8ff" stroke-width="1.5" stroke-linejoin="round"/>
+    <polygon points="1720,28 1723.5,35 1720,42 1716.5,35" fill="#ffffff" opacity="0.85"/>
+    <!-- Trapezoidal Base standing on deck (y=190) -->
+    <polygon points="1698,162 1742,162 1748,188 1692,188" fill="url(#d_metal_dark_v)" stroke="#0f1c33" stroke-width="4.5" stroke-linejoin="round"/>
+    <rect x="1701" y="153" width="38" height="10" rx="2" fill="url(#d_metal_v)" stroke="#0f1c33" stroke-width="3.5"/>
+    <g clip-path="url(#d_clip_haz_lamp_r)">
+      <rect x="1701" y="171" width="38" height="10" fill="#e5a932"/>
+      <polygon points="1698,181 1706,171 1712,171 1704,181" fill="#182336"/>
+      <polygon points="1711,181 1719,171 1725,171 1717,181" fill="#182336"/>
+      <polygon points="1724,181 1732,171 1738,171 1730,181" fill="#182336"/>
+    </g>
+    <rect x="1701" y="171" width="38" height="10" rx="2" fill="none" stroke="#0f1c33" stroke-width="2"/>
+    <circle cx="1707" cy="158" r="1.8" fill="#0f1c33"/>
+    <circle cx="1733" cy="158" r="1.8" fill="#0f1c33"/>
+  </g>
+
+  <!-- ==================== 5. CONTROL KIOSK (x=170..260, y=90..190) ==================== -->
+  <g id="d_kiosk" transform="translate(1270,0)" stroke="#0f1c33" stroke-linejoin="round">
+    <!-- Small side antenna stub (stays at y=90) -->
+    <line x1="184" y1="92" x2="184" y2="104" stroke="#0f1c33" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="184" cy="92" r="2.5" fill="#5fd8ff" stroke-width="1.5"/>
+    <!-- Main lower cabinet body -->
+    <rect x="176" y="128" width="76" height="44" fill="url(#d_metal_v)" stroke-width="4.5"/>
+    <!-- Recessed vent & access door -->
+    <rect x="184" y="138" width="36" height="24" rx="2" fill="#22324d" stroke-width="2.5"/>
+    <line x1="189" y1="145" x2="215" y2="145" stroke="#536580" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="189" y1="150" x2="215" y2="150" stroke="#536580" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="189" y1="155" x2="215" y2="155" stroke="#536580" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Control buttons on cabinet -->
+    <rect x="228" y="138" width="16" height="24" rx="2" fill="#3b4a63" stroke-width="2"/>
+    <circle cx="236" cy="144" r="2.5" fill="#5fd8ff" stroke-width="1.2"/>
+    <circle cx="236" cy="151" r="2.5" fill="#e5a932" stroke-width="1.2"/>
+    <circle cx="236" cy="158" r="2.5" fill="#ff5a4e" stroke-width="1.2"/>
+    <!-- Pedestal base on deck (y=190) -->
+    <polygon points="172,167 258,167 258,188 172,188" fill="url(#d_metal_dark_v)" stroke-width="4.5"/>
+    <g clip-path="url(#d_clip_haz_kiosk)">
+      <rect x="180" y="172" width="48" height="10" fill="#e5a932"/>
+      <polygon points="176,182 184,172 191,172 183,182" fill="#182336"/>
+      <polygon points="190,182 198,172 205,172 197,182" fill="#182336"/>
+      <polygon points="204,182 212,172 219,172 211,182" fill="#182336"/>
+      <polygon points="218,182 226,172 233,172 225,182" fill="#182336"/>
+    </g>
+    <rect x="180" y="172" width="48" height="10" rx="2" fill="none" stroke="#0f1c33" stroke-width="2"/>
+    <circle cx="242" cy="177" r="2.5" fill="#aebccd" stroke-width="1.5"/>
+    <!-- Upper angled console head -->
+    <polygon points="176,94 204,94 257,120 257,132 176,132" fill="url(#d_metal_v)" stroke-width="4.5"/>
+    <!-- Angled lit screen bezel & glow -->
+    <polygon points="198,98 248,122 242,129 192,105" fill="#5fd8ff" filter="url(#d_blur_sm)" stroke="none"/>
+    <polygon points="197,97 249,122 242,130 190,105" fill="url(#d_screen_bg)" stroke="#0f1c33" stroke-width="3"/>
+    <!-- Screen telemetry graphic (no text) -->
+    <polyline points="201,105 210,106 216,113 224,111 232,120 241,122" fill="none" stroke="#c8f6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Side rivets -->
+    <circle cx="183" cy="116" r="2" fill="#6f7f95" stroke-width="1.2"/>
+    <circle cx="183" cy="124" r="2" fill="#6f7f95" stroke-width="1.2"/>
+  </g>
+
+  <!-- ==================== 6. HOSE REEL (x=290..370) & DECK HOSE TO REAR CRADLE ==================== -->
+  <g id="d_hose_system">
+    <!-- Flexible fuel/power hose running along deck (y=190) to rear cradle (x=470) -->
+    <path d="M 342 172 C 352 183, 360 183, 376 183 L 456 183 C 464 183, 468 176, 474 176" fill="none" stroke="#0f1c33" stroke-width="14" stroke-linecap="round"/>
+    <path d="M 342 172 C 352 183, 360 183, 376 183 L 456 183 C 464 183, 468 176, 474 176" fill="none" stroke="#22324d" stroke-width="8" stroke-linecap="round"/>
+    <path d="M 344 170 C 353 180, 361 180, 376 180 L 456 180 C 463 180, 467 173.5, 473 173.5" fill="none" stroke="#536580" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Deck Hose Anchoring Clamps -->
+    <g stroke="#0f1c33" stroke-linejoin="round">
+      <rect x="392" y="175" width="14" height="14" rx="2" fill="#aebccd" stroke-width="2.5"/>
+      <circle cx="399" cy="182" r="1.8" fill="#0f1c33" stroke="none"/>
+      <rect x="434" y="175" width="14" height="14" rx="2" fill="#aebccd" stroke-width="2.5"/>
+      <circle cx="441" cy="182" r="1.8" fill="#0f1c33" stroke="none"/>
+    </g>
+
+    <!-- Hose Reel Drum & Coils (x=290..370) -->
+    <g stroke="#0f1c33" stroke-linejoin="round">
+      <!-- Rear drum flange -->
+      <circle cx="330" cy="147" r="28" fill="#22324d" stroke-width="4.5"/>
+      <circle cx="330" cy="147" r="23" fill="#3b4a63" stroke-width="2"/>
+      <!-- Coiled hose rings -->
+      <circle cx="330" cy="147" r="21" fill="none" stroke="#0f1c33" stroke-width="7"/>
+      <circle cx="330" cy="147" r="21" fill="none" stroke="#22324d" stroke-width="4"/>
+      <path d="M 313 135 A 21 21 0 0 1 347 135" fill="none" stroke="#6f7f95" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="330" cy="147" r="14.5" fill="none" stroke="#0f1c33" stroke-width="6.5"/>
+      <circle cx="330" cy="147" r="14.5" fill="none" stroke="#2b3d5c" stroke-width="3.5"/>
+      <path d="M 318 138 A 14.5 14.5 0 0 1 342 138" fill="none" stroke="#7c8da3" stroke-width="1.5" stroke-linecap="round"/>
+      <!-- A-frame Support Stand resting on deck (y=190) -->
+      <polygon points="292,188 304,188 323,144 313,144" fill="url(#d_metal_v)" stroke-width="4"/>
+      <polygon points="368,188 356,188 337,144 347,144" fill="url(#d_metal_v)" stroke-width="4"/>
+      <rect x="290" y="182" width="24" height="6" rx="1.5" fill="#3b4a63" stroke-width="3"/>
+      <rect x="346" y="182" width="24" height="6" rx="1.5" fill="#3b4a63" stroke-width="3"/>
+      <!-- Center Reel Hub -->
+      <circle cx="330" cy="147" r="10.5" fill="url(#d_metal_v)" stroke-width="3.5"/>
+      <circle cx="330" cy="147" r="4" fill="#5fd8ff" stroke-width="1.5"/>
+      <circle cx="324" cy="147" r="1.3" fill="#0f1c33" stroke="none"/>
+      <circle cx="336" cy="147" r="1.3" fill="#0f1c33" stroke="none"/>
+    </g>
+  </g>
+
+  <!-- ==================== 7. TWO HYDRAULIC CRADLES (top y=80, nothing higher than y=74) ==================== -->
+  <!-- REAR CRADLE (x=470..650) -->
+  <g id="d_cradle_rear" stroke="#0f1c33" stroke-linejoin="round">
+    <!-- Hydraulic Piston Rods & Sleeves -->
+    <rect x="498" y="100" width="20" height="38" fill="url(#d_piston_h)" stroke-width="4"/>
+    <rect x="602" y="100" width="20" height="38" fill="url(#d_piston_h)" stroke-width="4"/>
+    <rect x="544" y="100" width="32" height="40" fill="url(#d_cyl_h)" stroke-width="4"/>
+    <!-- Piston Collars -->
+    <rect x="493" y="126" width="30" height="12" rx="2" fill="url(#d_metal_dark_v)" stroke-width="3"/>
+    <rect x="597" y="126" width="30" height="12" rx="2" fill="url(#d_metal_dark_v)" stroke-width="3"/>
+    <!-- Wide Pedestal Base on Deck (y=190) -->
+    <polygon points="472,188 472,168 492,136 628,136 648,168 648,188" fill="url(#d_metal_v)" stroke-width="5"/>
+    <!-- Side gusset bevels -->
+    <polygon points="474,186 474,169 494,138 504,138 492,186" fill="#6f7f95" stroke="none"/>
+    <polygon points="646,186 646,169 626,138 616,138 628,186" fill="#6f7f95" stroke="none"/>
+    <!-- Center dark housing block -->
+    <rect x="506" y="136" width="108" height="46" rx="3" fill="url(#d_metal_dark_v)" stroke-width="3.5"/>
+    <!-- Cyan status light -->
+    <rect x="536" y="142" width="48" height="9" rx="4" fill="#5fd8ff" filter="url(#d_blur_sm)" stroke="none"/>
+    <rect x="538" y="143" width="44" height="7" rx="3" fill="#5fd8ff" stroke-width="2"/>
+    <rect x="542" y="145" width="36" height="3" rx="1.5" fill="#c8f6ff" stroke="none"/>
+    <!-- Small hazard stripe -->
+    <g clip-path="url(#d_clip_haz_cradle_l)">
+      <rect x="526" y="156" width="68" height="14" fill="#e5a932"/>
+      <polygon points="522,170 530,156 538,156 530,170" fill="#182336"/>
+      <polygon points="536,170 544,156 552,156 544,170" fill="#182336"/>
+      <polygon points="550,170 558,156 566,156 558,170" fill="#182336"/>
+      <polygon points="564,170 572,156 580,156 572,170" fill="#182336"/>
+      <polygon points="578,170 586,156 594,156 586,170" fill="#182336"/>
+    </g>
+    <rect x="526" y="156" width="68" height="14" rx="2" fill="none" stroke="#0f1c33" stroke-width="2.5"/>
+    <!-- Base flange bolts -->
+    <circle cx="486" cy="178" r="2.5" fill="#aebccd" stroke-width="1.5"/>
+    <circle cx="634" cy="178" r="2.5" fill="#aebccd" stroke-width="1.5"/>
+    <!-- Hose Coupling Socket on left side of rear cradle -->
+    <rect x="468" y="168" width="14" height="16" rx="2" fill="#aebccd" stroke-width="3"/>
+    <rect x="478" y="172" width="6" height="8" rx="1" fill="#5fd8ff" stroke-width="1.5"/>
+
+    <!-- Upper Saddle Support Beam & Padded Dark Navy Saddle (top edge strictly at y=80) -->
+    <rect x="480" y="92" width="160" height="13" rx="2" fill="url(#d_metal_v)" stroke-width="4.5"/>
+    <circle cx="492" cy="98.5" r="2" fill="#0f1c33" stroke="none"/>
+    <circle cx="560" cy="98.5" r="2" fill="#0f1c33" stroke="none"/>
+    <circle cx="628" cy="98.5" r="2" fill="#0f1c33" stroke="none"/>
+    <!-- Padded dark navy saddle (y=80..94, outer stroke top strictly at y=80) -->
+    <rect x="476.5" y="82.5" width="167" height="11" rx="3" fill="url(#d_navy_v)" stroke="#0f1c33" stroke-width="5"/>
+    <rect x="481" y="84.5" width="158" height="3" rx="1" fill="#3c5378" stroke="none"/>
+    <line x1="518" y1="82" x2="518" y2="94" stroke="#0f1c33" stroke-width="2.5"/>
+    <line x1="602" y1="82" x2="602" y2="94" stroke="#0f1c33" stroke-width="2.5"/>
+  </g>
+
+  <!-- FRONT CRADLE (x=1090..1270) -->
+  <g id="d_cradle_front" stroke="#0f1c33" stroke-linejoin="round">
+    <!-- Hydraulic Piston Rods & Sleeves -->
+    <rect x="1118" y="100" width="20" height="38" fill="url(#d_piston_h)" stroke-width="4"/>
+    <rect x="1222" y="100" width="20" height="38" fill="url(#d_piston_h)" stroke-width="4"/>
+    <rect x="1164" y="100" width="32" height="40" fill="url(#d_cyl_h)" stroke-width="4"/>
+    <!-- Piston Collars -->
+    <rect x="1113" y="126" width="30" height="12" rx="2" fill="url(#d_metal_dark_v)" stroke-width="3"/>
+    <rect x="1217" y="126" width="30" height="12" rx="2" fill="url(#d_metal_dark_v)" stroke-width="3"/>
+    <!-- Wide Pedestal Base on Deck (y=190) -->
+    <polygon points="1092,188 1092,168 1112,136 1248,136 1268,168 1268,188" fill="url(#d_metal_v)" stroke-width="5"/>
+    <!-- Side gusset bevels -->
+    <polygon points="1094,186 1094,169 1114,138 1124,138 1112,186" fill="#6f7f95" stroke="none"/>
+    <polygon points="1266,186 1266,169 1246,138 1236,138 1248,186" fill="#6f7f95" stroke="none"/>
+    <!-- Center dark housing block -->
+    <rect x="1126" y="136" width="108" height="46" rx="3" fill="url(#d_metal_dark_v)" stroke-width="3.5"/>
+    <!-- Cyan status light -->
+    <rect x="1156" y="142" width="48" height="9" rx="4" fill="#5fd8ff" filter="url(#d_blur_sm)" stroke="none"/>
+    <rect x="1158" y="143" width="44" height="7" rx="3" fill="#5fd8ff" stroke-width="2"/>
+    <rect x="1162" y="145" width="36" height="3" rx="1.5" fill="#c8f6ff" stroke="none"/>
+    <!-- Small hazard stripe -->
+    <g clip-path="url(#d_clip_haz_cradle_r)">
+      <rect x="1146" y="156" width="68" height="14" fill="#e5a932"/>
+      <polygon points="1142,170 1150,156 1158,156 1150,170" fill="#182336"/>
+      <polygon points="1156,170 1164,156 1172,156 1164,170" fill="#182336"/>
+      <polygon points="1170,170 1178,156 1186,156 1178,170" fill="#182336"/>
+      <polygon points="1184,170 1192,156 1200,156 1192,170" fill="#182336"/>
+      <polygon points="1198,170 1206,156 1214,156 1206,170" fill="#182336"/>
+    </g>
+    <rect x="1146" y="156" width="68" height="14" rx="2" fill="none" stroke="#0f1c33" stroke-width="2.5"/>
+    <!-- Base flange bolts -->
+    <circle cx="1106" cy="178" r="2.5" fill="#aebccd" stroke-width="1.5"/>
+    <circle cx="1254" cy="178" r="2.5" fill="#aebccd" stroke-width="1.5"/>
+
+    <!-- Upper Saddle Support Beam & Padded Dark Navy Saddle (top edge strictly at y=80) -->
+    <rect x="1100" y="92" width="160" height="13" rx="2" fill="url(#d_metal_v)" stroke-width="4.5"/>
+    <circle cx="1112" cy="98.5" r="2" fill="#0f1c33" stroke="none"/>
+    <circle cx="1180" cy="98.5" r="2" fill="#0f1c33" stroke="none"/>
+    <circle cx="1248" cy="98.5" r="2" fill="#0f1c33" stroke="none"/>
+    <!-- Padded dark navy saddle (y=80..94, outer stroke top strictly at y=80) -->
+    <rect x="1096.5" y="82.5" width="167" height="11" rx="3" fill="url(#d_navy_v)" stroke="#0f1c33" stroke-width="5"/>
+    <rect x="1101" y="84.5" width="158" height="3" rx="1" fill="#3c5378" stroke="none"/>
+    <line x1="1138" y1="82" x2="1138" y2="94" stroke="#0f1c33" stroke-width="2.5"/>
+    <line x1="1222" y1="82" x2="1222" y2="94" stroke="#0f1c33" stroke-width="2.5"/>
+  </g>
+
+  <!-- ==================== 8. BOARDING STAIRS (center x=880, width=190, 3 treads y=112..190, <=y=108) ==================== -->
+  <g id="d_stairs" stroke="#0f1c33" stroke-linejoin="round">
+    <!-- Side structural support cheeks -->
+    <polygon points="804,114 786,190 974,190 956,114" fill="#3b4a63" stroke-width="4.5"/>
+
+    <!-- Tread 3 (bottom tread: y=164..190, width=190) -->
+    <rect x="787" y="164" width="186" height="25" rx="2" fill="url(#d_metal_dark_v)" stroke-width="4.5"/>
+    <rect x="787" y="164" width="186" height="7" fill="#d5e0ed" stroke-width="2.5"/>
+    <rect x="802" y="170" width="156" height="6" rx="2.5" fill="#5fd8ff" filter="url(#d_blur_sm)" stroke="none"/>
+    <rect x="804" y="171" width="152" height="4.5" rx="2" fill="#5fd8ff" stroke-width="1.5"/>
+    <rect x="807" y="172" width="146" height="2.2" rx="1" fill="#c8f6ff" stroke="none"/>
+    <circle cx="795" cy="180" r="2" fill="#aebccd" stroke-width="1"/>
+    <circle cx="965" cy="180" r="2" fill="#aebccd" stroke-width="1"/>
+
+    <!-- Tread 2 (middle tread: y=138..164, width=170) -->
+    <rect x="797" y="138" width="166" height="26" rx="2" fill="url(#d_metal_dark_v)" stroke-width="4.5"/>
+    <rect x="797" y="138" width="166" height="7" fill="#d5e0ed" stroke-width="2.5"/>
+    <rect x="812" y="144" width="136" height="6" rx="2.5" fill="#5fd8ff" filter="url(#d_blur_sm)" stroke="none"/>
+    <rect x="814" y="145" width="132" height="4.5" rx="2" fill="#5fd8ff" stroke-width="1.5"/>
+    <rect x="817" y="146" width="126" height="2.2" rx="1" fill="#c8f6ff" stroke="none"/>
+    <circle cx="805" cy="154" r="2" fill="#aebccd" stroke-width="1"/>
+    <circle cx="955" cy="154" r="2" fill="#aebccd" stroke-width="1"/>
+
+    <!-- Tread 1 (top tread: top surface strictly at y=112, nothing above y=108) -->
+    <rect x="807" y="114.5" width="146" height="23.5" rx="2" fill="url(#d_metal_dark_v)" stroke-width="5"/>
+    <rect x="807" y="114.5" width="146" height="6.5" fill="#e8eef6" stroke-width="2.5"/>
+    <rect x="822" y="119.5" width="116" height="6" rx="2.5" fill="#5fd8ff" filter="url(#d_blur_sm)" stroke="none"/>
+    <rect x="824" y="120.5" width="112" height="4.5" rx="2" fill="#5fd8ff" stroke-width="1.5"/>
+    <rect x="827" y="121.5" width="106" height="2.2" rx="1" fill="#c8f6ff" stroke="none"/>
+    <circle cx="815" cy="129" r="2" fill="#aebccd" stroke-width="1"/>
+    <circle cx="945" cy="129" r="2" fill="#aebccd" stroke-width="1"/>
+  </g>
+</svg>

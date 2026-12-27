@@ -22,6 +22,14 @@ namespace Invasion.Core
         public List<GearLevel> gear = new List<GearLevel>();     // bậc giáp/súng/đá đã nâng (MEC-08)
         public string gunSpecial;                                // id vật phẩm đặc biệt trong ô của súng, rỗng = ô trống
         public string armorSpecial;                              // như trên, ô của giáp
+        public List<MapExplored> maps = new List<MapExplored>(); // phần bản đồ đã khám phá của từng khu (UI-MAP-01)
+    }
+
+    [Serializable]
+    public class MapExplored
+    {
+        public string zone;
+        public string cells; // base64, mỗi ô một bit
     }
 
     [Serializable]

@@ -459,6 +459,7 @@ namespace Invasion.EditorTools
                    + Row("Space", "Lướt nhanh (dash) – bất tử khi đang lướt")
                    + Row("E", "Tương tác: mở rương, nhặt đồ, điểm oxy, cửa")
                    + Row("Tab", "Hành trang, kỹ năng, mục tiêu")
+                   + Row("M", "Bản đồ khu hiện tại")
                    + Row("Esc", "Tạm dừng");
         }
 

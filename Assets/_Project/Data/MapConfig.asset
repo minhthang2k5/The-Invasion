@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f43a4ec367192d44b9a0881c0ba3d4d9, type: 3}
+  m_Name: MapConfig
+  m_EditorClassIdentifier: Assembly-CSharp::Invasion.Data.MapConfig
+  sceneName: Base1
+  zones:
+  - id: b1_khu1
+    title: KHU 1
+    subtitle: "\u1ED0ng d\u1EABn \u0111\u1ED5 n\xE1t"
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 76
+      height: 27
+    heightScale: 1
+    picture: {fileID: 21300000, guid: edbdf3da228790c46a9f364feebb2137, type: 3}
+  - id: b1_khu2
+    title: KHU 2
+    subtitle: "Khoang sinh v\u1EADt bi\u1EBFn d\u1ECB"
+    area:
+      serializedVersion: 2
+      x: 100
+      y: -30.5
+      width: 98
+      height: 55
+    heightScale: 1
+    picture: {fileID: 21300000, guid: 03e22b1dd90d336489b37f6962b437be, type: 3}
+  - id: b1_khu3
+    title: KHU 3
+    subtitle: "H\xE0o s\xE2u d\u01B0\u1EDBi l\xE2u \u0111\xE0i"
+    area:
+      serializedVersion: 2
+      x: 86
+      y: -152.5
+      width: 170
+      height: 112
+    heightScale: 1
+    picture: {fileID: 21300000, guid: 334089ed5b9758044882aad97435b980, type: 3}
+  - id: b1_khu4
+    title: KHU 4
+    subtitle: "B\xEAn trong l\xE2u \u0111\xE0i ng\u01B0\u1EDDi c\xE1"
+    area:
+      serializedVersion: 2
+      x: 296
+      y: -147
+      width: 125
+      height: 10
+    heightScale: 2
+    picture: {fileID: 21300000, guid: f1d57b6de6d207c4cb6d751457f3d33f, type: 3}
+  - id: b1_dai_sanh
+    title: "\u0110\u1EA0I S\u1EA2NH"
+    subtitle: "Ngai c\u1EE7a Vua ng\u01B0\u1EDDi c\xE1"
+    area:
+      serializedVersion: 2
+      x: 459
+      y: -147
+      width: 42
+      height: 10
+    heightScale: 1
+    picture: {fileID: 21300000, guid: be1b980f23fcec54d8556a5608d80069, type: 3}
+  revealRadius: 7
+  wallDepth: 1.5
+  cellSize: 1

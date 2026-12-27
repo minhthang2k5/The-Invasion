@@ -1,0 +1,54 @@
+{
+ "zones": [
+  {
+   "id": "b1_khu1",
+   "title": "KHU 1",
+   "subtitle": "Ống dẫn đổ nát",
+   "x": 0,
+   "y": 0,
+   "width": 76,
+   "height": 27,
+   "heightScale": 1
+  },
+  {
+   "id": "b1_khu2",
+   "title": "KHU 2",
+   "subtitle": "Khoang sinh vật biến dị",
+   "x": 100,
+   "y": -30.5,
+   "width": 98,
+   "height": 55,
+   "heightScale": 1
+  },
+  {
+   "id": "b1_khu3",
+   "title": "KHU 3",
+   "subtitle": "Hào sâu dưới lâu đài",
+   "x": 86,
+   "y": -152.5,
+   "width": 170,
+   "height": 112,
+   "heightScale": 1
+  },
+  {
+   "id": "b1_khu4",
+   "title": "KHU 4",
+   "subtitle": "Bên trong lâu đài người cá",
+   "x": 296,
+   "y": -147,
+   "width": 125,
+   "height": 10,
+   "heightScale": 2
+  },
+  {
+   "id": "b1_dai_sanh",
+   "title": "ĐẠI SẢNH",
+   "subtitle": "Ngai của Vua người cá",
+   "x": 459,
+   "y": -147,
+   "width": 42,
+   "height": 10,
+   "heightScale": 1
+  }
+ ]
+}

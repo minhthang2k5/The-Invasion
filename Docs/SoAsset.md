@@ -43,6 +43,7 @@
 | Icon súng tia theo bậc ở máy nâng cấp (1/2/3 tia, màu đèn từng bậc) và đạn + tia nổ + chớp đầu nòng đổi màu theo bậc (bậc 2 xanh ngọc, bậc 3 tím) | `Assets/_Project/Art/UI/Station/gun_icon_t1..t3.png`, `Art/Combat/bullet_t2/t3.png`, `impact_t2/t3.png`, `Art/Weapons/muzzle_flash_t2/t3.png` | Script `Docs/ArtPreview/gen_gear_looks.py` (đạn = đổi sắc `bullet_basic`/`impact_basic`), Python + Pillow, do AI Claude viết | 2026-12-18 |
 | Mũ trong đồng hồ máu HUD theo giáp: giáp thiên oxy (trắng–xanh ngọc), giáp thiên dash (cam) | `Assets/_Project/Art/UI/hud_helmet_armor_oxygen.png`, `hud_helmet_armor_dash.png` | Script `Docs/ArtPreview/gen_gear_looks.py` (vẽ như `hud_helmet` của `gen_hud.py`, đổi bảng màu), Python + Pillow, do AI Claude viết | 2026-12-18 |
 | Hiệu ứng nước động khi bơi: dải nước, gợn sóng, bọt khí | `Assets/_Project/Art/VFX/SwimWake/` | Script `Docs/ArtPreview/gen_swim_wake.py`, Python + Pillow, do AI Claude viết | 2026-12-18 |
+| Bản đồ 5 khu (phím M), icon trạm, oxy, mũi tên nhân vật | `Assets/_Project/Art/UI/Map/` | Vẽ bằng `Docs/ArtPreview/gen_maps.py` từ tường va chạm của Base1, do AI Claude viết | 2026-12-27 |
 
 ## Thêm súng / dao mới (không vẽ lại giáp)
 1. Vẽ 1 ảnh PNG vũ khí nằm ngang, quay sang phải, cùng tỉ lệ (PPU 180), chép vào `Assets/_Project/Art/Weapons/`.

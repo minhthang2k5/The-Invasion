@@ -5,12 +5,12 @@ namespace Invasion.Player
 {
     /// <summary>
     /// Đọc input người chơi (GDD 9.3). Tạo InputAction trong code để không phụ thuộc file .inputactions.
-    /// WASD/mũi tên bơi · chuột ngắm · chuột trái bắn · chuột phải dao · R nạp đạn · Q kỹ năng súng · Space dash · E tương tác · Tab hành trang.
+    /// WASD/mũi tên bơi · chuột ngắm · chuột trái bắn · chuột phải dao · R nạp đạn · Q kỹ năng súng · Space dash · E tương tác · Tab hành trang · M bản đồ.
     /// </summary>
     [DefaultExecutionOrder(-100)]
     public class PlayerInputReader : MonoBehaviour
     {
-        private InputAction move, dash, fire, melee, reload, skill, interact, inventory;
+        private InputAction move, dash, fire, melee, reload, skill, interact, inventory, map;
         private Camera cam;
 
         /// <summary>Hướng bơi, độ dài tối đa 1.</summary>
@@ -28,6 +28,7 @@ namespace Invasion.Player
         public bool SkillPressed => skill.WasPressedThisFrame();
         public bool InteractPressed => interact.WasPressedThisFrame();
         public bool InventoryPressed => inventory.WasPressedThisFrame();
+        public bool MapPressed => map.WasPressedThisFrame();
 
         private void Awake()
         {
@@ -46,21 +47,22 @@ namespace Invasion.Player
             skill = new InputAction("Skill", InputActionType.Button, "<Keyboard>/q");
             interact = new InputAction("Interact", InputActionType.Button, "<Keyboard>/e");
             inventory = new InputAction("Inventory", InputActionType.Button, "<Keyboard>/tab");
+            map = new InputAction("Map", InputActionType.Button, "<Keyboard>/m");
         }
 
         private void OnEnable()
         {
-            move.Enable(); dash.Enable(); fire.Enable(); melee.Enable(); reload.Enable(); skill.Enable(); interact.Enable(); inventory.Enable();
+            move.Enable(); dash.Enable(); fire.Enable(); melee.Enable(); reload.Enable(); skill.Enable(); interact.Enable(); inventory.Enable(); map.Enable();
         }
 
         private void OnDisable()
         {
-            move.Disable(); dash.Disable(); fire.Disable(); melee.Disable(); reload.Disable(); skill.Disable(); interact.Disable(); inventory.Disable();
+            move.Disable(); dash.Disable(); fire.Disable(); melee.Disable(); reload.Disable(); skill.Disable(); interact.Disable(); inventory.Disable(); map.Disable();
         }
 
         private void OnDestroy()
         {
-            move.Dispose(); dash.Dispose(); fire.Dispose(); melee.Dispose(); reload.Dispose(); skill.Dispose(); interact.Dispose(); inventory.Dispose();
+            move.Dispose(); dash.Dispose(); fire.Dispose(); melee.Dispose(); reload.Dispose(); skill.Dispose(); interact.Dispose(); inventory.Dispose(); map.Dispose();
         }
 
         private void Update()

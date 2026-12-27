@@ -14,6 +14,9 @@ namespace Invasion.Data
     /// <summary>Dòng chỉ số đá đột biến nâng (MEC-07): xanh dương = oxy, xanh lá = bứt tốc, đỏ = sát thương súng, vàng = tốc bắn.</summary>
     public enum GemStat { Oxygen, Dash, Damage, FireRate }
 
+    /// <summary>Hai ô trang bị vật phẩm đặc biệt: một của súng, một của giáp (dùng chung cho mọi bộ giáp).</summary>
+    public enum GearSlot { Gun, Armor }
+
     /// <summary>
     /// MEC-08 / UI-BASE-01: toàn bộ nâng cấp trang bị ở máy nâng cấp trong trạm.
     /// Giáp: 3 loại, mỗi loại vài bậc; bậc 1 = mở khóa. Súng: bậc 1/2/3 = 1/2/3 tia. Đá: 4 dòng chỉ số, nâng bằng đá cùng màu.
@@ -100,6 +103,40 @@ namespace Invasion.Data
             public string Effect(int level) => string.Format(effectFormat, perLevel * level);
         }
 
+        /// <summary>Vật phẩm đặc biệt: gắn vào ô trang bị thì có tác dụng, tháo ra trả về túi. Mỗi ô chỉ gắn một món.</summary>
+        [Serializable]
+        public class Special
+        {
+            public ItemConfig item;
+            public GearSlot slot;
+            [Tooltip("Chỗ rơi, hiện cho người chơi khi chưa có. Vd \"Cua cam\".")]
+            public string source;
+            [Tooltip("+ tỉ lệ sát thương súng (0.2 = +20%).")]
+            public float damage;
+            [Tooltip("+ tỉ lệ tốc độ bắn.")]
+            public float fireRate;
+            [Tooltip("+ oxy tối đa.")]
+            public float oxygen;
+            [Tooltip("+ máu tối đa.")]
+            public float health;
+            [Tooltip("− tỉ lệ thời gian hồi dash (0.15 = −15%).")]
+            public float dash;
+            [Tooltip("+ tỉ lệ tốc bơi.")]
+            public float speed;
+
+            public string Effect()
+            {
+                var parts = new System.Collections.Generic.List<string>();
+                if (damage > 0f) parts.Add($"+{damage:0%} sát thương");
+                if (fireRate > 0f) parts.Add($"+{fireRate:0%} tốc độ bắn");
+                if (oxygen > 0f) parts.Add($"+{oxygen:0} oxy tối đa");
+                if (health > 0f) parts.Add($"+{health:0} máu tối đa");
+                if (dash > 0f) parts.Add($"−{dash:0%} hồi dash");
+                if (speed > 0f) parts.Add($"+{speed:0%} tốc bơi");
+                return string.Join(" · ", parts);
+            }
+        }
+
         [Header("Giáp (MEC-08)")]
         public Armor[] armors = new Armor[0];
         [Tooltip("Id giáp mặc lúc bắt đầu (bậc 1 miễn phí).")]
@@ -113,6 +150,9 @@ namespace Invasion.Data
 
         [Header("Đá đột biến (MEC-07)")]
         public Gem[] gems = new Gem[0];
+
+        [Header("Vật phẩm đặc biệt (ô trang bị)")]
+        public Special[] specials = new Special[0];
 
         [Header("Giới hạn")]
         [Tooltip("Thời gian hồi dash không xuống dưới tỉ lệ này dù cộng kỹ năng + giáp + đá.")]
@@ -129,6 +169,13 @@ namespace Invasion.Data
         public Gem GetGem(GemStat stat)
         {
             foreach (var g in gems) if (g != null && g.stat == stat) return g;
+            return null;
+        }
+
+        public Special GetSpecial(string itemId)
+        {
+            if (string.IsNullOrEmpty(itemId)) return null;
+            foreach (var s in specials) if (s != null && s.item != null && s.item.id == itemId) return s;
             return null;
         }
 

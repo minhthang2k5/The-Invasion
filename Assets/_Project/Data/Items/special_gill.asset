@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b80b50380e46054ca2f66fc3a4c1bac, type: 3}
+  m_Name: special_gill
+  m_EditorClassIdentifier: Assembly-CSharp::Invasion.Data.ItemConfig
+  id: special_gill
+  displayName: "Mang nh\xE2n t\u1EA1o"
+  kind: 5
+  icon: {fileID: 21300000, guid: 2e3cc62ae7599fc4a92f2d4c7af444f4, type: 3}
+  accentColor: {r: 0.3, g: 0.75, b: 1, a: 1}
+  maxStack: 10
+  description: "M\xE0ng l\u1ECDc nu\xF4i t\u1EEB mang c\xE1 \u0111\u1ECF, t\u1EF1 l\u1EA5y th\xEAm oxy t\u1EEB n\u01B0\u1EDBc bi\u1EC3n. G\u1EAFn \u1EDF m\xE1y gi\xE1p trong tr\u1EA1m."

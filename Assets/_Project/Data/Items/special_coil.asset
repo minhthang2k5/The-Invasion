@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b80b50380e46054ca2f66fc3a4c1bac, type: 3}
+  m_Name: special_coil
+  m_EditorClassIdentifier: Assembly-CSharp::Invasion.Data.ItemConfig
+  id: special_coil
+  displayName: "Cu\u1ED9n \u0111i\u1EC7n s\u1EE9a"
+  kind: 5
+  icon: {fileID: 21300000, guid: 0367791d0434a714d9988e900aea94aa, type: 3}
+  accentColor: {r: 1, g: 0.85, b: 0.3, a: 1}
+  maxStack: 10
+  description: "Cu\u1ED9n d\xE2y c\xF2n gi\u1EEF \u0111i\u1EC7n c\u1EE7a s\u1EE9a t\xEDm. L\u1EAFp v\xE0o c\u01A1 c\u1EA5u n\u1EA1p th\xEC s\xFAng b\u1EAFn nhanh h\u01A1n. G\u1EAFn \u1EDF m\xE1y s\xFAng trong tr\u1EA1m."

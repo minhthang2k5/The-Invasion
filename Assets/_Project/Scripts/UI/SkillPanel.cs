@@ -10,7 +10,7 @@ namespace Invasion.UI
 {
     /// <summary>
     /// MEC-08 / UI-BASE-01 (GDD 9.2): trang "Kỹ năng" trong màn hành trang (Tab).
-    /// Xem được ở mọi nơi; chỉ nâng được khi ở bên trong trạm (StationInterior). Máy nâng cấp trong trạm dùng lại panel này. Bấm nâng khi chưa đủ điều kiện → toast lý do,
+    /// Xem được ở mọi nơi; chỉ nâng được khi ở bên trong trạm (StationInterior). Bấm nâng khi chưa đủ điều kiện → toast lý do,
     /// không tiêu điểm (PlayerProgression.TryUpgrade).
     /// </summary>
     public class SkillPanel : MonoBehaviour

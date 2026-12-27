@@ -15,6 +15,9 @@ namespace Invasion.Player
         public bool hasGem;
         public GemStat gem;
         public int gemLevel;
+        public bool hasSpecial;           // true = thay món trong ô specialSlot bằng special (null = tháo ra)
+        public GearSlot specialSlot;
+        public EquipmentConfig.Special special;
     }
 
     /// <summary>Một dòng tổng chỉ số: giá trị đang có, giá trị xem trước, độ dài thanh và phần góp của từng nguồn.</summary>
@@ -31,7 +34,7 @@ namespace Invasion.Player
     }
 
     /// <summary>
-    /// MEC-08: tổng chỉ số nhân vật = gốc (PlayerConfig/OxygenConfig/WeaponConfig) + kỹ năng XP + giáp + đá, tính đúng như lúc áp vào
+    /// MEC-08: tổng chỉ số nhân vật = gốc (PlayerConfig/OxygenConfig/WeaponConfig) + kỹ năng XP + giáp + đá + vật phẩm đặc biệt, tính đúng như lúc áp vào
     /// PlayerMovement/PlayerOxygen/PlayerHealth/PlayerCombat. Thanh đo theo mức tốt nhất có thể đạt (kỹ năng tối đa, giáp tốt nhất, đá đầy).
     /// Dùng chung cho tab Nhân vật (Hành trang) và cột chỉ số ở máy nâng cấp.
     /// </summary>
@@ -44,6 +47,32 @@ namespace Invasion.Player
             public float armorHp, armorOxy, armorDash, armorSpeed;
             public float gemOxy, gemDash, gemDamage, gemFire;
             public EquipmentConfig.GunTier gun;
+            public Bonus gunItem, armorItem;    // vật phẩm đặc biệt trong ô của súng / giáp
+
+            public float Hp => armorHp + gunItem.hp + armorItem.hp;
+            public float Oxy => armorOxy + gemOxy + gunItem.oxy + armorItem.oxy;
+            public float ItemDash => gunItem.dash + armorItem.dash;
+            public float Dash => armorDash * (1f - gemDash) * (1f - ItemDash);
+            public float ItemSpeed => gunItem.speed + armorItem.speed;
+            public float Speed => armorSpeed * (1f + ItemSpeed);
+            public float ItemDamage => gunItem.damage + armorItem.damage;
+            public float ItemFire => gunItem.fire + armorItem.fire;
+        }
+
+        private struct Bonus
+        {
+            public float hp, oxy, dash, speed, damage, fire;
+
+            public static Bonus Of(EquipmentConfig.Special s) => s == null ? default : new Bonus
+            {
+                hp = s.health, oxy = s.oxygen, dash = s.dash, speed = s.speed, damage = s.damage, fire = s.fireRate,
+            };
+
+            public static Bonus Max(Bonus a, Bonus b) => new Bonus
+            {
+                hp = Mathf.Max(a.hp, b.hp), oxy = Mathf.Max(a.oxy, b.oxy), dash = Mathf.Max(a.dash, b.dash),
+                speed = Mathf.Max(a.speed, b.speed), damage = Mathf.Max(a.damage, b.damage), fire = Mathf.Max(a.fire, b.fire),
+            };
         }
 
         public static List<CharacterStat> Compute(PlayerEquipment equipment, GearPreview? preview)
@@ -65,17 +94,17 @@ namespace Invasion.Player
             if (health != null)
             {
                 float baseHp = health.Max - health.BonusMaxHealth;
-                Add("Máu tối đa", baseHp + now.armorHp, baseHp + then.armorHp, baseHp + best.armorHp, "{0:0}",
-                    Parts(("gốc", baseHp, "{0:0}"), ("giáp", now.armorHp, "+{0:0}")));
+                Add("Máu tối đa", baseHp + now.Hp, baseHp + then.Hp, baseHp + best.Hp, "{0:0}",
+                    Parts(("gốc", baseHp, "{0:0}"), ("giáp", now.armorHp, "+{0:0}"), ("vật phẩm", now.Hp - now.armorHp, "+{0:0}")));
             }
 
             // ---------- oxy tối đa
             if (oxygen != null)
             {
                 float baseOxy = oxygen.Config.baseMaxOxygen + oxygen.BonusMaxOxygen;
-                Add("Oxy tối đa", baseOxy + now.armorOxy + now.gemOxy, baseOxy + then.armorOxy + then.gemOxy,
-                    baseOxy + best.armorOxy + best.gemOxy, "{0:0}",
-                    Parts(("gốc", baseOxy, "{0:0}"), ("giáp", now.armorOxy, "+{0:0}"), ("đá", now.gemOxy, "+{0:0}")));
+                Add("Oxy tối đa", baseOxy + now.Oxy, baseOxy + then.Oxy, baseOxy + best.Oxy, "{0:0}",
+                    Parts(("gốc", baseOxy, "{0:0}"), ("giáp", now.armorOxy, "+{0:0}"), ("đá", now.gemOxy, "+{0:0}"),
+                        ("vật phẩm", now.Oxy - now.armorOxy - now.gemOxy, "+{0:0}")));
             }
 
             // ---------- hồi dash (giây, càng ngắn càng tốt) và tốc bơi
@@ -84,18 +113,19 @@ namespace Invasion.Player
                 float baseCd = movement.Config.dashCooldown;
                 float skill = movement.DashCooldownMultiplier;
                 float min = movement.MinDashCooldownMultiplier;
-                float Mult(Gear g) => Mathf.Max(min, skill * g.armorDash * (1f - g.gemDash));
-                float bestMult = Mathf.Max(min, BestSkillDash(progression) * best.armorDash * (1f - best.gemDash));
+                float Mult(Gear g) => Mathf.Max(min, skill * g.Dash);
+                float bestMult = Mathf.Max(min, BestSkillDash(progression) * best.Dash);
                 float Good(float m) => (1f - m) / Mathf.Max(0.0001f, 1f - bestMult);
-                string clamp = skill * now.armorDash * (1f - now.gemDash) < min ? " · đã chạm mức tối thiểu" : "";
+                string clamp = skill * now.Dash < min ? " · đã chạm mức tối thiểu" : "";
                 AddRaw("Hồi dash", baseCd * Mult(now), baseCd * Mult(then), Good(Mult(now)), Good(Mult(then)), "{0:0.00} giây",
                     Parts(("gốc", baseCd, "{0:0.##} giây"), ("kỹ năng", 1f - skill, "−{0:0%}"), ("giáp", 1f - now.armorDash, "−{0:0%}"),
-                        ("đá", now.gemDash, "−{0:0%}")) + clamp, lowerIsBetter: true);
+                        ("đá", now.gemDash, "−{0:0%}"), ("vật phẩm", now.ItemDash, "−{0:0%}")) + clamp, lowerIsBetter: true);
 
                 float skillSpeed = movement.SpeedMultiplier;
-                float bestSpeed = BestSkill(progression, SkillKind.SwimSpeed) * best.armorSpeed - 1f;
-                Add("Tốc bơi", skillSpeed * now.armorSpeed - 1f, skillSpeed * then.armorSpeed - 1f, bestSpeed, "+{0:0%}",
-                    Parts(("kỹ năng", skillSpeed - 1f, "+{0:0%}"), ("giáp", now.armorSpeed - 1f, "+{0:0%}")), "so với gốc");
+                float bestSpeed = BestSkill(progression, SkillKind.SwimSpeed) * best.Speed - 1f;
+                Add("Tốc bơi", skillSpeed * now.Speed - 1f, skillSpeed * then.Speed - 1f, bestSpeed, "+{0:0%}",
+                    Parts(("kỹ năng", skillSpeed - 1f, "+{0:0%}"), ("giáp", now.armorSpeed - 1f, "+{0:0%}"),
+                        ("vật phẩm", now.ItemSpeed, "+{0:0%}")), "so với gốc");
             }
 
             // ---------- súng
@@ -104,7 +134,7 @@ namespace Invasion.Player
                 float baseDmg = combat.Gun.damage;
                 float Beams(Gear g) => g.gun != null ? g.gun.beams : 1f;
                 float PerBeamFactor(Gear g) => g.gun != null && g.gun.beams > 1 ? g.gun.damagePerBeam : 1f;
-                float PerBeam(Gear g) => baseDmg * (1f + g.gemDamage) * PerBeamFactor(g);
+                float PerBeam(Gear g) => baseDmg * (1f + g.gemDamage + g.ItemDamage) * PerBeamFactor(g);
                 float Total(Gear g) => PerBeam(g) * Beams(g);
                 float bestPer = 0f, bestTotal = 0f;
                 foreach (var t in config.gunTiers)
@@ -115,16 +145,18 @@ namespace Invasion.Player
                     bestTotal = Mathf.Max(bestTotal, Total(g));
                 }
                 Add("ST mỗi tia", PerBeam(now), PerBeam(then), bestPer, "{0:0.#}",
-                    Parts(("gốc", baseDmg, "{0:0.#}"), ("nhiều tia", PerBeamFactor(now) - 1f, "{0:0%}"), ("đá đỏ", now.gemDamage, "+{0:0%}")));
+                    Parts(("gốc", baseDmg, "{0:0.#}"), ("nhiều tia", PerBeamFactor(now) - 1f, "{0:0%}"), ("đá đỏ", now.gemDamage, "+{0:0%}"),
+                        ("vật phẩm", now.ItemDamage, "+{0:0%}")));
                 Add("Tổng sát thương", Total(now), Total(then), bestTotal, "{0:0.#}",
                     $"{Beams(now):0} tia × {PerBeam(now):0.#} (khi mọi tia cùng trúng)");
 
                 float cd = combat.Gun.cooldown;
                 float minFire = config.minFireCooldownMultiplier;
-                float Rate(Gear g) => cd > 0f ? 1f / (cd * Mathf.Max(minFire, 1f / (1f + g.gemFire))) : 0f;
+                float Rate(Gear g) => cd > 0f ? 1f / (cd * Mathf.Max(minFire, 1f / (1f + g.gemFire + g.ItemFire))) : 0f;
                 if (cd > 0f)
                     Add("Tốc độ bắn", Rate(now), Rate(then), Rate(best), "{0:0.0} phát/giây",
-                        Parts(("gốc", 1f / cd, "{0:0.0} phát/giây"), ("đá vàng", now.gemFire, "+{0:0%}")));
+                        Parts(("gốc", 1f / cd, "{0:0.0} phát/giây"), ("đá vàng", now.gemFire, "+{0:0%}"),
+                            ("vật phẩm", now.ItemFire, "+{0:0%}")));
             }
 
             // ---------- sống được bao lâu khi hết oxy (từ đầy máu): mất frac × hệ số kỹ năng máu tối đa mỗi giây
@@ -157,6 +189,8 @@ namespace Invasion.Player
             g.gemDamage = GemTotal(config, GemStat.Damage, equipment.GemLevel(GemStat.Damage));
             g.gemFire = GemTotal(config, GemStat.FireRate, equipment.GemLevel(GemStat.FireRate));
             g.gun = config.GetGunTier(equipment.GunTier);
+            g.gunItem = Bonus.Of(equipment.EquippedSpecial(GearSlot.Gun));
+            g.armorItem = Bonus.Of(equipment.EquippedSpecial(GearSlot.Armor));
             return g;
         }
 
@@ -164,6 +198,11 @@ namespace Invasion.Player
         {
             if (p.armor != null) SetArmor(ref g, p.armor.Tier(Mathf.Max(1, p.armorTier)));
             if (p.gunTier > 0) g.gun = config.GetGunTier(p.gunTier);
+            if (p.hasSpecial)
+            {
+                if (p.specialSlot == GearSlot.Gun) g.gunItem = Bonus.Of(p.special);
+                else g.armorItem = Bonus.Of(p.special);
+            }
             if (p.hasGem)
             {
                 float v = GemTotal(config, p.gem, p.gemLevel);
@@ -192,6 +231,12 @@ namespace Invasion.Player
                     g.armorDash = Mathf.Min(g.armorDash, t.dashCooldownMultiplier);
                     g.armorSpeed = Mathf.Max(g.armorSpeed, t.speedMultiplier);
                 }
+            }
+            foreach (var s in config.specials)
+            {
+                if (s == null) continue;
+                if (s.slot == GearSlot.Gun) g.gunItem = Bonus.Max(g.gunItem, Bonus.Of(s));
+                else g.armorItem = Bonus.Max(g.armorItem, Bonus.Of(s));
             }
             foreach (var gem in config.gems)
             {

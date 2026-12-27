@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b80b50380e46054ca2f66fc3a4c1bac, type: 3}
+  m_Name: special_scale
+  m_EditorClassIdentifier: Assembly-CSharp::Invasion.Data.ItemConfig
+  id: special_scale
+  displayName: "V\u1EA3y gi\xE1p cua"
+  kind: 5
+  icon: {fileID: 21300000, guid: 1d035545b117b1e4eb0d886a03ee3ad7, type: 3}
+  accentColor: {r: 1, g: 0.6, b: 0.25, a: 1}
+  maxStack: 10
+  description: "M\u1EA3nh mai cua cam gh\xE9p th\xE0nh t\u1EA5m l\xF3t, gi\xE1p ch\u1ECBu \u0111\xF2n t\u1ED1t h\u01A1n. G\u1EAFn \u1EDF m\xE1y gi\xE1p trong tr\u1EA1m."

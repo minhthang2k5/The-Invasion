@@ -8,10 +8,11 @@ using UnityEngine;
 namespace Invasion.Player
 {
     /// <summary>
-    /// MEC-07 / MEC-08: trang bị của người chơi: giáp đang mặc, bậc từng giáp, bậc súng (số tia), cấp 4 dòng đá.
+    /// MEC-07 / MEC-08: trang bị của người chơi: giáp đang mặc, bậc từng giáp, bậc súng (số tia), cấp 4 dòng đá,
+    /// vật phẩm đặc biệt đang gắn (một ô của súng, một ô của giáp).
     /// Chỉ nâng cấp/đổi giáp được bên trong trạm (máy nâng cấp). Thiếu vật phẩm → toast lý do, không trừ gì (GDD 9.6).
     /// Vật phẩm lấy từ túi trước, thiếu thì lấy thêm trong kho trạm (StationStorage).
-    /// Lưu trong GameProgress.Data.gear ("armor:&lt;id&gt;", "gun", "gem:&lt;stat&gt;") và equippedArmor.
+    /// Lưu trong GameProgress.Data.gear ("armor:&lt;id&gt;", "gun", "gem:&lt;stat&gt;"), equippedArmor, gunSpecial và armorSpecial.
     /// </summary>
     [RequireComponent(typeof(Inventory))]
     public class PlayerEquipment : MonoBehaviour
@@ -30,8 +31,8 @@ namespace Invasion.Player
         public EquipmentConfig Config => config;
         /// <summary>Sát thương một viên của súng đang cầm (WeaponConfig.damage), chưa nhân nâng cấp. 0 = chưa có súng.</summary>
         public float GunBaseDamage => combat != null && combat.Gun != null ? combat.Gun.damage : 0f;
-        /// <summary>Hệ số sát thương từ đá đỏ (1 = không gắn).</summary>
-        public float GunDamageMultiplier => 1f + GemTotal(GemStat.Damage);
+        /// <summary>Hệ số sát thương từ đá đỏ + vật phẩm đặc biệt (1 = không có gì).</summary>
+        public float GunDamageMultiplier => 1f + GemTotal(GemStat.Damage) + (EquippedSpecial(GearSlot.Gun)?.damage ?? 0f);
         /// <summary>true khi đang đứng bên trong trạm (StationInterior bật/tắt).</summary>
         public bool InStation { get; set; }
         /// <summary>Kho trạm đang mở (để trả chi phí từ kho). Null khi ở ngoài.</summary>
@@ -272,6 +273,69 @@ namespace Invasion.Player
             return true;
         }
 
+        // ------------------------------------------------------------ ô vật phẩm đặc biệt
+
+        /// <summary>Vật phẩm đang gắn trong ô, null = ô trống.</summary>
+        public EquipmentConfig.Special EquippedSpecial(GearSlot slot) => config == null ? null
+            : config.GetSpecial(slot == GearSlot.Gun ? GameProgress.Data.gunSpecial : GameProgress.Data.armorSpecial);
+
+        private static void SetSpecial(GearSlot slot, string itemId)
+        {
+            if (slot == GearSlot.Gun) GameProgress.Data.gunSpecial = itemId;
+            else GameProgress.Data.armorSpecial = itemId;
+        }
+
+        /// <summary>Gắn vật phẩm (lấy 1 từ túi, hết thì từ hòm). Món đang gắn trả về túi, túi đầy thì về hòm.</summary>
+        public bool TryEquipSpecial(EquipmentConfig.Special special)
+        {
+            if (special == null || special.item == null) return false;
+            var old = EquippedSpecial(special.slot);
+            if (old == special) return true;
+            string reason = !InStation ? "Chỉ thay trang bị được bên trong trạm"
+                : Owned(special.item) <= 0 ? $"Chưa có {special.item.displayName}" + (string.IsNullOrEmpty(special.source) ? "" : $" (rơi từ: {special.source})")
+                : null;
+            if (reason != null)
+            {
+                GameEvents.RaiseToast(reason, ToastKind.Warning);
+                return false;
+            }
+            bool fromBag = inventory.Remove(special.item.id, 1);
+            if (!fromBag) Storage.Remove(special.item.id, 1);
+            if (old != null && !GiveBack(old.item))
+            {
+                // Không còn chỗ cho món cũ: để lại món mới vào đúng chỗ vừa lấy, không mất gì.
+                if (fromBag) inventory.TryAdd(special.item, 1);
+                else Storage.TryAdd(special.item, 1);
+                GameEvents.RaiseToast("Túi và hòm đều đầy, không tháo được món đang gắn", ToastKind.Warning);
+                return false;
+            }
+            SetSpecial(special.slot, special.item.id);
+            GameEvents.RaiseToast($"Đã gắn {special.item.displayName}: {special.Effect()}", ToastKind.Success);
+            Refresh();
+            return true;
+        }
+
+        /// <summary>Tháo vật phẩm trong ô, trả về túi (túi đầy thì về hòm).</summary>
+        public bool TryRemoveSpecial(GearSlot slot)
+        {
+            var old = EquippedSpecial(slot);
+            if (old == null) return false;
+            string reason = !InStation ? "Chỉ thay trang bị được bên trong trạm"
+                : !GiveBack(old.item) ? "Túi và hòm đều đầy, không tháo được"
+                : null;
+            if (reason != null)
+            {
+                GameEvents.RaiseToast(reason, ToastKind.Warning);
+                return false;
+            }
+            SetSpecial(slot, null);
+            GameEvents.RaiseToast($"Đã tháo {old.item.displayName}", ToastKind.Success);
+            Refresh();
+            return true;
+        }
+
+        private bool GiveBack(ItemConfig item) => inventory.TryAdd(item, 1) || (Storage != null && Storage.TryAdd(item, 1));
+
         // ------------------------------------------------------------ chỉ số
 
         /// <summary>Đọc lại bản lưu và áp chỉ số vào Player (sau khi tải game / nâng cấp).</summary>
@@ -297,25 +361,29 @@ namespace Invasion.Player
             float armorDash = tier != null ? tier.dashCooldownMultiplier : 1f;
             float armorSpeed = tier != null ? tier.speedMultiplier : 1f;
 
+            var gunItem = EquippedSpecial(GearSlot.Gun);
+            var armorItem = EquippedSpecial(GearSlot.Armor);
+            float Extra(System.Func<EquipmentConfig.Special, float> pick) => (gunItem != null ? pick(gunItem) : 0f) + (armorItem != null ? pick(armorItem) : 0f);
+
             if (movement != null)
             {
-                movement.GearSpeedMultiplier = armorSpeed;
-                movement.GearDashCooldownMultiplier = armorDash * Mathf.Max(0f, 1f - GemTotal(GemStat.Dash));
+                movement.GearSpeedMultiplier = armorSpeed * (1f + Extra(s => s.speed));
+                movement.GearDashCooldownMultiplier = armorDash * Mathf.Max(0f, 1f - GemTotal(GemStat.Dash)) * Mathf.Max(0f, 1f - Extra(s => s.dash));
                 movement.MinDashCooldownMultiplier = config.minDashCooldownMultiplier;
             }
-            if (oxygen != null) oxygen.GearBonusOxygen = armorOxygen + GemTotal(GemStat.Oxygen);
+            if (oxygen != null) oxygen.GearBonusOxygen = armorOxygen + GemTotal(GemStat.Oxygen) + Extra(s => s.oxygen);
             if (health != null)
             {
                 float before = health.Max;
-                health.BonusMaxHealth = armorHealth;
+                health.BonusMaxHealth = armorHealth + Extra(s => s.health);
                 float gained = health.Max - before;
                 if (gained > 0f) health.Heal(gained); // máu tối đa tăng thì phần tăng thêm đầy luôn
                 else if (health.Current > health.Max) health.Heal(0f);
             }
             if (combat != null)
             {
-                combat.DamageMultiplier = 1f + GemTotal(GemStat.Damage);
-                combat.FireCooldownMultiplier = Mathf.Max(config.minFireCooldownMultiplier, 1f / (1f + GemTotal(GemStat.FireRate)));
+                combat.DamageMultiplier = 1f + GemTotal(GemStat.Damage) + Extra(s => s.damage);
+                combat.FireCooldownMultiplier = Mathf.Max(config.minFireCooldownMultiplier, 1f / (1f + GemTotal(GemStat.FireRate) + Extra(s => s.fireRate)));
                 var gun = config.GetGunTier(GunTier);
                 combat.Beams = gun != null ? gun.beams : 1;
                 combat.BeamSpread = gun != null ? gun.spreadAngle : 0f;
@@ -332,6 +400,8 @@ namespace Invasion.Player
         {
             GameProgress.Data.gear.Clear();
             GameProgress.Data.equippedArmor = null;
+            GameProgress.Data.gunSpecial = null;
+            GameProgress.Data.armorSpecial = null;
             Refresh();
         }
 #endif

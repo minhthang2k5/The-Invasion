@@ -9,7 +9,8 @@ namespace Invasion.Data
         Gem,        // đá đột biến – nâng cấp súng (MEC-07)
         BossItem,   // vật phẩm rơi từ boss
         Journal,    // nhật ký nghiên cứu, đọc trong Tab
-        Consumable  // vật phẩm dùng được (để dành)
+        Consumable, // vật phẩm dùng được (để dành)
+        Special     // vật phẩm đặc biệt – gắn vào ô trang bị của súng / giáp ở trạm (MEC-08)
     }
 
     // MEC-02 / UI-BASE-01: một loại vật phẩm. Mỗi loại một asset trong Data/Items, liệt kê trong ItemDatabase.
@@ -35,6 +36,7 @@ namespace Invasion.Data
                 case ItemKind.Gem: return "Đá đột biến";
                 case ItemKind.BossItem: return "Vật phẩm boss";
                 case ItemKind.Journal: return "Nhật ký";
+                case ItemKind.Special: return "Vật phẩm đặc biệt";
                 default: return "Vật phẩm";
             }
         }

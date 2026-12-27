@@ -26,5 +26,13 @@ MonoBehaviour:
     min: 1
     max: 1
     chance: 0.15
+  - item: {fileID: 11400000, guid: 76194cc5de067d84489a82516968c076, type: 2}
+    min: 1
+    max: 1
+    chance: 0.06
+  - item: {fileID: 11400000, guid: f8f76bff10f424b40a1cfbed719d5692, type: 2}
+    min: 1
+    max: 1
+    chance: 0.06
   maxRandomDrops: 2
   xp: 25

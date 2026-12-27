@@ -16,7 +16,7 @@ namespace Invasion.EditorTools
     /// - Tạo Data/StationConfig.asset và Data/EquipmentConfig.asset nếu chưa có (không ghi đè số đã chỉnh).
     /// - Gắn PlayerEquipment + PlayerWalkMode vào Player.prefab.
     /// - Dựng Prefabs/Environment/StationInterior.prefab: một phòng nhìn chéo từ trên (22 x 12 unit, camera đi theo),
-    ///   đi WASD 8 hướng; cửa ra giữa tường sau, máy nâng cấp trên bệ giữa phòng, rương đồ cạnh cửa, góc y tế / xưởng,
+    ///   đi WASD 8 hướng; cửa ra giữa tường sau, máy súng (trái) và máy giáp (phải) trên hai bệ, lối đi từ cửa ở giữa, rương đồ cạnh cửa, góc y tế / xưởng,
     ///   4 nhân viên (kỹ sư, thợ máy, 2 bác sĩ); 2 màn UI.
     /// - Gán prefab đó vào StationDoor của Station.prefab: không cần đặt gì vào scene, cửa trạm tự sinh phòng khi vào.
     /// Chạy lại bao nhiêu lần cũng được.
@@ -74,6 +74,7 @@ namespace Invasion.EditorTools
             var equipment = LoadOrCreate<EquipmentConfig>(EquipmentConfigPath, out bool newEquipment);
             if (newEquipment) FillEquipment(equipment);
             FillIcons(equipment);
+            SpecialItemBuilder.Build(equipment);
             EditorUtility.SetDirty(equipment);
             AssetDatabase.SaveAssets();
 
@@ -185,12 +186,12 @@ namespace Invasion.EditorTools
 
         // ================================================================ import ảnh
 
-        private static Sprite ImportSprite(string path, int ppu, bool tiled = false, int border = 0)
+        internal static Sprite ImportSprite(string path, int ppu, bool tiled = false, int border = 0)
         {
             var importer = (TextureImporter)AssetImporter.GetAtPath(path);
             if (importer == null)
             {
-                Debug.LogError($"[StationInteriorBuilder] Không thấy {path} – chạy python Docs/ArtPreview/gen_station.py và gen_station_chars.py trước.");
+                Debug.LogError($"[StationInteriorBuilder] Không thấy {path} – chạy python Docs/ArtPreview/gen_station.py, gen_station_chars.py và gen_upgrade_machines.py trước.");
                 return null;
             }
             importer.textureType = TextureImporterType.Sprite;
@@ -296,7 +297,7 @@ namespace Invasion.EditorTools
             if (depth > 0f && sprite != null)
             {
                 // Chân đồ vật nằm ở object con: InteractableBase.Reset biến Collider2D đầu tiên trên chính object thành trigger,
-                // nếu để chung thì máy nâng cấp / rương bị đi xuyên.
+                // nếu để chung thì máy súng / máy giáp / rương bị đi xuyên.
                 var foot = new GameObject("Footprint");
                 foot.transform.SetParent(go.transform, false);
                 Box(foot, new Vector2(sprite.bounds.size.x * 0.9f, depth / scale), new Vector2(0f, -sprite.bounds.extents.y + depth / scale / 2f), false);
@@ -396,7 +397,7 @@ namespace Invasion.EditorTools
             aquariumGlow.transform.localScale = Vector3.one * 1.3f;
             aquariumGlow.GetComponent<SpriteRenderer>().color = new Color(0.45f, 1f, 0.7f, 0.3f);
 
-            // Đồ đạc xếp sát tường, giữa phòng để trống cho máy nâng cấp và lối đi từ cửa.
+            // Đồ đạc xếp sát tường, giữa phòng để trống cho hai máy và lối đi từ cửa.
             // Tường trái: khu y tế (giường, bàn khám). Tường phải: xưởng (bàn điều khiển, thùng hàng).
             Prop(decor, "MedBeds", Env("bunk"), 2.1f, 5.2f, 0.9f);
             Prop(decor, "MedTable", Env("table"), 1.9f, 2.9f, 0.45f);
@@ -407,15 +408,6 @@ namespace Invasion.EditorTools
             Prop(decor, "Sofa", Env("sofa"), 4.2f, 0.9f, 0.6f);
             Prop(decor, "Crates_BR", Env("crates"), 17.8f, 0.9f, 0.75f);
             Prop(decor, "Plant_BR", Env("plant"), 20.4f, 0.9f, 0.45f);
-
-            // --- bệ giữa phòng + máy nâng cấp
-            const float MachineBase = 3.3f;    // máy + bệ nằm giữa sàn (sàn từ FrontWall 0,75 tới WallLine 8,5)
-            const float MachineScale = 0.9f;   // máy nâng cấp rộng ~3,6 unit (ảnh 640 px, PPU 160)
-            var pad = Place2D(decor, "HoloPad", Env("holo_pad"), new Vector2(RoomWidth / 2f, MachineBase + 0.4f), -65);
-            pad.transform.localScale = new Vector3(MachineScale * 1.56f, MachineScale * 1.4f, 1f);
-            var padGlow = Place2D(decor, "HoloPadGlow", glowSprite, new Vector2(RoomWidth / 2f, MachineBase + 0.36f), -64);
-            padGlow.transform.localScale = new Vector3(MachineScale * 3.36f, MachineScale * 1.44f, 1f);
-            padGlow.GetComponent<SpriteRenderer>().color = new Color(0.4f, 0.85f, 1f, 0.35f);
 
             // --- vật tương tác
             var props = new GameObject("Interactables").transform;
@@ -437,19 +429,39 @@ namespace Invasion.EditorTools
             Reach(locker, new Vector2(2.2f, 1.2f), wallBase - 0.4f);
             var storageLocker = locker.AddComponent<StorageLocker>();
 
-            var benchGo = Prop(props, "UpgradeBench", Env("upgrade_bench"), RoomWidth / 2f, MachineBase, 1.2f, MachineScale);
-            Reach(benchGo, new Vector2(4.4f, 2.4f), MachineBase + 0.4f);
-            var bench = benchGo.AddComponent<UpgradeBench>();
-            var holo = Place2D(benchGo.transform, "Hologram", Env("upgrade_bench_holo"), Vector2.zero, StationDepth.Order(MachineBase) + 1);
+            // --- hai máy trên hai bệ, đối xứng quanh lối đi từ cửa: máy súng bên trái, máy giáp bên phải
+            const float MachineBase = 3.3f;    // máy + bệ nằm giữa sàn (sàn từ FrontWall 0,75 tới WallLine 8,5)
+            const float MachineScale = 0.9f;   // mỗi máy rộng ~3,6 unit (ảnh 640 px, PPU 160)
+            const float MachineOffset = 2.8f;  // tâm máy cách giữa phòng; lối đi giữa hai máy rộng ~2 unit
+            UpgradeBench Machine(string name, string sprite, UpgradeMachine kind, float x, Color glow)
+            {
+                var pad = Place2D(decor, $"{name}Pad", Env("holo_pad"), new Vector2(x, MachineBase + 0.4f), -65);
+                pad.transform.localScale = new Vector3(MachineScale * 1.56f, MachineScale * 1.4f, 1f);
+                var padGlow = Place2D(decor, $"{name}PadGlow", glowSprite, new Vector2(x, MachineBase + 0.36f), -64);
+                padGlow.transform.localScale = new Vector3(MachineScale * 3.36f, MachineScale * 1.44f, 1f);
+                padGlow.GetComponent<SpriteRenderer>().color = glow;
+
+                var go = Prop(props, name, Env(sprite), x, MachineBase, 1.2f, MachineScale);
+                Reach(go, new Vector2(4.4f, 2.4f), MachineBase + 0.4f);
+                var holo = Place2D(go.transform, "Hologram", Env($"{sprite}_holo"), Vector2.zero, StationDepth.Order(MachineBase) + 1);
+                var bench = go.AddComponent<UpgradeBench>();
+                Set(bench, "screenGlow", holo.GetComponent<SpriteRenderer>());
+                var benchSo = new SerializedObject(bench);
+                benchSo.FindProperty("machine").enumValueIndex = (int)kind;
+                benchSo.ApplyModifiedPropertiesWithoutUndo();
+                return bench;
+            }
+            var gunBench = Machine("GunBench", "gun_bench", UpgradeMachine.Gun, RoomWidth / 2f - MachineOffset, new Color(1f, 0.66f, 0.3f, 0.35f));
+            var armorBench = Machine("ArmorBench", "armor_bench", UpgradeMachine.Armor, RoomWidth / 2f + MachineOffset, new Color(0.4f, 0.85f, 1f, 0.35f));
 
             // --- NPC: mỗi người đi lang thang trong một góc trống của phòng
             var npcs = new GameObject("Npcs").transform;
             npcs.SetParent(t, false);
             var bubbleSprite = Env("speech_bubble", border: 24);
             var tailSprite = EnvExact("speech_tail");
-            Npc(npcs, "Npc_Engineer", "engineer", "kỹ sư Tâm", new Vector2(16.2f, 3.4f), new Rect(-0.8f, -0.8f, 1.6f, 1.6f), 0.9f, font, bubbleSprite, tailSprite, new[]
+            Npc(npcs, "Npc_Engineer", "engineer", "kỹ sư Tâm", new Vector2(17.2f, 3.4f), new Rect(-0.8f, -0.8f, 1.6f, 1.6f), 0.9f, font, bubbleSprite, tailSprite, new[]
             {
-                "Máy nâng cấp đây! Mang kim loại về là tôi rèn giáp mới cho.",
+                "Bên trái là máy súng, bên phải là máy giáp. Mang kim loại về là làm được!",
                 "Đá đỏ gắn vào súng thì bắn đau hơn hẳn.",
                 "Ba tia một lúc? Phải có răng cá mập boss mới đủ cứng để làm nòng.",
                 "Giáp thiên dash có động cơ đẩy, dash hồi nhanh lắm.",
@@ -481,8 +493,8 @@ namespace Invasion.EditorTools
             Set(storageLocker, "spriteRenderer", locker.GetComponent<SpriteRenderer>());
             Set(storageLocker, "closedSprite", lockerClosed);
             Set(storageLocker, "openSprite", Env("locker_open"));
-            Set(bench, "screen", upgradeScreen);
-            Set(bench, "screenGlow", holo.GetComponent<SpriteRenderer>());
+            Set(gunBench, "screen", upgradeScreen);
+            Set(armorBench, "screen", upgradeScreen);
 
             Set(interior, "config", station);
             Set(interior, "database", db);
@@ -710,7 +722,7 @@ namespace Invasion.EditorTools
             return screen;
         }
 
-        // ================================================================ màn máy nâng cấp
+        // ================================================================ màn máy súng / máy giáp
 
         private static UpgradeScreen BuildUpgradeScreen(Transform parent, TMP_FontAsset font, StationInterior interior)
         {
@@ -721,26 +733,48 @@ namespace Invasion.EditorTools
             var slotSelected = Ui("inv_slot_selected");
             var panelSprite = Ui("inv_panel");
 
-            InventoryBuilder.Label(panel, "Title", font, "MÁY NÂNG CẤP", new Vector2(48f, 34f), new Vector2(520f, 56f), 40f, Color.white);
-            var skillsTab = InventoryBuilder.TabButton(panel, "TabSkills", font, "Kỹ năng", new Vector2(548f, 34f), slotSelected);
-            var armorTab = InventoryBuilder.TabButton(panel, "TabArmor", font, "Giáp", new Vector2(770f, 34f), slot);
-            var gunTab = InventoryBuilder.TabButton(panel, "TabGun", font, "Súng", new Vector2(992f, 34f), slot);
-            var gemsTab = InventoryBuilder.TabButton(panel, "TabGems", font, "Đá đột biến", new Vector2(1214f, 34f), slot);
+            var title = InventoryBuilder.Label(panel, "Title", font, "MÁY SÚNG", new Vector2(48f, 34f), new Vector2(520f, 56f), 40f, Color.white);
+            var craftTab = InventoryBuilder.TabButton(panel, "TabCraft", font, "Chế tạo", new Vector2(548f, 34f), slotSelected);
+            var upgradeTab = InventoryBuilder.TabButton(panel, "TabUpgrade", font, "Nâng cấp", new Vector2(770f, 34f), slot);
+            var equipTab = InventoryBuilder.TabButton(panel, "TabEquip", font, "Trang bị", new Vector2(992f, 34f), slot);
 
-            // Trang kỹ năng: dùng lại đúng bố cục trang Kỹ năng của hành trang.
-            var skillsPage = InventoryBuilder.BuildSkillsPage(panel, font, panelSprite, slot, slotSelected, Accent, Muted);
+            // Tab 1 – Chế tạo: danh sách dòng súng / giáp, nội dung do UpgradeScreen đổ vào.
+            var craftPage = InventoryBuilder.Stretch(new GameObject("CraftPage", typeof(RectTransform)), panel);
+            var rows = Column(craftPage, "Rows", new Vector2(48f, 124f), new Vector2(1384f, 700f), 10f);
+            var rowTemplate = BuildRowView(rows, "RowTemplate", font, new RowLayout());
 
-            // Trang trang bị (giáp / súng / đá dùng chung khung, nội dung do UpgradeScreen đổ vào).
-            var equipPage = InventoryBuilder.Stretch(new GameObject("EquipmentPage", typeof(RectTransform)), panel);
-            // Không có tiêu đề/ghi chú trang: tab đang chọn đã cho biết trang nào.
-            var rows = InventoryBuilder.Place(new GameObject("Rows", typeof(RectTransform)), equipPage, new Vector2(48f, 124f), new Vector2(1384f, 700f));
-            var column = rows.gameObject.AddComponent<VerticalLayoutGroup>();
-            column.spacing = 10f;
-            column.childControlWidth = true;
-            column.childControlHeight = false;
-            column.childForceExpandWidth = true;
-            column.childForceExpandHeight = false;
-            var rowTemplate = BuildRowTemplate(rows, font);
+            // Tab 2 – Nâng cấp: danh sách món bên trái, khung chi tiết hình lớn bên phải.
+            var upgradePage = InventoryBuilder.Stretch(new GameObject("UpgradePage", typeof(RectTransform)), panel);
+            var upgradeList = Column(upgradePage, "List", new Vector2(48f, 124f), new Vector2(380f, 700f), 10f);
+            var upgradeItem = BuildListItem(upgradeList, "ItemTemplate", font, new Vector2(380f, 100f), 0f);
+            var detail = BuildRowView(upgradePage, "Detail", font, RowLayout.Detail());
+            upgradePage.gameObject.SetActive(false);
+
+            // Tab 3 – Trang bị: hình lớn + ô vật phẩm đặc biệt bên trái, danh sách vật phẩm bên phải.
+            var equipPage = InventoryBuilder.Stretch(new GameObject("EquipPage", typeof(RectTransform)), panel);
+            var gear = InventoryBuilder.Place(new GameObject("Gear", typeof(RectTransform)), equipPage, new Vector2(48f, 124f), new Vector2(690f, 700f));
+            InventoryBuilder.Sliced(gear.gameObject.AddComponent<Image>(), slot);
+            var gearGlow = Picture(gear, "Glow", Ui("inv_glow"), new Vector2(135f, 78f), new Vector2(420f, 420f));
+            var gearIcon = Picture(gear, "Icon", null, new Vector2(150f, 88f), new Vector2(390f, 390f));
+            var gearName = InventoryBuilder.Label(gear, "Name", font, "", new Vector2(20f, 16f), new Vector2(650f, 46f), 34f, Color.white, TextAlignmentOptions.Center);
+            var gearInfo = InventoryBuilder.Label(gear, "Info", font, "", new Vector2(20f, 60f), new Vector2(650f, 30f), 21f, Accent, TextAlignmentOptions.Center);
+            var previous = TextButton(gear, "Previous", font, "<", new Vector2(28f, 240f), new Vector2(70f, 90f), 40f);
+            var next = TextButton(gear, "Next", font, ">", new Vector2(592f, 240f), new Vector2(70f, 90f), 40f);
+            var wear = TextButton(gear, "Wear", font, "Mặc", new Vector2(235f, 474f), new Vector2(220f, 52f), 23f);
+            var special = InventoryBuilder.Place(new GameObject("SpecialSlot", typeof(RectTransform)), gear, new Vector2(36f, 542f), new Vector2(132f, 132f));
+            var specialBack = special.gameObject.AddComponent<Image>();
+            InventoryBuilder.Sliced(specialBack, slotSelected);
+            var specialButton = special.gameObject.AddComponent<Button>();
+            specialButton.targetGraphic = specialBack;
+            var specialIcon = Picture(special, "Icon", null, new Vector2(12f, 12f), new Vector2(108f, 108f));
+            var specialName = InventoryBuilder.Label(gear, "SpecialName", font, "", new Vector2(188f, 548f), new Vector2(480f, 40f), 27f, Color.white);
+            var specialEffect = InventoryBuilder.Label(gear, "SpecialEffect", font, "", new Vector2(188f, 590f), new Vector2(480f, 76f), 20f, Gold,
+                TextAlignmentOptions.TopLeft);
+            specialEffect.richText = true;
+            specialEffect.textWrappingMode = TextWrappingModes.Normal;
+            InventoryBuilder.Label(equipPage, "SpecialHeader", font, "VẬT PHẨM ĐẶC BIỆT", new Vector2(762f, 124f), new Vector2(660f, 40f), 26f, Accent);
+            var specialList = Column(equipPage, "SpecialList", new Vector2(762f, 172f), new Vector2(670f, 652f), 10f);
+            var specialItem = BuildListItem(specialList, "SpecialTemplate", font, new Vector2(670f, 124f), 130f);
             equipPage.gameObject.SetActive(false);
 
             // Cột phải: tổng chỉ số nhân vật (cùng bảng với tab Nhân vật ở Hành trang), rê chuột lên nút để xem trước.
@@ -748,7 +782,7 @@ namespace Invasion.EditorTools
                 Accent, Muted);
 
             // Dải nguyên liệu.
-            InventoryBuilder.Label(panel, "MaterialsLabel", font, "NGUYÊN LIỆU (túi + hòm):", new Vector2(48f, 846f), new Vector2(330f, 40f), 21f, Muted);
+            var materialLabel = InventoryBuilder.Label(panel, "MaterialsLabel", font, "NGUYÊN LIỆU (túi + hòm):", new Vector2(48f, 846f), new Vector2(330f, 40f), 21f, Muted);
             var mats = InventoryBuilder.Place(new GameObject("Materials", typeof(RectTransform)), panel, new Vector2(380f, 836f), new Vector2(1060f, 56f));
             var row = mats.gameObject.AddComponent<HorizontalLayoutGroup>();
             row.spacing = 12f;
@@ -772,17 +806,36 @@ namespace Invasion.EditorTools
             void S(string f, Object v) => so.FindProperty(f).objectReferenceValue = v;
             S("root", root.gameObject);
             S("interior", interior);
-            S("skillsTab", skillsTab);
-            S("armorTab", armorTab);
-            S("gunTab", gunTab);
-            S("gemsTab", gemsTab);
+            S("title", title);
+            S("craftTab", craftTab);
+            S("upgradeTab", upgradeTab);
+            S("equipTab", equipTab);
             S("tabNormal", slot);
             S("tabSelected", slotSelected);
             S("closeButton", close);
-            S("skillsPage", skillsPage.gameObject);
-            S("equipmentPage", equipPage.gameObject);
+            S("craftPage", craftPage.gameObject);
             S("rowContainer", rows);
             S("rowTemplate", rowTemplate);
+            S("upgradePage", upgradePage.gameObject);
+            S("upgradeList", upgradeList);
+            S("upgradeItemTemplate", upgradeItem);
+            S("detail", detail);
+            S("equipPage", equipPage.gameObject);
+            S("gearIcon", gearIcon);
+            S("gearGlow", gearGlow);
+            S("gearName", gearName);
+            S("gearInfo", gearInfo);
+            S("previousButton", previous);
+            S("nextButton", next);
+            S("wearButton", wear);
+            S("wearLabel", wear.GetComponentInChildren<TMP_Text>());
+            S("slotButton", specialButton);
+            S("slotIcon", specialIcon);
+            S("slotName", specialName);
+            S("slotEffect", specialEffect);
+            S("specialList", specialList);
+            S("specialItemTemplate", specialItem);
+            S("materialLabel", materialLabel);
             S("statsPanel", statsPanel);
             S("materialContainer", mats);
             S("materialTemplate", mat.gameObject);
@@ -791,27 +844,109 @@ namespace Invasion.EditorTools
             return screen;
         }
 
-        private static UpgradeRowView BuildRowTemplate(Transform parent, TMP_FontAsset font)
+        /// <summary>Vị trí các phần của UpgradeRowView. Mặc định = dòng ngang ở tab Chế tạo; Detail() = khung hình lớn ở tab Nâng cấp.</summary>
+        private class RowLayout
         {
-            var row = InventoryBuilder.Place(new GameObject("RowTemplate", typeof(RectTransform)), parent, Vector2.zero, new Vector2(1384f, 142f));
+            public Vector2 position = Vector2.zero, size = new Vector2(1384f, 142f);
+            public Rect icon = new Rect(8f, 5f, 132f, 132f);
+            public Rect name = new Rect(160f, 12f, 330f, 40f), badge = new Rect(490f, 18f, 190f, 30f);
+            public Rect level = new Rect(160f, 54f, 130f, 30f), levelBar = new Rect(292f, 63f, 240f, 12f);
+            public Rect stats = new Rect(160f, 84f, 540f, 54f), description = new Rect(706f, 10f, 440f, 76f);
+            public Rect primary = new Rect(1170f, 14f, 196f, 60f);
+            public Vector2 cost = new Vector2(706f, 92f);
+            public float nameSize = 28f, descriptionSize = 18f, costScale = 1f, primarySize = 24f;
+            public float statRowHeight = 26f, statRowGap = 2f, statFontSize = 17f;
+            public int statColumns = 2;
+
+            public static RowLayout Detail() => new RowLayout
+            {
+                position = new Vector2(448f, 124f), size = new Vector2(984f, 700f),
+                icon = new Rect(24f, 60f, 400f, 400f),
+                name = new Rect(456f, 28f, 500f, 50f), badge = new Rect(456f, 82f, 300f, 30f),
+                level = new Rect(456f, 122f, 130f, 32f), levelBar = new Rect(596f, 132f, 350f, 14f),
+                description = new Rect(456f, 172f, 500f, 80f), stats = new Rect(456f, 268f, 500f, 180f),
+                cost = new Vector2(40f, 496f), primary = new Rect(312f, 594f, 360f, 78f),
+                nameSize = 36f, descriptionSize = 20f, costScale = 1.5f, primarySize = 30f,
+                statRowHeight = 36f, statRowGap = 8f, statFontSize = 21f, statColumns = 1,
+            };
+        }
+
+        private static RectTransform Column(Transform parent, string name, Vector2 topLeft, Vector2 size, float spacing)
+        {
+            var rect = InventoryBuilder.Place(new GameObject(name, typeof(RectTransform)), parent, topLeft, size);
+            var column = rect.gameObject.AddComponent<VerticalLayoutGroup>();
+            column.spacing = spacing;
+            column.childControlWidth = true;
+            column.childControlHeight = false;
+            column.childForceExpandWidth = true;
+            column.childForceExpandHeight = false;
+            return rect;
+        }
+
+        private static Image Picture(Transform parent, string name, Sprite sprite, Vector2 topLeft, Vector2 size)
+        {
+            var image = InventoryBuilder.Place(new GameObject(name, typeof(RectTransform)), parent, topLeft, size).gameObject.AddComponent<Image>();
+            image.sprite = sprite;
+            image.preserveAspect = true;
+            image.raycastTarget = false;
+            return image;
+        }
+
+        /// <summary>Ô bấm được trong danh sách (GearListItem). stateWidth = bề rộng chữ trạng thái bên phải, 0 = không dùng.</summary>
+        private static GearListItem BuildListItem(Transform parent, string name, TMP_FontAsset font, Vector2 size, float stateWidth)
+        {
+            var rect = InventoryBuilder.Place(new GameObject(name, typeof(RectTransform)), parent, Vector2.zero, size);
+            var back = rect.gameObject.AddComponent<Image>();
+            InventoryBuilder.Sliced(back, Ui("inv_slot"));
+            var button = rect.gameObject.AddComponent<Button>();
+            button.targetGraphic = back;
+            float pic = size.y - 12f;
+            var glow = Picture(rect, "Glow", Ui("inv_glow"), new Vector2(6f, 6f), new Vector2(pic, pic));
+            var icon = Picture(rect, "Icon", null, new Vector2(10f, 10f), new Vector2(pic - 8f, pic - 8f));
+            float left = size.y + 8f, width = size.x - left - stateWidth - 16f;
+            var title = InventoryBuilder.Label(rect, "Name", font, "", new Vector2(left, 12f), new Vector2(width, 36f), 24f, Color.white);
+            title.enableAutoSizing = true;
+            title.fontSizeMin = 15f;
+            title.fontSizeMax = 24f;
+            var sub = InventoryBuilder.Label(rect, "Sub", font, "", new Vector2(left, 50f), new Vector2(width, size.y - 58f), 18f, Accent, TextAlignmentOptions.TopLeft);
+            sub.richText = true;
+            var state = InventoryBuilder.Label(rect, "State", font, "", new Vector2(size.x - stateWidth - 14f, 0f), new Vector2(Mathf.Max(1f, stateWidth), size.y), 19f,
+                Color.white, TextAlignmentOptions.Right);
+            state.richText = true;
+            var item = rect.gameObject.AddComponent<GearListItem>();
+            Set(item, "button", button);
+            Set(item, "background", back);
+            Set(item, "icon", icon);
+            Set(item, "glow", glow);
+            Set(item, "nameText", title);
+            Set(item, "subText", sub);
+            Set(item, "stateText", state);
+            Set(item, "normal", Ui("inv_slot"));
+            Set(item, "selected", Ui("inv_slot_selected"));
+            return item;
+        }
+
+        private static UpgradeRowView BuildRowView(Transform parent, string objectName, TMP_FontAsset font, RowLayout at)
+        {
+            var row = InventoryBuilder.Place(new GameObject(objectName, typeof(RectTransform)), parent, at.position, at.size);
             InventoryBuilder.Sliced(row.gameObject.AddComponent<Image>(), Ui("inv_slot"));
 
-            var glow = InventoryBuilder.Place(new GameObject("Glow", typeof(RectTransform)), row, new Vector2(4f, 1f), new Vector2(140f, 140f))
+            var glow = InventoryBuilder.Place(new GameObject("Glow", typeof(RectTransform)), row, at.icon.position - new Vector2(4f, 4f), at.icon.size + new Vector2(8f, 8f))
                 .gameObject.AddComponent<Image>();
             glow.sprite = Ui("inv_glow");
             glow.raycastTarget = false;
-            var icon = InventoryBuilder.Place(new GameObject("Icon", typeof(RectTransform)), row, new Vector2(8f, 5f), new Vector2(132f, 132f))
+            var icon = InventoryBuilder.Place(new GameObject("Icon", typeof(RectTransform)), row, at.icon.position, at.icon.size)
                 .gameObject.AddComponent<Image>();
             icon.preserveAspect = true;
             icon.raycastTarget = false;
 
-            var name = InventoryBuilder.Label(row, "Name", font, "", new Vector2(160f, 12f), new Vector2(330f, 40f), 28f, Color.white);
-            var badge = InventoryBuilder.Label(row, "Badge", font, "", new Vector2(490f, 18f), new Vector2(190f, 30f), 18f, Color.white);
+            var name = InventoryBuilder.Label(row, "Name", font, "", at.name.position, at.name.size, at.nameSize, Color.white);
+            var badge = InventoryBuilder.Label(row, "Badge", font, "", at.badge.position, at.badge.size, 18f, Color.white);
             badge.richText = true;
-            var level = InventoryBuilder.Label(row, "Level", font, "", new Vector2(160f, 54f), new Vector2(130f, 30f), 21f, Accent);
-            var levelFill = InventoryBuilder.Bar(row, "LevelBar", new Vector2(292f, 63f), new Vector2(240f, 12f), Gold);
+            var level = InventoryBuilder.Label(row, "Level", font, "", at.level.position, at.level.size, 21f, Accent);
+            var levelFill = InventoryBuilder.Bar(row, "LevelBar", at.levelBar.position, at.levelBar.size, Gold);
             // Hiệu ứng "hiện tại" và "» kế tiếp" nằm 2 dòng, co chữ và cắt "…" để không bao giờ tràn sang ô chi phí.
-            var effect = InventoryBuilder.Label(row, "Effect", font, "", new Vector2(160f, 84f), new Vector2(530f, 54f), 21f, Gold,
+            var effect = InventoryBuilder.Label(row, "Effect", font, "", at.stats.position, new Vector2(at.stats.width, 54f), 21f, Gold,
                 TextAlignmentOptions.Left);
             effect.enableAutoSizing = true;
             effect.fontSizeMin = 13f;
@@ -853,25 +988,25 @@ namespace Invasion.EditorTools
                 statSo.FindProperty("value").objectReferenceValue = statValue;
                 statSo.ApplyModifiedPropertiesWithoutUndo();
             }
-            var desc = InventoryBuilder.Label(row, "Description", font, "", new Vector2(706f, 10f), new Vector2(440f, 76f), 18f,
+            var desc = InventoryBuilder.Label(row, "Description", font, "", at.description.position, at.description.size, at.descriptionSize,
                 new Color(0.86f, 0.9f, 0.95f), TextAlignmentOptions.TopLeft);
             desc.fontStyle = FontStyles.Normal;
             desc.textWrappingMode = TextWrappingModes.Normal;
-            var costLabel = InventoryBuilder.Label(row, "CostLabel", font, "Cần:", new Vector2(706f, 96f), new Vector2(60f, 34f), 19f, Muted);
+            var costLabel = InventoryBuilder.Label(row, "CostLabel", font, "Cần:", at.cost + new Vector2(0f, 4f*at.costScale), new Vector2(60f*at.costScale, 34f*at.costScale), 19f*at.costScale, Muted);
 
             var icons = new Image[3];
             var texts = new TMP_Text[3];
             for (int i = 0; i < 3; i++)
             {
-                var chip = InventoryBuilder.Place(new GameObject($"Cost{i}", typeof(RectTransform)), row, new Vector2(766f + i * 128f, 92f), new Vector2(120f, 40f));
+                var chip = InventoryBuilder.Place(new GameObject($"Cost{i}", typeof(RectTransform)), row, at.cost + new Vector2(60f + i*128f, 0f)*at.costScale, new Vector2(120f, 40f)*at.costScale);
                 var chipBack = chip.gameObject.AddComponent<Image>();
                 chipBack.color = new Color(0.05f, 0.09f, 0.15f, 0.8f);
                 chipBack.raycastTarget = false;
-                icons[i] = InventoryBuilder.Place(new GameObject("Icon", typeof(RectTransform)), chip, new Vector2(4f, 2f), new Vector2(36f, 36f))
+                icons[i] = InventoryBuilder.Place(new GameObject("Icon", typeof(RectTransform)), chip, new Vector2(4f, 2f)*at.costScale, new Vector2(36f, 36f)*at.costScale)
                     .gameObject.AddComponent<Image>();
                 icons[i].preserveAspect = true;
                 icons[i].raycastTarget = false;
-                texts[i] = InventoryBuilder.Label(chip, "Text", font, "0/0", new Vector2(42f, 3f), new Vector2(76f, 34f), 21f, Color.white,
+                texts[i] = InventoryBuilder.Label(chip, "Text", font, "0/0", new Vector2(42f, 3f)*at.costScale, new Vector2(76f, 34f)*at.costScale, 21f*at.costScale, Color.white,
                     TextAlignmentOptions.Center);
             }
 
@@ -885,12 +1020,18 @@ namespace Invasion.EditorTools
                 label = InventoryBuilder.Label(rect, "Label", font, "", Vector2.zero, size, fontSize, Color.white, TextAlignmentOptions.Center);
                 return b;
             }
-            var primary = MakeButton("Primary", new Vector2(1170f, 14f), new Vector2(196f, 60f), 24f, out var primaryImage, out var primaryLabel);
+            var primary = MakeButton("Primary", at.primary.position, at.primary.size, at.primarySize, out var primaryImage, out var primaryLabel);
             var secondary = MakeButton("Secondary", new Vector2(1170f, 82f), new Vector2(196f, 46f), 20f, out var secondaryImage, out var secondaryLabel);
 
             var view = row.gameObject.AddComponent<UpgradeRowView>();
             var so = new SerializedObject(view);
             void S(string f, Object v) => so.FindProperty(f).objectReferenceValue = v;
+            so.FindProperty("statOrigin").vector2Value = at.stats.position;
+            so.FindProperty("statAreaWidth").floatValue = at.stats.width;
+            so.FindProperty("statRowHeight").floatValue = at.statRowHeight;
+            so.FindProperty("statRowGap").floatValue = at.statRowGap;
+            so.FindProperty("statFontSize").floatValue = at.statFontSize;
+            so.FindProperty("statMaxColumns").intValue = at.statColumns;
             S("icon", icon);
             S("iconGlow", glow);
             S("nameText", name);

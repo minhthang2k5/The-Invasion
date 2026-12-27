@@ -34,6 +34,8 @@ namespace Invasion.UI
         [SerializeField] private float statRowHeight = 26f;
         [SerializeField] private float statRowGap = 2f;
         [SerializeField] private float statColumnGap = 22f;
+        [Tooltip("Số cột tối đa của thanh chỉ số (khung chi tiết lớn dùng 1).")]
+        [SerializeField] private int statMaxColumns = 2;
         [Tooltip("Cỡ chữ chung của tên và giá trị mọi thanh (không tự co, để các thanh cùng cỡ).")]
         [SerializeField] private float statFontSize = 17f;
         [Tooltip("Khoảng hở giữa tên, thanh và giá trị.")]
@@ -117,7 +119,7 @@ namespace Invasion.UI
             int n = statBars != null && stats != null ? Mathf.Min(stats.Count, statBars.Length) : 0;
             effectText.gameObject.SetActive(n == 0);
             if (statBars == null) return;
-            int columns = n <= 2 ? 1 : 2;                       // ít chỉ số -> 1 cột rộng, thanh dài dễ nhìn
+            int columns = n <= 2 ? 1 : Mathf.Max(1, statMaxColumns);                       // ít chỉ số -> 1 cột rộng, thanh dài dễ nhìn
             float width = (statAreaWidth - (columns - 1)*statColumnGap)/columns;
             // bề rộng tên/giá trị = chữ dài nhất trong dòng -> các thanh thẳng hàng, chữ không bị co nhỏ
             Vector2 lv = Vector2.zero;

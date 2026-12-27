@@ -204,5 +204,60 @@ MonoBehaviour:
     extraCost:
     - item: {fileID: 11400000, guid: 022d524a9777a1d49860c543e1543a9a, type: 2}
       count: 1
+  specials:
+  - item: {fileID: 11400000, guid: 76194cc5de067d84489a82516968c076, type: 2}
+    slot: 0
+    source: Cua cam
+    damage: 0.2
+    fireRate: 0
+    oxygen: 0
+    health: 0
+    dash: 0
+    speed: 0
+  - item: {fileID: 11400000, guid: e905b161ed830b343af158a5f42d9dab, type: 2}
+    slot: 0
+    source: "S\u1EE9a t\xEDm"
+    damage: 0
+    fireRate: 0.2
+    oxygen: 0
+    health: 0
+    dash: 0
+    speed: 0
+  - item: {fileID: 11400000, guid: f573ac94c45e757488ca1f7ac13cef1b, type: 2}
+    slot: 0
+    source: "R\u01B0\u01A1ng nh\xE1nh ph\u1EE5"
+    damage: 0.12
+    fireRate: 0.12
+    oxygen: 0
+    health: 0
+    dash: 0
+    speed: 0
+  - item: {fileID: 11400000, guid: f8f76bff10f424b40a1cfbed719d5692, type: 2}
+    slot: 1
+    source: Cua cam
+    damage: 0
+    fireRate: 0
+    oxygen: 0
+    health: 40
+    dash: 0
+    speed: 0
+  - item: {fileID: 11400000, guid: 6f86fbbd5e039b44285c252a325e9d0d, type: 2}
+    slot: 1
+    source: "C\xE1 \u0111\u1ECF"
+    damage: 0
+    fireRate: 0
+    oxygen: 40
+    health: 0
+    dash: 0
+    speed: 0
+  - item: {fileID: 11400000, guid: 025d2de1aadc0c44fab0e37c312dae22, type: 2}
+    slot: 1
+    source: "R\u01B0\u01A1ng nh\xE1nh ph\u1EE5"
+    damage: 0
+    fireRate: 0
+    oxygen: 0
+    health: 0
+    dash: 0.15
+    speed: 0.08
   minDashCooldownMultiplier: 0.35
   minFireCooldownMultiplier: 0.4

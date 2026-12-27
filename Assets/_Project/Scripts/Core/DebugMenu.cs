@@ -63,10 +63,10 @@ namespace Invasion.Core
             if (equipment != null && equipment.Config != null && inventory != null && inventory.Database != null)
             {
                 GUILayout.Space(8);
-                if (GUILayout.Button("Túi: +20 kim loại & đá (test nâng cấp)"))
+                if (GUILayout.Button("Túi: +20 kim loại & đá, vật phẩm đặc biệt"))
                     foreach (var item in inventory.Database.items)
                         if (item != null && (item.kind == Invasion.Data.ItemKind.Metal || item.kind == Invasion.Data.ItemKind.Gem
-                                             || item.kind == Invasion.Data.ItemKind.BossItem))
+                                             || item.kind == Invasion.Data.ItemKind.BossItem || item.kind == Invasion.Data.ItemKind.Special))
                             inventory.TryAdd(item, Mathf.Min(20, item.maxStack));
                 if (GUILayout.Button("Trang bị: về mặc định")) equipment.DebugReset();
             }

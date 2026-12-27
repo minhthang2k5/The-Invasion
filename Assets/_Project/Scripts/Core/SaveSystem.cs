@@ -20,6 +20,8 @@ namespace Invasion.Core
         public List<ItemStack> storage = new List<ItemStack>();  // kho đồ chung của các trạm (UI-BASE-01)
         public string equippedArmor;                             // rỗng = giáp khởi đầu
         public List<GearLevel> gear = new List<GearLevel>();     // bậc giáp/súng/đá đã nâng (MEC-08)
+        public string gunSpecial;                                // id vật phẩm đặc biệt trong ô của súng, rỗng = ô trống
+        public string armorSpecial;                              // như trên, ô của giáp
     }
 
     [Serializable]

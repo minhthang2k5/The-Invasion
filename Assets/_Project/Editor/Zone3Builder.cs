@@ -84,6 +84,12 @@ namespace Invasion.EditorTools
             }
             foreach (var root in scene.GetRootGameObjects())
                 if (root.name == "Khu3") Object.DestroyImmediate(root);
+            // Hai thứ này đặt bên Khu2 nên phải xóa riêng, không thì mỗi lần dựng lại chồng thêm một bản.
+            foreach (string stale in new[] { "Checkpoint_Z2_Exit", "Transition_Khu2_Khu3" })
+            {
+                Transform old;
+                while ((old = khu2.transform.Find(stale)) != null) Object.DestroyImmediate(old.gameObject);
+            }
             var zone = new GameObject("Khu3").transform;
 
             Terrain(zone, layout);

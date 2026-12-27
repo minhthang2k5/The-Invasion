@@ -16,7 +16,8 @@ namespace Invasion.UI
     /// UI-BASE-01 (GDD 9.1): màn hành trang. Tab mở/đóng, Esc cũng đóng.
     /// Mở = tạm dừng game (timeScale 0) nhưng không hiện màn "TẠM DỪNG"; oxy, quái, hồi chiêu đều đứng yên,
     /// bấm chuột trong màn này không bắn vì PlayerCombat bỏ qua input khi timeScale = 0.
-    /// Ba trang: Vật phẩm (lưới 100 ô + chi tiết), Kỹ năng (SkillPanel, nâng ở trạm) và Mục tiêu.
+    /// Các trang: Vật phẩm (lưới 100 ô + chi tiết), Nhân vật, Kỹ năng (SkillPanel, nâng ở trạm), Mục tiêu và
+    /// Tàu ngầm (SubmarinePanel, gọi tàu tới rước).
     /// </summary>
     public class InventoryScreen : MonoBehaviour, ISlotGridOwner
     {
@@ -32,6 +33,8 @@ namespace Invasion.UI
         [SerializeField] private GameObject skillsPage;
         [Tooltip("Tab Nhân vật: bảng tổng chỉ số (CharacterStatsPanel, dùng chung với máy nâng cấp).")]
         [SerializeField] private GameObject characterPage;
+        [SerializeField] private Button submarineTab;
+        [SerializeField] private GameObject submarinePage;
 
         [Header("Lưới ô")]
         [SerializeField] private RectTransform grid;
@@ -60,7 +63,7 @@ namespace Invasion.UI
         private int selected;
         private Page page;
 
-        private enum Page { Items, Skills, Objectives, Character }
+        private enum Page { Items, Skills, Objectives, Character, Submarine }
 
         public bool IsOpen { get; private set; }
 
@@ -72,6 +75,7 @@ namespace Invasion.UI
             objectivesTab.onClick.AddListener(() => ShowTab(Page.Objectives));
             if (skillsTab != null) skillsTab.onClick.AddListener(() => ShowTab(Page.Skills));
             if (characterTab != null) characterTab.onClick.AddListener(() => ShowTab(Page.Character));
+            if (submarineTab != null) submarineTab.onClick.AddListener(() => ShowTab(Page.Submarine));
         }
 
         private void Start()
@@ -162,15 +166,18 @@ namespace Invasion.UI
         {
             if (target == Page.Skills && skillsPage == null) target = Page.Items; // prefab cũ chưa có trang kỹ năng
             if (target == Page.Character && characterPage == null) target = Page.Items;
+            if (target == Page.Submarine && submarinePage == null) target = Page.Items;
             page = target;
             itemsPage.SetActive(page == Page.Items);
             objectivesPage.SetActive(page == Page.Objectives);
             if (skillsPage != null) skillsPage.SetActive(page == Page.Skills);
             if (characterPage != null) characterPage.SetActive(page == Page.Character);
+            if (submarinePage != null) submarinePage.SetActive(page == Page.Submarine);
             itemsTab.image.sprite = page == Page.Items ? slotSelected : slotNormal;
             objectivesTab.image.sprite = page == Page.Objectives ? slotSelected : slotNormal;
             if (skillsTab != null) skillsTab.image.sprite = page == Page.Skills ? slotSelected : slotNormal;
             if (characterTab != null) characterTab.image.sprite = page == Page.Character ? slotSelected : slotNormal;
+            if (submarineTab != null) submarineTab.image.sprite = page == Page.Submarine ? slotSelected : slotNormal;
             RefreshAll();
         }
 

@@ -1,77 +1,52 @@
-using System.Collections.Generic;
 using Invasion.Core;
 using Invasion.Data;
-using Invasion.Player;
 using Invasion.World;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace Invasion.UI
 {
-    // UI-TRAVEL-01: màn chọn nơi đến của tàu ngầm. Mở = tạm dừng game; Esc hoặc nút Đóng để đóng.
+    // UI-TRAVEL-01: màn chọn nơi đến khi lên tàu ở bãi đáp. Mở = tạm dừng game; Esc hoặc nút Đóng để đóng.
     // Khu chưa tới lần nào bị khóa, bấm vào chỉ báo lý do.
     public class TravelScreen : MonoBehaviour
     {
         [SerializeField] private GameObject root;
-        [SerializeField] private RectTransform list;
-        [SerializeField] private TravelRowView rowTemplate;
+        [SerializeField] private TravelList list;
         [SerializeField] private Button closeButton;
 
-        private readonly List<TravelRowView> rows = new List<TravelRowView>();
         private SubmarineDock dock;
-        private PlayerInteractor player;
+        private SubmarineTravel travel;
 
         public bool IsOpen { get; private set; }
 
         private void Awake()
         {
             root.SetActive(false);
-            rowTemplate.gameObject.SetActive(false);
             closeButton.onClick.AddListener(Close);
+            list.Chosen += Choose;
         }
 
         private void OnEnable() => GameEvents.PauseChanged += OnPauseChanged;
         private void OnDisable() => GameEvents.PauseChanged -= OnPauseChanged;
 
-        public void Open(SubmarineDock from, PlayerInteractor who)
+        public void Open(SubmarineDock from, SubmarineTravel with)
         {
             var gm = GameManager.Instance;
             if (IsOpen || gm == null || gm.IsPaused || Time.timeScale == 0f) return;
             dock = from;
-            player = who;
+            travel = with;
             IsOpen = true;
             root.SetActive(true);
             gm.SetPaused(true, showPauseMenu: false);
-
-            foreach (TravelRowView row in rows) Destroy(row.gameObject);
-            rows.Clear();
-            TravelRowView first = null;
-            foreach (SubmarineConfig.Destination destination in dock.Config.destinations)
-            {
-                TravelRowView row = Instantiate(rowTemplate, list);
-                row.gameObject.SetActive(true);
-                bool unlocked = dock.IsUnlocked(destination);
-                bool future = string.IsNullOrEmpty(destination.zoneId);
-                row.Show(destination.title, destination.subtitle, unlocked ? "Khởi hành" : future ? "Sắp mở" : "Chưa khám phá", unlocked);
-                row.Clicked += () => Choose(destination);
-                rows.Add(row);
-                if (unlocked && first == null) first = row;
-            }
+            TravelRowView first = list.Show(travel);
             UIHelpers.Select(first != null ? first.Button : closeButton);
         }
 
         private void Choose(SubmarineConfig.Destination destination)
         {
-            if (!IsOpen) return;
-            if (!dock.IsUnlocked(destination))
-            {
-                GameEvents.RaiseToast(string.IsNullOrEmpty(destination.zoneId)
-                    ? "Vùng biển này chưa mở"
-                    : $"Bơi tới {destination.title} một lần rồi mới đi tàu được", ToastKind.Warning);
-                return;
-            }
+            if (!IsOpen || !travel.CheckDestination(destination)) return;
             Close();
-            dock.Travel(destination, player);
+            travel.DepartFromDock(destination, dock.Submarine);
         }
 
         public void Close()

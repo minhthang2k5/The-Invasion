@@ -13,27 +13,34 @@ MonoBehaviour:
   m_Name: SubmarineConfig
   m_EditorClassIdentifier: Assembly-CSharp::Invasion.Data.SubmarineConfig
   destinations:
+  - title: KHU 1
+    subtitle: "Tr\u1EA1m A"
+    zoneId: b1_khu1
+    checkpointId: b1_station_a
+    openFromStart: 1
   - title: KHU 2
     subtitle: "Khoang sinh v\u1EADt bi\u1EBFn d\u1ECB"
     zoneId: b1_khu2
     checkpointId: b1_z2_entry
+    openFromStart: 0
   - title: KHU 3
     subtitle: "H\xE0o s\xE2u d\u01B0\u1EDBi l\xE2u \u0111\xE0i"
     zoneId: b1_khu3
     checkpointId: b1_z3_entry
-  - title: KHU 4
-    subtitle: "B\xEAn trong l\xE2u \u0111\xE0i ng\u01B0\u1EDDi c\xE1"
-    zoneId: b1_khu4
-    checkpointId: b1_z4_entry
+    openFromStart: 0
   - title: "V\xD9NG BI\u1EC2N M\u1EDAI"
     subtitle: "T\xEDn hi\u1EC7u l\u1EA1 ngo\xE0i kh\u01A1i"
     zoneId: 
     checkpointId: 
+    openFromStart: 0
+  noPickupMessage: "\u0110ang \u1EDF trong l\xE2u \u0111\xE0i, t\xE0u ng\u1EA7m kh\xF4ng v\xE0o \u0111\u01B0\u1EE3c"
   boardTime: 0.6
   liftTime: 1.1
   cruiseTime: 1.5
   fadeTime: 0.6
   titleTime: 1.1
+  approachTime: 1.4
+  approachDistance: 18
   liftHeight: 0.9
   cruiseDistance: 16
   engineSound: {fileID: 8300000, guid: 4c3d21e2cbdb1824c85c2b6dac56e43c, type: 3}

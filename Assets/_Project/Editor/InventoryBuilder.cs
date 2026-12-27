@@ -350,6 +350,7 @@ namespace Invasion.EditorTools
             Set("detailDescription", detailDesc);
             Set("objectivesText", objectivesText);
             so.ApplyModifiedPropertiesWithoutUndo();
+            SubmarineBuilder.AddInventoryTab(screen); // tab Tàu ngầm
             SavePrefab(canvasGo, ScreenPrefabPath);
         }
 

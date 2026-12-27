@@ -31,6 +31,7 @@ GameObject:
   - component: {fileID: 896575198986570607}
   - component: {fileID: 7269362687109667844}
   - component: {fileID: 7219181587089724897}
+  - component: {fileID: 8415943222037218153}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -541,6 +542,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Invasion.Player.PlayerMapExplorer
   config: {fileID: 11400000, guid: 4532563b397f48c47a066ecbf5eebcf1, type: 2}
   screenPrefab: {fileID: 4568151865260203230, guid: 94e23587fe53b22478770760f14a4feb, type: 3}
+--- !u!114 &8415943222037218153
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1578474516048786828}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f96f9ab12ac99d4ca0561b61334ad52, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Invasion.World.SubmarineTravel
+  config: {fileID: 11400000, guid: b2e82c53dbf601343aacc8324f738bba, type: 2}
+  submarinePrefab: {fileID: 2778342325026180367, guid: 6e98abf035ff6124f97a40c2a26dacdf, type: 3}
+  font: {fileID: 11400000, guid: aca17ccf477bc7948ac8d053413d1bee, type: 2}
 --- !u!1 &3446125119489344500
 GameObject:
   m_ObjectHideFlags: 0

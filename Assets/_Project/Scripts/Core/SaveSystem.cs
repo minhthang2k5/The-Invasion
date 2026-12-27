@@ -29,7 +29,7 @@ namespace Invasion.Core
     public class MapExplored
     {
         public string zone;
-        public string cells; // base64, mỗi ô một bit
+        public List<string> sections = new List<string>(); // id các mảng đã tới
     }
 
     [Serializable]

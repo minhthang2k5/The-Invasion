@@ -2,8 +2,10 @@
 1. Unity: menu Invasion/Màn chơi/Bản đồ 1. Xuất tường  -> Docs/ArtPreview/map/walls.json
 2. python Docs/ArtPreview/gen_maps.py                    -> Art/UI/Map/*.png và Docs/ArtPreview/map/zones.json
 3. Unity: menu Invasion/Màn chơi/Bản đồ 2. Dựng màn bản đồ
-Cần numpy, pillow, opencv-python. Làm lại khi địa hình đổi."""
+Cần numpy, pillow, opencv-python. Làm lại khi địa hình đổi.
+Thêm --xem <file.png> để xuất ảnh tô màu các mảng cho dễ kiểm tra."""
 import json
+import sys
 from pathlib import Path
 import cv2
 import numpy as np
@@ -23,6 +25,25 @@ ZONES = [
     ('b1_dai_sanh', 'ĐẠI SẢNH', 'Ngai của Vua người cá', (459, -147, 42, 10), 1, (464.5, -143.5), 460),
 ]
 SS = 2
+
+# Vùng đen mở theo từng mảng. cuts = các đường cắt (x1, y1, x2, y2) đặt ngang chỗ hẹp; mỗi mảng có id (dùng trong bản lưu,
+# đừng đổi) và một điểm nước nằm trong nó. Đá thuộc về mảng gần nhất.
+SECTIONS = {
+    'b1_khu1': dict(cuts=[(16, 0, 16, 27), (33, 8.6, 41, 8.6), (50.5, 0, 50.5, 27), (66, 0, 66, 27)],
+                    seeds=dict(tram=(10, 16), hang_lon=(24, 14), hang_ruong=(42, 5), hang_phai=(60, 16), loi_ra=(72, 14))),
+    'b1_khu2': dict(cuts=[(118.5, 0, 118.5, 24.5), (140, 0, 140, 24.5), (154, 5, 166, 5), (182, -14, 182, 5),
+                          (168, -9.5, 182, -9.5), (177.5, -30, 177.5, -15)],
+                    seeds=dict(cua_vao=(108, 15), sanh_trai=(128, 14), sanh_phai=(150, 16), ho_sau=(168, -2), loi_ra=(190, 0),
+                               duong_ham=(173, -13), hang_thach_anh=(184, -23))),
+    'b1_khu3': dict(cuts=[(200, -66, 224, -66), (205, -86.7, 230, -86.7), (200, -141, 200, -82), (152, -141, 152, -82),
+                          (86, -112, 256, -112)],
+                    seeds=dict(cua_vao=(202, -49), khe_nui=(205, -76), vuc_tren=(222, -95), vuc_day=(222, -130),
+                               giua_tren=(175, -98), giua_day=(175, -128), lau_dai_tren=(120, -98), lau_dai_day=(120, -128))),
+    'b1_khu4': dict(cuts=[(334, -150, 334, -136), (358, -150, 358, -136), (388, -150, 388, -136)],
+                    seeds=dict(tien_sanh=(310, -142), hanh_lang_1=(345, -142), hanh_lang_2=(370, -142), truoc_cua=(405, -142))),
+    'b1_dai_sanh': dict(cuts=[], seeds=dict(dai_sanh=(475, -142))),
+}
+SECTION_SCALE = 4  # ảnh mảng nhỏ hơn ảnh bản đồ bấy nhiêu lần
 
 
 def water_mask(solids, area, w, h, inside, left):
@@ -55,6 +76,37 @@ def water_mask(solids, area, w, h, inside, left):
     return np.array(Image.fromarray((water * 255).astype('uint8')).resize((w, h), Image.LANCZOS)) / 255.
 
 
+def section_map(id_, mask, area):
+    """Mỗi điểm ảnh = số thứ tự mảng (từ 0)."""
+    h, w = mask.shape
+    x0, y0, aw, ah = area
+    to_px = lambda x, y: (int((x - x0) / aw * w), int((1 - (y - y0) / ah) * h))
+    info = SECTIONS[id_]
+    water = (mask > .5).astype('uint8')
+    for x1, y1, x2, y2 in info['cuts']:
+        cv2.line(water, to_px(x1, y1), to_px(x2, y2), 0, 3)
+    _, label = cv2.connectedComponents(water, connectivity=4)
+    seeded = np.full((h, w), -1, int)
+    used = {}
+    for i, (name, seed) in enumerate(info['seeds'].items()):
+        px, py = to_px(*seed)
+        key = label[py, px]
+        assert key, f'{id_}/{name}: điểm {seed} không nằm trong nước'
+        assert key not in used, f'{id_}: {name} và {used[key]} chưa bị cắt rời'
+        used[key] = name
+        seeded[label == key] = i
+    lost = (water > 0) & (seeded < 0)
+    if lost.sum() > (w / aw) ** 2 * 6:
+        n, _, stats, centre = cv2.connectedComponentsWithStats(lost.astype('uint8'), connectivity=4)
+        for i in range(1, n):
+            if stats[i, 4] > (w / aw) ** 2:
+                print(f'  {id_}: vùng nước chưa có tên gần x={centre[i][0] / w * aw + x0:.1f} y={(1 - centre[i][1] / h) * ah + y0:.1f}')
+    _, near = cv2.distanceTransformWithLabels((seeded < 0).astype('uint8'), cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL)
+    owner = np.zeros(near.max() + 1, int)
+    owner[near[seeded >= 0]] = seeded[seeded >= 0]
+    return owner[near]
+
+
 def draw(mask):
     h, w = mask.shape
     y = np.linspace(0, 1, h)[:, None, None]
@@ -71,6 +123,16 @@ def draw(mask):
     edge = np.clip(1.9 - np.abs(np.where(open_, inner, -outer)), 0, 1)[..., None]
     out = out * (1 - edge) + np.array([140, 232, 245]) * edge
     return Image.fromarray(np.clip(out, 0, 255).astype('uint8'))
+
+
+def preview(picture, parts, names):
+    colours = np.array([(255, 90, 90), (255, 200, 60), (90, 220, 110), (80, 170, 255), (200, 110, 255), (255, 140, 40), (70, 230, 220), (255, 120, 200)])
+    im = Image.fromarray((np.array(picture) * .6 + colours[parts] * .4).astype('uint8'))
+    d = ImageDraw.Draw(im)
+    for i, name in enumerate(names):
+        ys, xs = np.nonzero(parts == i)
+        d.text((xs.mean(), ys.mean()), name, fill=(255, 255, 255), anchor='mm', font_size=26)
+    return im
 
 
 def icon(name, size, paint):
@@ -115,13 +177,27 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     solids = [[[(p['x'], p['y']) for p in path['points']] for path in s['paths']]
               for s in json.loads((DATA / 'walls.json').read_text('utf8'))['solids']]
-    zones = []
+    zones, previews = [], []
     for id_, title, subtitle, area, tall, inside, left in ZONES:
         s = min(MAX_W / area[2], MAX_H / (area[3] * tall))
         w, h = round(area[2] * s), round(area[3] * s * tall)
-        draw(water_mask(solids, area, w, h, inside, left)).save(OUT / f'map_{id_}.png')
-        zones.append(dict(id=id_, title=title, subtitle=subtitle, x=area[0], y=area[1], width=area[2], height=area[3], heightScale=tall))
+        mask = water_mask(solids, area, w, h, inside, left)
+        picture = draw(mask)
+        picture.save(OUT / f'map_{id_}.png')
+        parts = section_map(id_, mask, area)
+        small = parts[SECTION_SCALE // 2::SECTION_SCALE, SECTION_SCALE // 2::SECTION_SCALE].astype('uint8')
+        Image.fromarray(small).convert('RGB').save(OUT / f'sections_{id_}.png')
+        previews.append(preview(picture, parts, list(SECTIONS[id_]['seeds'])))
+        zones.append(dict(id=id_, title=title, subtitle=subtitle, x=area[0], y=area[1], width=area[2], height=area[3], heightScale=tall,
+                          sections=list(SECTIONS[id_]['seeds'])))
         print(id_, w, h)
+    if '--xem' in sys.argv:
+        sheet = Image.new('RGB', (MAX_W, sum(p.height + 20 for p in previews)))
+        y = 0
+        for p in previews:
+            sheet.paste(p, (0, y))
+            y += p.height + 20
+        sheet.save(sys.argv[sys.argv.index('--xem') + 1])
     (DATA / 'zones.json').write_text(json.dumps({'zones': zones}, ensure_ascii=False, indent=1), 'utf8')
     icon('icon_station', 80, station)
     icon('icon_oxygen', 80, oxygen)

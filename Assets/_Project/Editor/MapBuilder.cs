@@ -31,7 +31,7 @@ namespace Invasion.EditorTools
         [Serializable] private class WallPath { public Vector2[] points; }
         [Serializable] private class Solid { public List<WallPath> paths = new List<WallPath>(); }
         [Serializable] private class WallFile { public List<Solid> solids = new List<Solid>(); }
-        [Serializable] private class ZoneInfo { public string id, title, subtitle; public float x, y, width, height, heightScale; }
+        [Serializable] private class ZoneInfo { public string id, title, subtitle; public float x, y, width, height, heightScale; public string[] sections; }
         [Serializable] private class ZoneFile { public ZoneInfo[] zones; }
 
         [MenuItem("Invasion/Màn chơi/Bản đồ 1. Xuất tường")]
@@ -83,6 +83,19 @@ namespace Invasion.EditorTools
             {
                 string path = file.Replace('\\', '/');
                 var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+                if (Path.GetFileName(path).StartsWith("sections_")) // đọc số trong code: giữ nguyên từng điểm ảnh
+                {
+                    importer.textureType = TextureImporterType.Default;
+                    importer.sRGBTexture = false;
+                    importer.isReadable = true;
+                    importer.mipmapEnabled = false;
+                    importer.filterMode = FilterMode.Point;
+                    importer.wrapMode = TextureWrapMode.Clamp;
+                    importer.npotScale = TextureImporterNPOTScale.None;
+                    importer.textureCompression = TextureImporterCompression.Uncompressed;
+                    importer.SaveAndReimport();
+                    continue;
+                }
                 importer.textureType = TextureImporterType.Sprite;
                 importer.spriteImportMode = SpriteImportMode.Single;
                 importer.spritePixelsPerUnit = 100f;
@@ -96,7 +109,7 @@ namespace Invasion.EditorTools
             }
         }
 
-        // Danh sách khu luôn lấy theo zones.json; các số chỉnh tay (tầm nhìn...) giữ nguyên.
+        // Danh sách khu luôn lấy theo zones.json; sửa mảng thì sửa SECTIONS trong gen_maps.py.
         private static MapConfig BuildConfig()
         {
             var config = AssetDatabase.LoadAssetAtPath<MapConfig>(ConfigPath);
@@ -113,6 +126,8 @@ namespace Invasion.EditorTools
                 area = new Rect(z.x, z.y, z.width, z.height),
                 heightScale = z.heightScale,
                 picture = Art("map_" + z.id),
+                sections = z.sections,
+                sectionMap = AssetDatabase.LoadAssetAtPath<Texture2D>($"{ArtDir}/sections_{z.id}.png"),
             }).ToArray();
             EditorUtility.SetDirty(config);
             return config;

@@ -25,6 +25,13 @@ MonoBehaviour:
       height: 27
     heightScale: 1
     picture: {fileID: 21300000, guid: edbdf3da228790c46a9f364feebb2137, type: 3}
+    sections:
+    - tram
+    - hang_lon
+    - hang_ruong
+    - hang_phai
+    - loi_ra
+    sectionMap: {fileID: 2800000, guid: 413f99b151248f84aa28b12851a6a79b, type: 3}
   - id: b1_khu2
     title: KHU 2
     subtitle: "Khoang sinh v\u1EADt bi\u1EBFn d\u1ECB"
@@ -36,6 +43,15 @@ MonoBehaviour:
       height: 55
     heightScale: 1
     picture: {fileID: 21300000, guid: 03e22b1dd90d336489b37f6962b437be, type: 3}
+    sections:
+    - cua_vao
+    - sanh_trai
+    - sanh_phai
+    - ho_sau
+    - loi_ra
+    - duong_ham
+    - hang_thach_anh
+    sectionMap: {fileID: 2800000, guid: 10de1dfd3f6e70443b8968375d8ea86c, type: 3}
   - id: b1_khu3
     title: KHU 3
     subtitle: "H\xE0o s\xE2u d\u01B0\u1EDBi l\xE2u \u0111\xE0i"
@@ -47,6 +63,16 @@ MonoBehaviour:
       height: 112
     heightScale: 1
     picture: {fileID: 21300000, guid: 334089ed5b9758044882aad97435b980, type: 3}
+    sections:
+    - cua_vao
+    - khe_nui
+    - vuc_tren
+    - vuc_day
+    - giua_tren
+    - giua_day
+    - lau_dai_tren
+    - lau_dai_day
+    sectionMap: {fileID: 2800000, guid: 2154e17c249901e4e957a581b5309040, type: 3}
   - id: b1_khu4
     title: KHU 4
     subtitle: "B\xEAn trong l\xE2u \u0111\xE0i ng\u01B0\u1EDDi c\xE1"
@@ -58,6 +84,12 @@ MonoBehaviour:
       height: 10
     heightScale: 2
     picture: {fileID: 21300000, guid: f1d57b6de6d207c4cb6d751457f3d33f, type: 3}
+    sections:
+    - tien_sanh
+    - hanh_lang_1
+    - hanh_lang_2
+    - truoc_cua
+    sectionMap: {fileID: 2800000, guid: 30cce4dd384065d49b56ae342fe0b9c7, type: 3}
   - id: b1_dai_sanh
     title: "\u0110\u1EA0I S\u1EA2NH"
     subtitle: "Ngai c\u1EE7a Vua ng\u01B0\u1EDDi c\xE1"
@@ -69,6 +101,6 @@ MonoBehaviour:
       height: 10
     heightScale: 1
     picture: {fileID: 21300000, guid: be1b980f23fcec54d8556a5608d80069, type: 3}
-  revealRadius: 7
-  wallDepth: 1.5
-  cellSize: 1
+    sections:
+    - dai_sanh
+    sectionMap: {fileID: 2800000, guid: 9f3239f49eff06a4cacd04bb671f0fb6, type: 3}

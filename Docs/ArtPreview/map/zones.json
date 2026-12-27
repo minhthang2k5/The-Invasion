@@ -8,7 +8,14 @@
    "y": 0,
    "width": 76,
    "height": 27,
-   "heightScale": 1
+   "heightScale": 1,
+   "sections": [
+    "tram",
+    "hang_lon",
+    "hang_ruong",
+    "hang_phai",
+    "loi_ra"
+   ]
   },
   {
    "id": "b1_khu2",
@@ -18,7 +25,16 @@
    "y": -30.5,
    "width": 98,
    "height": 55,
-   "heightScale": 1
+   "heightScale": 1,
+   "sections": [
+    "cua_vao",
+    "sanh_trai",
+    "sanh_phai",
+    "ho_sau",
+    "loi_ra",
+    "duong_ham",
+    "hang_thach_anh"
+   ]
   },
   {
    "id": "b1_khu3",
@@ -28,7 +44,17 @@
    "y": -152.5,
    "width": 170,
    "height": 112,
-   "heightScale": 1
+   "heightScale": 1,
+   "sections": [
+    "cua_vao",
+    "khe_nui",
+    "vuc_tren",
+    "vuc_day",
+    "giua_tren",
+    "giua_day",
+    "lau_dai_tren",
+    "lau_dai_day"
+   ]
   },
   {
    "id": "b1_khu4",
@@ -38,7 +64,13 @@
    "y": -147,
    "width": 125,
    "height": 10,
-   "heightScale": 2
+   "heightScale": 2,
+   "sections": [
+    "tien_sanh",
+    "hanh_lang_1",
+    "hanh_lang_2",
+    "truoc_cua"
+   ]
   },
   {
    "id": "b1_dai_sanh",
@@ -48,7 +80,10 @@
    "y": -147,
    "width": 42,
    "height": 10,
-   "heightScale": 1
+   "heightScale": 1,
+   "sections": [
+    "dai_sanh"
+   ]
   }
  ]
 }

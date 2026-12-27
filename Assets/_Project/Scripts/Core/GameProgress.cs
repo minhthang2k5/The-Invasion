@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -11,9 +10,6 @@ namespace Invasion.Core
     public static class GameProgress
     {
         public static SaveData Data { get; private set; } = new SaveData();
-
-        /// <summary>Sắp ghi bản lưu: nơi nào còn giữ dữ liệu riêng thì chép vào Data.</summary>
-        public static event Action Saving;
 
         public static bool HasFlag(string id) => !string.IsNullOrEmpty(id) && Data.flags.Contains(id);
 
@@ -39,16 +35,11 @@ namespace Invasion.Core
 
         public static bool SaveToDisk()
         {
-            Saving?.Invoke();
             Data.sceneName = SceneManager.GetActiveScene().name;
             return SaveSystem.Save(Data);
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetStatics()
-        {
-            Data = new SaveData();
-            Saving = null;
-        }
+        private static void ResetStatics() => Data = new SaveData();
     }
 }

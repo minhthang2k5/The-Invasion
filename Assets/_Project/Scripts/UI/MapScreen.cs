@@ -10,7 +10,7 @@ using UnityEngine.UI;
 namespace Invasion.UI
 {
     // UI-MAP-01: bản đồ khu hiện tại. M mở/đóng, Esc cũng đóng; mở thì game tạm dừng.
-    // Hiện cả khu, phần chưa khám phá là mảng đen; chỉ ghi trạm, điểm hồi oxy và vị trí nhân vật.
+    // Hiện cả khu, mảng nào chưa tới thì đen; chỉ ghi trạm, điểm hồi oxy và vị trí nhân vật.
     public class MapScreen : MonoBehaviour
     {
         [SerializeField] private GameObject root;
@@ -29,6 +29,8 @@ namespace Invasion.UI
         [Tooltip("Kích thước lớn nhất của bản đồ trên màn hình 1920x1080.")]
         [SerializeField] private Vector2 maxSize = new Vector2(1720f, 790f);
         [SerializeField] private Color fogColor = new Color(0.008f, 0.012f, 0.024f);
+        [Tooltip("Độ mềm của mép vùng đen (điểm ảnh của ảnh chia mảng).")]
+        [SerializeField, Range(0, 8)] private int edgeSoftness = 2;
 
         private readonly List<Image> spawned = new List<Image>();
         private PlayerInputReader input;
@@ -113,7 +115,7 @@ namespace Invasion.UI
             var shape = new Vector2(zone.area.width, zone.area.height * zone.heightScale);
             frame.sizeDelta = shape * Mathf.Min(maxSize.x / shape.x, maxSize.y / shape.y);
 
-            DrawFog(explorer.GetExplored(zone));
+            DrawFog(zone);
             foreach (Image icon in spawned) Destroy(icon.gameObject);
             spawned.Clear();
             foreach (var station in FindObjectsByType<SafeZone>()) AddIcon(zone, station.transform.position, stationIcon);
@@ -124,10 +126,10 @@ namespace Invasion.UI
             playerArrow.localRotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(heading.y, heading.x) * Mathf.Rad2Deg - 90f);
         }
 
-        // Trạm, điểm oxy ở phần chưa khám phá thì chưa hiện.
+        // Trạm, điểm oxy ở mảng chưa tới thì chưa hiện.
         private void AddIcon(MapConfig.Zone zone, Vector2 position, Sprite sprite)
         {
-            if (!zone.area.Contains(position) || !explorer.IsExplored(zone, position)) return;
+            if (!zone.area.Contains(position) || !explorer.IsOpened(zone, zone.SectionAt(position))) return;
             Image icon = Instantiate(iconTemplate, icons);
             icon.sprite = sprite;
             icon.gameObject.SetActive(true);
@@ -141,38 +143,51 @@ namespace Invasion.UI
             rect.anchoredPosition = Vector2.zero;
         }
 
-        // Mỗi ô một điểm ảnh, làm mờ với các ô bên cạnh để mép vùng đen mềm.
-        private void DrawFog(PlayerMapExplorer.Explored map)
+        // Mảng chưa tới thì đen, mép giữa hai mảng được làm mờ cho mềm.
+        private void DrawFog(MapConfig.Zone zone)
         {
-            if (fogTexture == null || fogTexture.width != map.columns || fogTexture.height != map.rows)
+            fog.enabled = zone.sectionMap != null;
+            if (!fog.enabled) return;
+            int width = zone.sectionMap.width, height = zone.sectionMap.height;
+            if (fogTexture == null || fogTexture.width != width || fogTexture.height != height)
             {
                 if (fogTexture != null) Destroy(fogTexture);
-                fogTexture = new Texture2D(map.columns, map.rows, TextureFormat.RGBA32, false)
+                fogTexture = new Texture2D(width, height, TextureFormat.RGBA32, false)
                     { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
             }
-            var pixels = new Color[map.columns * map.rows];
-            for (int y = 0; y < map.rows; y++)
-                for (int x = 0; x < map.columns; x++)
-                {
-                    int seen = 0, total = 0;
-                    for (int dy = -1; dy <= 1; dy++)
-                        for (int dx = -1; dx <= 1; dx++)
-                        {
-                            int nx = x + dx, ny = y + dy;
-                            if (nx < 0 || ny < 0 || nx >= map.columns || ny >= map.rows) continue;
-                            total++;
-                            if (map.Get(nx, ny)) seen++;
-                        }
-                    Color color = fogColor;
-                    color.a = 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.15f, 0.75f, seen / (float)total));
-                    pixels[y * map.columns + x] = color;
-                }
-            fogTexture.SetPixels(pixels);
+            var dark = new float[zone.sections.Length];
+            for (int i = 0; i < dark.Length; i++) dark[i] = explorer.IsOpened(zone, zone.sections[i]) ? 0f : 1f;
+
+            Color32[] sections = zone.SectionPixels;
+            var alpha = new float[sections.Length];
+            for (int i = 0; i < alpha.Length; i++) alpha[i] = sections[i].r < dark.Length ? dark[sections[i].r] : 1f;
+            alpha = Blur(Blur(alpha, width, height, 1, 0), width, height, 0, 1);
+
+            var pixels = new Color32[alpha.Length];
+            Color32 color = fogColor;
+            for (int i = 0; i < pixels.Length; i++)
+            {
+                color.a = (byte)Mathf.RoundToInt(255f * Mathf.SmoothStep(0f, 1f, alpha[i]));
+                pixels[i] = color;
+            }
+            fogTexture.SetPixels32(pixels);
             fogTexture.Apply();
             fog.texture = fogTexture;
-            // Lưới làm tròn lên nên có thể rộng hơn khu một chút.
-            float cell = explorer.Config.cellSize;
-            fog.uvRect = new Rect(0f, 0f, map.zone.area.width / (map.columns * cell), map.zone.area.height / (map.rows * cell));
+        }
+
+        // Trung bình các điểm lân cận theo một chiều.
+        private float[] Blur(float[] source, int width, int height, int stepX, int stepY)
+        {
+            var result = new float[source.Length];
+            for (int y = 0; y < height; y++)
+                for (int x = 0; x < width; x++)
+                {
+                    float sum = 0f;
+                    for (int k = -edgeSoftness; k <= edgeSoftness; k++)
+                        sum += source[Mathf.Clamp(y + k * stepY, 0, height - 1) * width + Mathf.Clamp(x + k * stepX, 0, width - 1)];
+                    result[y * width + x] = sum / (edgeSoftness * 2 + 1);
+                }
+            return result;
         }
     }
 }

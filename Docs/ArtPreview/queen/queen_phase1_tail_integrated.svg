@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="834" height="960" viewBox="0 0 834 960">
+  <defs>
+    <linearGradient id="skin" x1=".1" y1=".15" x2=".9" y2=".7">
+      <stop offset="0" stop-color="#0a304d"/>
+      <stop offset=".22" stop-color="#125a73"/>
+      <stop offset=".48" stop-color="#269f9e"/>
+      <stop offset=".69" stop-color="#147b8b"/>
+      <stop offset="1" stop-color="#08284b"/>
+    </linearGradient>
+    <linearGradient id="skinLight" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#35d0b0" stop-opacity=".05"/>
+      <stop offset=".45" stop-color="#9affdf" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#d7fff1" stop-opacity=".05"/>
+    </linearGradient>
+    <linearGradient id="fin" x1=".15" y1="0" x2=".82" y2=".9">
+      <stop offset="0" stop-color="#4de0b9"/>
+      <stop offset=".32" stop-color="#1aa5a4"/>
+      <stop offset=".67" stop-color="#11658d"/>
+      <stop offset="1" stop-color="#152c66"/>
+    </linearGradient>
+    <linearGradient id="finGlow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c0ffe7" stop-opacity=".78"/>
+      <stop offset="1" stop-color="#4ed3ce" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ivory" x1=".2" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#fff3d3"/>
+      <stop offset=".36" stop-color="#d7c8a9"/>
+      <stop offset=".72" stop-color="#a99e99"/>
+      <stop offset="1" stop-color="#514a63"/>
+    </linearGradient>
+    <radialGradient id="pearl">
+      <stop offset="0" stop-color="#e8fff0"/>
+      <stop offset=".5" stop-color="#46e4bb"/>
+      <stop offset="1" stop-color="#087280"/>
+    </radialGradient>
+    <pattern id="scales" width="16" height="14" patternUnits="userSpaceOnUse">
+      <path d="M-8 0 Q-8 10 0 14 Q8 10 8 0 M8 0 Q8 10 16 14 Q24 10 24 0" fill="#168994" fill-opacity=".67" stroke="#062c4b" stroke-opacity=".68" stroke-width="1.05"/>
+      <path d="M-6 1 Q-5 8 0 11 M10 1 Q11 8 16 11" fill="none" stroke="#a4f6d9" stroke-opacity=".62" stroke-width=".95"/>
+      <path d="M-4 2 Q-3 6 0 8 M12 2 Q13 6 16 8" fill="none" stroke="#e5fff2" stroke-opacity=".4" stroke-width=".65"/>
+    </pattern>
+    <pattern id="scalesOffset" width="16" height="14" patternUnits="userSpaceOnUse" patternTransform="translate(8 7)">
+      <path d="M-8 0 Q-8 10 0 14 Q8 10 8 0 M8 0 Q8 10 16 14 Q24 10 24 0" fill="#0e657d" fill-opacity=".48" stroke="#061f3f" stroke-opacity=".6" stroke-width=".9"/>
+      <path d="M-6 1 Q-5 8 0 11 M10 1 Q11 8 16 11" fill="none" stroke="#9cebd8" stroke-opacity=".54" stroke-width=".8"/>
+    </pattern>
+    <pattern id="finScales" width="20" height="18" patternUnits="userSpaceOnUse">
+      <path d="M-10 0 Q0 14 10 0 M10 0 Q20 14 30 0" fill="none" stroke="#b7fff0" stroke-opacity=".24" stroke-width="1.2"/>
+    </pattern>
+    <clipPath id="bodyClip"><path d="M266 410 C322 389 389 399 413 440 C442 491 412 544 372 590 C320 649 277 702 286 755 C296 810 347 839 411 871 L367 916 C309 882 247 838 222 780 C192 711 235 641 280 579 C328 512 338 461 266 410 Z"/></clipPath>
+    <filter id="glow" x="-.5" y="-.5" width="2" height="2"><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="tailTexture" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".055" numOctaves="2" seed="9" result="noise"/>
+      <feColorMatrix in="noise" type="saturate" values="0" result="gray"/>
+      <feComponentTransfer><feFuncA type="table" tableValues="0 .16"/></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <!-- Tail body: overlapping named parts make later bone/mesh splits straightforward. -->
+  <g transform="translate(0 50) scale(1 .95)">
+  <g id="tail_body" data-rig="tail-root">
+    <path d="M266 410 C322 389 389 399 413 440 C442 491 412 544 372 590 C320 649 277 702 286 755 C296 810 347 839 411 871 L367 916 C309 882 247 838 222 780 C192 711 235 641 280 579 C328 512 338 461 266 410 Z" fill="url(#skin)" stroke="#061e3b" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="185" y="390" width="275" height="545" fill="url(#scales)" clip-path="url(#bodyClip)"/>
+    <rect x="185" y="390" width="275" height="545" fill="url(#skinLight)" clip-path="url(#bodyClip)"/>
+    <rect x="185" y="390" width="275" height="545" fill="#b9fff0" opacity=".24" filter="url(#tailTexture)" clip-path="url(#bodyClip)"/>
+    <rect x="185" y="390" width="275" height="545" fill="url(#scalesOffset)" opacity=".52" clip-path="url(#bodyClip)"/>
+    <g clip-path="url(#bodyClip)" fill="none" stroke-linecap="round">
+      <path d="M276 431 C351 438 379 479 360 524 M247 621 C226 690 232 737 271 783 M294 816 C326 849 359 870 391 885" stroke="#b2ffe4" stroke-opacity=".48" stroke-width="5"/>
+      <path d="M403 455 C423 503 390 550 356 590 M222 753 C243 806 277 836 310 858" stroke="#031e3c" stroke-opacity=".42" stroke-width="8"/>
+      <path d="M287 447 C308 461 312 483 307 500 M264 651 C251 690 258 718 271 739" stroke="#effff5" stroke-opacity=".34" stroke-width="2.2"/>
+    </g>
+  </g>
+  <g id="tail_root_segment" data-rig="root" data-pivot="333,435">
+    <path d="M266 410 C322 389 389 399 413 440 C428 472 425 497 410 524 L330 505 C349 470 328 439 266 410 Z" fill="url(#skin)" fill-opacity=".13" stroke="#78d9d0" stroke-opacity=".35" stroke-width="2"/>
+  </g>
+  <g id="tail_mid_segment" data-rig="middle" data-pivot="300,650">
+    <path d="M330 505 L410 524 C398 548 385 566 372 590 C320 649 277 702 286 755 L208 759 C202 718 239 642 280 579 C308 542 329 519 330 505 Z" fill="url(#skin)" fill-opacity=".1" stroke="#78d9d0" stroke-opacity=".28" stroke-width="2"/>
+  </g>
+  <g id="tail_tip_segment" data-rig="tip" data-pivot="330,840">
+    <path d="M208 759 L286 755 C296 810 347 839 411 871 L367 916 C309 882 247 838 222 780 Z" fill="url(#skin)" fill-opacity=".12" stroke="#78d9d0" stroke-opacity=".28" stroke-width="2"/>
+  </g>
+
+  <!-- Pearly reef ribs and coral are lighter than the old shell so the S-curve reads cleanly. -->
+  <g id="reef_ribs" data-rig="tail-armor" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M400 438 C424 466 414 505 386 541 C352 585 313 622 294 673 C275 721 291 765 325 800 C344 819 368 837 394 851" stroke="#061f3c" stroke-width="16"/>
+    <path d="M400 438 C424 466 414 505 386 541 C352 585 313 622 294 673 C275 721 291 765 325 800 C344 819 368 837 394 851" stroke="url(#ivory)" stroke-width="10"/>
+    <path d="M398 443 C416 470 407 502 380 537 C348 580 310 619 290 671 C274 716 288 759 322 794 C344 817 368 834 391 847" stroke="#fff3d8" stroke-opacity=".9" stroke-width="2"/>
+    <path d="M413 468 L449 435 L425 485 M408 509 L453 486 L397 538 M374 550 L419 537 L359 586 M332 603 L379 589 L319 637 M302 658 L348 642 L287 692 M286 711 L334 694 L290 742 M305 765 L350 758 L323 803 M348 817 L385 811 L376 841" stroke="#51495c" stroke-width="10"/>
+    <path d="M413 468 L449 435 L425 485 M408 509 L453 486 L397 538 M374 550 L419 537 L359 586 M332 603 L379 589 L319 637 M302 658 L348 642 L287 692 M286 711 L334 694 L290 742 M305 765 L350 758 L323 803 M348 817 L385 811 L376 841" stroke="url(#ivory)" stroke-width="7"/>
+    <path d="M414 464 L444 439 M407 505 L446 490 M373 546 L412 540 M331 599 L372 591 M301 654 L341 644 M285 707 L327 696 M304 761 L343 760 M347 813 L380 813" stroke="#fff5dc" stroke-width="1.6"/>
+  </g>
+  <g id="tail_coral" data-rig="tail-coral" fill="none" stroke-linecap="round">
+    <g stroke="#7d1536" stroke-width="8">
+      <path d="M404 509 Q425 493 427 471 M410 497 Q437 496 451 480 M410 498 Q417 477 410 461"/>
+      <path d="M345 633 Q365 617 368 596 M352 622 Q377 624 388 606 M352 623 Q359 601 350 586"/>
+      <path d="M282 725 Q303 708 306 687 M289 713 Q314 715 324 699 M288 715 Q295 693 286 679"/>
+      <path d="M337 811 Q358 795 358 776 M344 800 Q369 802 381 786 M344 802 Q349 782 339 767"/>
+    </g>
+    <g stroke="#ed5664" stroke-width="4">
+      <path d="M404 509 Q425 493 427 471 M410 497 Q437 496 451 480 M410 498 Q417 477 410 461"/>
+      <path d="M345 633 Q365 617 368 596 M352 622 Q377 624 388 606 M352 623 Q359 601 350 586"/>
+      <path d="M282 725 Q303 708 306 687 M289 713 Q314 715 324 699 M288 715 Q295 693 286 679"/>
+      <path d="M337 811 Q358 795 358 776 M344 800 Q369 802 381 786 M344 802 Q349 782 339 767"/>
+    </g>
+  </g>
+
+  <!-- Split fan blades point right and overlap at one shared fin joint. -->
+  <g id="fin_blade_upper" data-rig="fin-upper" stroke="#072647" stroke-width="4" stroke-linejoin="round">
+    <path d="M359 855 C411 790 500 704 679 659 C651 765 533 838 394 883 Z" fill="url(#fin)"/>
+    <path d="M359 855 C411 790 500 704 679 659 C651 765 533 838 394 883 Z" fill="url(#finScales)"/>
+    <path d="M372 857 C472 783 570 718 654 679 M388 866 C489 817 575 773 628 729" fill="none" stroke="url(#finGlow)" stroke-width="5"/>
+  </g>
+  <g id="fin_blade_right" data-rig="fin-right" stroke="#072647" stroke-width="4" stroke-linejoin="round">
+    <path d="M363 857 C480 823 618 794 792 811 C710 884 554 922 390 895 Z" fill="url(#fin)"/>
+    <path d="M363 857 C480 823 618 794 792 811 C710 884 554 922 390 895 Z" fill="url(#finScales)"/>
+    <path d="M383 863 C502 841 638 823 759 821 M398 878 C522 869 633 854 701 834" fill="none" stroke="#95f1d9" stroke-opacity=".82" stroke-width="4"/>
+  </g>
+  <g id="fin_blade_lower" data-rig="fin-lower" stroke="#072647" stroke-width="4" stroke-linejoin="round">
+    <path d="M358 864 C469 891 585 925 669 918 C609 952 478 944 376 912 Z" fill="url(#fin)"/>
+    <path d="M358 864 C469 891 585 925 669 918 C609 952 478 944 376 912 Z" fill="url(#finScales)"/>
+    <path d="M383 878 C480 907 570 930 635 929 M379 892 C461 922 523 931 572 933" fill="none" stroke="#95f1d9" stroke-opacity=".82" stroke-width="4"/>
+  </g>
+  <g id="fin_blade_inner" data-rig="fin-inner" stroke="#072647" stroke-width="4" stroke-linejoin="round">
+    <path d="M351 862 C326 900 306 928 314 931 C353 919 380 908 389 889 Z" fill="url(#fin)"/>
+    <path d="M351 862 C326 900 306 928 314 931 C353 919 380 908 389 889 Z" fill="url(#finScales)"/>
+    <path d="M355 878 C338 902 326 918 324 924 M371 882 C355 899 345 911 340 916" fill="none" stroke="#95f1d9" stroke-opacity=".8" stroke-width="4"/>
+  </g>
+  <g id="fin_membranes" data-rig="fin-rays" fill="none" stroke-linecap="round">
+    <path d="M359 855 Q480 741 679 659 M363 857 Q555 810 792 811 M358 864 Q501 908 669 918 M351 862 Q312 911 314 931" stroke="#b7ffec" stroke-opacity=".68" stroke-width="2.3"/>
+    <path d="M374 852 Q471 773 549 732 M389 866 Q506 841 593 830 M386 887 Q472 912 548 928 M348 882 Q329 905 328 921" stroke="#41e2c0" stroke-opacity=".75" stroke-width="2"/>
+  </g>
+  <g id="tail_gems" data-rig="tail-details">
+    <ellipse cx="366" cy="473" rx="8" ry="12" fill="url(#pearl)" stroke="#d7ffeb" stroke-width="2"/>
+    <ellipse cx="282" cy="687" rx="7" ry="10" fill="url(#pearl)" stroke="#c9ffe8" stroke-width="2"/>
+    <ellipse cx="343" cy="831" rx="8" ry="11" fill="url(#pearl)" stroke="#d7ffeb" stroke-width="2"/>
+  </g>
+  </g>
+</svg>
